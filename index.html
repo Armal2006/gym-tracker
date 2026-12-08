@@ -1,0 +1,3165 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>HomeGym 5-Day Powerbuilding Tracker Pro</title>
+
+  <!-- PWA & Mobile App Meta Tags -->
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="HomeGym Pro" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <!-- Inline SVG Favicon & Apple Touch Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b0f17'/%3E%3Crect x='8' y='8' width='112' height='112' rx='22' fill='none' stroke='%2338bdf8' stroke-width='4'/%3E%3Cpath d='M32 52v24M44 42v44M84 42v44M96 52v24M44 64h40' stroke='%2310b981' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%230b0f17'/%3E%3Cpath d='M42 74v32M58 58v64M122 58v64M138 74v32M58 90h64' stroke='%2310b981' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --card-elevated: #182132;
+      --border: #232f45;
+      --border-light: #2e3d59;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.35);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.35);
+      --cyan: #38bdf8;
+      --cyan-bg: rgba(56, 189, 248, 0.14);
+      --cyan-border: rgba(56, 189, 248, 0.35);
+      --rose: #f43f5e;
+      --rose-bg: rgba(244, 63, 94, 0.14);
+      --purple: #a78bfa;
+      --purple-bg: rgba(167, 139, 250, 0.14);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Prompt", "Noto Sans Thai", sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      overscroll-behavior-y: contain;
+      min-height: 100vh;
+    }
+
+    body {
+      padding-bottom: calc(92px + var(--safe-bottom));
+    }
+
+    body.timer-open {
+      padding-bottom: calc(185px + var(--safe-bottom));
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* Typography & Helpers */
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .flex-col { display: flex; flex-direction: column; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .gap-1 { gap: 6px; }
+    .gap-2 { gap: 10px; }
+    .gap-3 { gap: 14px; }
+    .w-full { width: 100%; }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 13.5px; }
+    .text-base { font-size: 15px; }
+    .text-lg { font-size: 18px; }
+    .text-xl { font-size: 21px; }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .muted { color: var(--text-muted); }
+    .dim { color: var(--text-dim); }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Top Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 15, 23, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding-top: var(--safe-top);
+    }
+
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    .wake-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: var(--card);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .wake-btn.active {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.2);
+    }
+
+    /* Day Selector Pills */
+    .day-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 0 6px;
+      scrollbar-width: none;
+    }
+    .day-scroll::-webkit-scrollbar { display: none; }
+
+    .day-pill {
+      flex: 0 0 auto;
+      min-width: 102px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-muted);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .day-pill.active {
+      background: var(--cyan-bg);
+      border-color: var(--cyan);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.18);
+    }
+
+    .day-pill-sub {
+      font-size: 11px;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .day-pill.active .day-pill-sub { color: var(--cyan); }
+    .day-pill-title { font-size: 13.5px; font-weight: 700; margin-top: 2px; }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 13px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: var(--cyan);
+      color: #04131c;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #031911;
+    }
+
+    .btn-gradient {
+      background: linear-gradient(135deg, #38bdf8 0%, #10b981 100%);
+      color: #031518;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.22);
+    }
+
+    .btn-secondary {
+      background: var(--card-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-light);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: var(--rose-bg);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .badge-cyan { background: var(--cyan-bg); color: var(--cyan); border-color: var(--cyan-border); }
+    .badge-emerald { background: var(--emerald-bg); color: var(--emerald); border-color: var(--emerald-border); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+    .badge-purple { background: var(--purple-bg); color: var(--purple); border-color: rgba(167,139,250,0.35); }
+    .badge-slate { background: rgba(148,163,184,0.1); color: var(--text-muted); border-color: var(--border); }
+
+    /* Form Inputs (prevent iOS zoom with 16px) */
+    input[type="number"],
+    input[type="text"],
+    input[type="url"],
+    select,
+    textarea {
+      font-family: inherit;
+      font-size: 16px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 9px 10px;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--cyan);
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    /* Readiness Grid */
+    .readiness-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .energy-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .energy-btn {
+      min-height: 44px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .energy-btn.active {
+      background: var(--cyan-bg);
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    .quality-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    /* Set Table */
+    .set-header-grid,
+    .set-row-grid {
+      display: grid;
+      grid-template-columns: 36px 1fr 1fr 68px 46px;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .set-header-grid {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-dim);
+      text-align: center;
+      padding: 6px 4px 4px;
+    }
+
+    .set-row-grid {
+      padding: 6px 4px;
+      border-radius: 12px;
+      background: rgba(11, 15, 23, 0.55);
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .set-row-grid.completed {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+    }
+
+    .set-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--card-elevated);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .set-row-grid.completed .set-num {
+      background: var(--emerald);
+      color: #031911;
+    }
+
+    .set-input {
+      text-align: center;
+      font-weight: 700;
+      padding: 8px 4px !important;
+      min-height: 44px;
+    }
+
+    .set-select {
+      text-align: center;
+      font-weight: 600;
+      padding: 8px 2px !important;
+      min-height: 44px;
+      font-size: 14px !important;
+    }
+
+    .check-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--card-elevated);
+      border: 1px solid var(--border-light);
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .check-btn.done {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #031911;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+    }
+
+    /* Warmup Drawer */
+    .warmup-box {
+      margin-top: 10px;
+      border-radius: 12px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      overflow: hidden;
+    }
+
+    .warmup-toggle {
+      width: 100%;
+      padding: 9px 12px;
+      background: transparent;
+      color: #fcd34d;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .warmup-body {
+      padding: 4px 12px 10px;
+      border-top: 1px solid rgba(245, 158, 11, 0.2);
+    }
+
+    .warmup-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 12.5px;
+      color: #fef3c7;
+      border-bottom: 1px dashed rgba(245, 158, 11, 0.18);
+    }
+    .warmup-row:last-child { border-bottom: none; }
+
+    .warmup-check {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--amber-border);
+      background: rgba(11, 15, 23, 0.5);
+      color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .warmup-check.done {
+      background: var(--amber);
+      color: #1c1002;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Live Session Summary Strip */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-mini {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    /* Floating Smart Rest Timer */
+    .floating-timer {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(74px + var(--safe-bottom));
+      z-index: 45;
+      max-width: 656px;
+      margin: 0 auto;
+      background: rgba(19, 26, 38, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--cyan);
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 20px rgba(56, 189, 248, 0.18);
+      transform: translateY(150%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.2s ease;
+    }
+
+    .floating-timer.visible {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .timer-digits {
+      font-size: 30px;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #fff;
+      line-height: 1;
+      letter-spacing: 0.03em;
+    }
+
+    .timer-bar-track {
+      width: 100%;
+      height: 5px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 9px 0;
+    }
+    .timer-bar-fill {
+      height: 100%;
+      background: var(--cyan);
+      transition: width 0.35s linear;
+    }
+
+    /* Bottom 4-Tab Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(11, 15, 23, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+    }
+
+    .bottom-nav-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .nav-item {
+      background: transparent;
+      color: var(--text-dim);
+      padding: 9px 4px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      min-height: 58px;
+      position: relative;
+      transition: color 0.15s ease;
+    }
+
+    .nav-item.active {
+      color: var(--cyan);
+    }
+
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 22%;
+      right: 22%;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--cyan);
+    }
+
+    /* Charts & KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+    }
+
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 6px 6px;
+      margin-top: 10px;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      right: 10px;
+      background: rgba(19, 26, 38, 0.96);
+      border: 1px solid var(--cyan);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .metric-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .metric-btn {
+      min-height: 36px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .metric-btn.active {
+      background: var(--cyan-bg);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* Weekly Volume Bars */
+    .vol-row {
+      margin-bottom: 10px;
+    }
+    .vol-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .vol-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      border-radius: 999px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(4, 7, 13, 0.82);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border-light);
+      border-radius: 22px 22px 0 0;
+      padding: 18px 16px calc(20px + var(--safe-bottom));
+    }
+
+    @media (min-width: 600px) {
+      .modal-sheet {
+        border-radius: 20px;
+        padding: 20px;
+      }
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--border-light);
+      transition: .2s;
+      border-radius: 999px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .2s;
+      border-radius: 50%;
+    }
+    input:checked + .slider { background-color: var(--emerald); }
+    input:checked + .slider:before { transform: translateX(20px); }
+
+    /* Code Block */
+    .code-box {
+      background: #070a10;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      overflow-x: auto;
+      white-space: pre;
+      max-height: 240px;
+      overflow-y: auto;
+      margin-top: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(68px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      z-index: 100;
+      background: #182334;
+      border: 1px solid var(--emerald);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <div class="brand-title">
+          <span class="brand-dot"></span>
+          <span>HomeGym <span style="color: var(--cyan);">Pro</span></span>
+        </div>
+        <div id="headerDate" class="text-xs muted">กำลังโหลดวันที่...</div>
+      </div>
+
+      <button id="wakeLockBtn" class="wake-btn" onclick="toggleWakeLock()" aria-label="กันจอดับ">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <span id="wakeLockLabel">กันจอดับ: ปิด</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="container">
+
+    <!-- ==================== TAB 1: WORKOUT LOGGER ==================== -->
+    <section id="tab-workout">
+      <!-- Day Selector -->
+      <div id="daySelector" class="day-scroll"></div>
+
+      <!-- Day Header & Quick Actions -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="flex items-center gap-1">
+              <span id="activeDayBadge" class="badge badge-cyan">จันทร์</span>
+              <span id="activeDaySub" class="text-xs muted">อก-ไหล่-หลังแขน</span>
+            </div>
+            <h1 id="activeDayTitle" class="text-lg font-bold" style="margin: 6px 0 0;">Push Day</h1>
+          </div>
+          <div class="flex gap-1">
+            <button class="btn btn-sm btn-secondary" onclick="autoFillPreviousWeights()" title="ดึงน้ำหนักจากรอบล่าสุด">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>ดึงน้ำหนักเก่า</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="dayProgressFill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+        <div class="flex justify-between items-center text-xs muted" style="margin-top: 6px;">
+          <span id="dayProgressLabel">เสร็จแล้ว 0 / 15 เซต</span>
+          <span id="dayVolumeLabel" style="color: var(--emerald); font-weight: 700;">Volume: 0 กก.</span>
+        </div>
+      </div>
+
+      <!-- Collapsible Pre-Workout Readiness Card -->
+      <div class="card" style="padding: 0; overflow: hidden;">
+        <button class="w-full flex items-center justify-between" style="padding: 13px 14px; background: transparent; color: var(--text);" onclick="toggleReadiness()">
+          <div class="flex items-center gap-2">
+            <span style="font-size: 16px;">⚡</span>
+            <div style="text-align: left;">
+              <div class="text-sm font-bold">เช็กความพร้อม & น้ำหนักตัว</div>
+              <div id="readinessSummaryText" class="text-xs muted">กดเพื่อจดน้ำหนักตัว การนอน และแรงวันนี้</div>
+            </div>
+          </div>
+          <svg id="readinessChevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2" style="transition: transform 0.2s;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+
+        <div id="readinessBody" class="hidden" style="padding: 0 14px 14px; border-top: 1px solid var(--border);">
+          <div class="readiness-grid">
+            <div>
+              <label class="text-xs muted font-semibold">น้ำหนักตัวเช้านี้ (กก.)</label>
+              <input type="number" step="0.1" inputmode="decimal" id="rdWeight" placeholder="เช่น 70.5" oninput="updateReadiness()" style="margin-top: 4px;" />
+            </div>
+            <div>
+              <label class="text-xs muted font-semibold">ชั่วโมงการนอน (ชม.)</label>
+              <input type="number" step="0.5" inputmode="decimal" id="rdSleep" placeholder="เช่น 7.5" oninput="updateReadiness()" style="margin-top: 4px;" />
+            </div>
+          </div>
+
+          <div style="margin-top: 12px;">
+            <label class="text-xs muted font-semibold">คุณภาพการนอน</label>
+            <div class="quality-row" id="rdQualityRow">
+              <button type="button" class="energy-btn" data-val="ดี" onclick="setReadinessQuality('ดี')">😴 ดี</button>
+              <button type="button" class="energy-btn" data-val="ปานกลาง" onclick="setReadinessQuality('ปานกลาง')">🙂 ปานกลาง</button>
+              <button type="button" class="energy-btn" data-val="น้อย" onclick="setReadinessQuality('น้อย')">🥱 น้อย</button>
+            </div>
+          </div>
+
+          <div style="margin-top: 12px;">
+            <label class="text-xs muted font-semibold">ระดับแรงวันนี้ (1 = ล้ามาก, 5 = ฟิตเต็มร้อย)</label>
+            <div class="energy-row" id="rdEnergyRow">
+              <button type="button" class="energy-btn" data-val="1" onclick="setReadinessEnergy(1)">1</button>
+              <button type="button" class="energy-btn" data-val="2" onclick="setReadinessEnergy(2)">2</button>
+              <button type="button" class="energy-btn" data-val="3" onclick="setReadinessEnergy(3)">3</button>
+              <button type="button" class="energy-btn" data-val="4" onclick="setReadinessEnergy(4)">4</button>
+              <button type="button" class="energy-btn" data-val="5" onclick="setReadinessEnergy(5)">5</button>
+            </div>
+          </div>
+
+          <div style="margin-top: 12px;">
+            <label class="text-xs muted font-semibold">อาการตึง / โน้ตก่อนหรือหลังเล่น</label>
+            <textarea id="rdNotes" rows="2" placeholder="เช่น ไหล่ขวาตึงนิดหน่อย หรือวันนี้แรงมาดีมาก..." oninput="updateReadiness()" style="margin-top: 4px;"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exercises List -->
+      <div id="exerciseList"></div>
+
+      <!-- Add Custom Exercise Button -->
+      <button class="btn btn-ghost w-full" style="margin-bottom: 14px; border-style: dashed;" onclick="openAddExerciseModal()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        <span>เพิ่มท่าใหม่ในวันนี้</span>
+      </button>
+
+      <!-- Live Session Summary & Action Buttons -->
+      <div class="card" style="border-color: var(--border-light);">
+        <div class="summary-strip" style="margin-bottom: 12px;">
+          <div class="stat-mini">
+            <div class="text-xs muted">เซตที่ทำสำเร็จ</div>
+            <div id="bottomSetsStat" class="text-lg font-bold" style="color: var(--cyan); margin-top: 2px;">0 / 15</div>
+          </div>
+          <div class="stat-mini">
+            <div class="text-xs muted">Volume รวมวันนี้</div>
+            <div id="bottomVolStat" class="text-lg font-bold" style="color: var(--emerald); margin-top: 2px;">0 กก.</div>
+          </div>
+        </div>
+
+        <div class="flex-col gap-2">
+          <button class="btn btn-emerald w-full" onclick="saveWorkoutSession()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>บันทึกเซสชันลงประวัติ</span>
+          </button>
+
+          <button class="btn btn-gradient w-full" onclick="copyGeminiReport()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span>คัดลอกสรุปส่งให้ Gemini วิเคราะห์</span>
+          </button>
+
+          <button class="btn btn-sm btn-ghost w-full" style="margin-top: 2px;" onclick="confirmClearCurrentDay()">
+            ล้างค่าที่กรอกวันนี้ (เริ่มใหม่)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PROGRESS & CHARTS ==================== -->
+    <section id="tab-progress" class="hidden" style="padding-top: 12px;">
+      <!-- Demo Data Banner (Shown ONLY if history is empty) -->
+      <div id="demoBanner" class="card hidden" style="border-color: var(--cyan-border); background: var(--cyan-bg);">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-bold" style="color: #fff;">ยังไม่มีประวัติการฝึก</div>
+            <div class="text-xs" style="color: #bae6fd;">ลองโหลดข้อมูลตัวอย่างเพื่อดูหน้าตากราฟสถิติก่อนเริ่มเล่นจริงได้ครับ</div>
+          </div>
+          <button class="btn btn-sm btn-primary" onclick="loadDemoData()">โหลดตัวอย่าง</button>
+        </div>
+      </div>
+
+      <!-- Clear Demo Data Banner -->
+      <div id="clearDemoBanner" class="card hidden" style="border-color: var(--amber-border); background: var(--amber-bg);">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-semibold" style="color: #fde68a;">กำลังแสดงผลร่วมกับข้อมูลตัวอย่าง (Demo)</div>
+          <button class="btn btn-sm btn-danger" onclick="clearDemoData()">ลบข้อมูลตัวอย่าง</button>
+        </div>
+      </div>
+
+      <!-- Exercise Progress Card -->
+      <div class="card">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-base font-bold" style="margin: 0;">📈 พัฒนาการรายท่า</h2>
+          <span class="badge badge-cyan">Offline SVG</span>
+        </div>
+
+        <div style="margin-top: 10px;">
+          <select id="chartExerciseSelect" onchange="renderProgressTab()"></select>
+        </div>
+
+        <div class="metric-tabs">
+          <button class="metric-btn active" data-metric="maxWeight" onclick="setChartMetric('maxWeight')">น้ำหนักสูงสุด</button>
+          <button class="metric-btn" data-metric="est1rm" onclick="setChartMetric('est1rm')">Est. 1RM</button>
+          <button class="metric-btn" data-metric="volume" onclick="setChartMetric('volume')">Volume รวม</button>
+        </div>
+
+        <div class="kpi-grid" style="margin-top: 12px;">
+          <div class="kpi-card">
+            <div class="text-xs muted">PR สูงสุด</div>
+            <div id="kpiPR" class="text-lg font-bold" style="color: var(--emerald); margin-top: 2px;">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="text-xs muted">Est. 1RM ล่าสุด</div>
+            <div id="kpi1RM" class="text-lg font-bold" style="color: var(--cyan); margin-top: 2px;">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="text-xs muted">จำนวนเซสชัน</div>
+            <div id="kpiCount" class="text-lg font-bold" style="margin-top: 2px;">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="text-xs muted">แนวโน้มพัฒนา</div>
+            <div id="kpiTrend" class="text-lg font-bold" style="margin-top: 2px;">-</div>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <div id="exChartTooltip" class="chart-tooltip hidden"></div>
+          <div id="exChartContainer"></div>
+        </div>
+      </div>
+
+      <!-- Bodyweight Trend Card -->
+      <div class="card">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-base font-bold" style="margin: 0;">⚖️ แนวโน้มน้ำหนักตัว</h2>
+          <div id="bwDeltaBadge" class="badge badge-slate">-</div>
+        </div>
+        <div class="flex items-center gap-3 text-xs muted" style="margin-top: 6px;">
+          <span>ล่าสุด: <strong id="bwLatest" style="color: #fff;">-</strong></span>
+          <span>เริ่มต้น: <strong id="bwFirst" style="color: #fff;">-</strong></span>
+        </div>
+        <div class="chart-wrap">
+          <div id="bwChartTooltip" class="chart-tooltip hidden"></div>
+          <div id="bwChartContainer"></div>
+        </div>
+      </div>
+
+      <!-- Weekly Volume Overview -->
+      <div class="card">
+        <div class="flex items-center justify-between gap-2" style="margin-bottom: 12px;">
+          <h2 class="text-base font-bold" style="margin: 0;">🔥 วอลลุ่มรวม 7 วันล่าสุด</h2>
+          <span id="weeklyTotalSets" class="badge badge-emerald">0 เซต</span>
+        </div>
+        <div id="weeklyVolumeContainer"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: HISTORY ==================== -->
+    <section id="tab-history" class="hidden" style="padding-top: 12px;">
+      <div class="flex items-center justify-between" style="margin-bottom: 12px;">
+        <h2 class="text-lg font-bold" style="margin: 0;">ประวัติการฝึกทั้งหมด</h2>
+        <span id="historyTotalBadge" class="badge badge-cyan">0 ครั้ง</span>
+      </div>
+      <div id="historyList"></div>
+    </section>
+
+    <!-- ==================== TAB 4: SYNC & SETTINGS ==================== -->
+    <section id="tab-settings" class="hidden" style="padding-top: 12px;">
+      <!-- Google Sheets Cloud Sync Card -->
+      <div class="card">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold" style="margin: 0;">☁️ ซิงก์ Google Sheets อัตโนมัติ</h2>
+            <p class="text-xs muted" style="margin: 3px 0 0;">เก็บข้อมูลขึ้นคลาวด์ฟรี ซิงก์ข้ามมือถือกับคอมได้</p>
+          </div>
+          <span id="syncStatusPill" class="badge badge-slate">ยังไม่เชื่อมต่อ</span>
+        </div>
+
+        <div style="margin-top: 12px;">
+          <label class="text-xs muted font-semibold">Google Apps Script Web App URL</label>
+          <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" oninput="saveSyncSettings()" style="margin-top: 4px;" />
+        </div>
+
+        <div class="flex items-center justify-between" style="margin-top: 12px; padding: 10px 12px; background: var(--bg); border-radius: 12px; border: 1px solid var(--border);">
+          <div>
+            <div class="text-sm font-semibold">ซิงก์อัตโนมัติเมื่อกดบันทึกเซสชัน</div>
+            <div class="text-xs muted">ส่งข้อมูลขึ้น Sheets ทันทีหลังจบวัน</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="autoSyncToggle" onchange="saveSyncSettings()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="flex gap-2" style="margin-top: 12px;">
+          <button class="btn btn-primary w-full" onclick="pushToGoogleSheets()">⬆️ ส่งขึ้น Sheets</button>
+          <button class="btn btn-secondary w-full" onclick="pullFromGoogleSheets()">⬇️ ดึงจาก Sheets</button>
+        </div>
+
+        <div id="lastSyncInfo" class="text-xs muted" style="margin-top: 10px;">ยังไม่เคยซิงก์ข้อมูล</div>
+
+        <!-- Expandable Setup Guide -->
+        <div style="margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px;">
+          <button class="w-full flex items-center justify-between text-sm font-bold" style="background: transparent; color: var(--cyan); padding: 4px 0;" onclick="toggleGasGuide()">
+            <span>📖 คู่มือผูก Google Sheets ฟรี (ทำครั้งเดียวจบ)</span>
+            <svg id="gasGuideChevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+
+          <div id="gasGuideBody" class="hidden" style="margin-top: 10px;">
+            <ol class="text-xs muted" style="padding-left: 18px; line-height: 1.7; margin: 0 0 10px;">
+              <li>สร้างไฟล์ <strong>Google Sheets</strong> ใหม่ใน Google Drive ของคุณ (ตั้งชื่อเช่น <em>HomeGym Log</em>)</li>
+              <li>กดเมนูด้านบน <strong>ส่วนขยาย (Extensions) → Apps Script</strong></li>
+              <li>ลบโค้ดเดิมทั้งหมด แล้ววางโค้ดด้านล่างนี้ลงไป กดไอคอนแผ่นดิสก์เพื่อ <strong>บันทึก</strong></li>
+              <li>กดปุ่ม <strong>ทำให้ใช้งานได้ (Deploy) → การทำให้ใช้งานได้รายการใหม่ (New deployment)</strong> เลือกประเภทเป็น <strong>เว็บแอป (Web app)</strong></li>
+              <li>ตั้งค่าผู้มีสิทธิ์เข้าถึงเป็น <strong>ทุกคน (Anyone)</strong> แล้วกด Deploy จากนั้นคัดลอก <strong>Web app URL</strong> มาวางในช่องด้านบนได้เลยครับ</li>
+            </ol>
+
+            <button class="btn btn-sm btn-emerald w-full" onclick="copyGasCode()">📋 คัดลอกโค้ด Apps Script (Code.gs)</button>
+            <pre id="gasCodeBlock" class="code-box"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Backup & Export Card -->
+      <div class="card">
+        <h2 class="text-base font-bold" style="margin: 0 0 10px;">💾 สำรองและจัดการข้อมูล</h2>
+
+        <div class="flex-col gap-2">
+          <button class="btn btn-secondary w-full" onclick="exportCSV()">📊 ส่งออกไฟล์ CSV (เปิดใน Excel / Sheets)</button>
+          <div class="flex gap-2">
+            <button class="btn btn-secondary w-full" onclick="exportJSON()">⬇️ สำรองไฟล์ JSON</button>
+            <label class="btn btn-secondary w-full" style="cursor: pointer;">
+              <span>⬆️ นำเข้า JSON</span>
+              <input type="file" accept=".json" class="hidden" onchange="importJSON(event)" />
+            </label>
+          </div>
+
+          <hr style="border: none; border-top: 1px solid var(--border); margin: 6px 0;" />
+
+          <button class="btn btn-ghost w-full" onclick="confirmResetTemplates()">รีเซ็ตตารางท่าฝึกกลับเป็นค่าเริ่มต้น 5 วัน (ประวัติไม่หาย)</button>
+          <button class="btn btn-danger w-full" onclick="confirmClearAllData()">ล้างข้อมูลทั้งหมดในเครื่อง</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FLOATING SMART REST TIMER -->
+  <div id="floatingTimer" class="floating-timer">
+    <div class="flex items-center justify-between gap-2">
+      <div style="min-width: 0;">
+        <div class="text-xs font-semibold" style="color: var(--cyan);">⏱️ กำลังพักระหว่างเซต</div>
+        <div id="timerExName" class="text-sm font-bold truncate" style="color: #fff;">Flat Dumbbell Bench Press</div>
+      </div>
+      <div id="timerDigits" class="timer-digits">02:00</div>
+    </div>
+
+    <div class="timer-bar-track">
+      <div id="timerBarFill" class="timer-bar-fill" style="width: 100%;"></div>
+    </div>
+
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex gap-1">
+        <button class="btn btn-sm btn-secondary" onclick="adjustTimer(-15)">-15วิ</button>
+        <button class="btn btn-sm btn-secondary" onclick="adjustTimer(30)">+30วิ</button>
+      </div>
+      <div class="flex gap-1">
+        <button id="timerPauseBtn" class="btn btn-sm btn-primary" onclick="toggleTimerPause()">หยุดชั่วคราว</button>
+        <button class="btn btn-sm btn-ghost" onclick="stopTimer()">ข้าม</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM 4-TAB NAVIGATION -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-item active" data-tab="workout" onclick="switchTab('workout')">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11M6.5 17.5h11M4 10v4M20 10v4M7 7v10M17 7v10"/></svg>
+        <span>ฝึกวันนี้</span>
+      </button>
+      <button class="nav-item" data-tab="progress" onclick="switchTab('progress')">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>กราฟสถิติ</span>
+      </button>
+      <button class="nav-item" data-tab="history" onclick="switchTab('history')">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>ประวัติ</span>
+      </button>
+      <button class="nav-item" data-tab="settings" onclick="switchTab('settings')">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+        <span>ซิงก์/ตั้งค่า</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL: SWAP / EDIT EXERCISE -->
+  <div id="editExModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('editExModal')">
+    <div class="modal-sheet">
+      <div class="flex items-center justify-between" style="margin-bottom: 14px;">
+        <h3 id="editModalTitle" class="text-base font-bold" style="margin: 0;">สลับท่า / แก้ไขรายละเอียด</h3>
+        <button class="btn btn-sm btn-ghost" onclick="closeModal('editExModal')">ปิด</button>
+      </div>
+
+      <div id="swapPresetsSection" style="margin-bottom: 14px;">
+        <label class="text-xs muted font-semibold">เลือกท่าสำรองด่วน (กดเพื่อเปลี่ยนทันที)</label>
+        <div id="swapPresetsList" class="flex-col gap-1" style="margin-top: 6px;"></div>
+      </div>
+
+      <div class="flex-col gap-2">
+        <div>
+          <label class="text-xs muted font-semibold">ชื่อท่าฝึก (พิมพ์เองได้)</label>
+          <input type="text" id="editExName" style="margin-top: 4px;" />
+        </div>
+
+        <div class="readiness-grid" style="margin-top: 0;">
+          <div>
+            <label class="text-xs muted font-semibold">ครั้งขั้นต่ำ (Min Reps)</label>
+            <input type="number" inputmode="numeric" id="editExMinReps" style="margin-top: 4px;" />
+          </div>
+          <div>
+            <label class="text-xs muted font-semibold">ครั้งเพดานบน (Max Reps)</label>
+            <input type="number" inputmode="numeric" id="editExMaxReps" style="margin-top: 4px;" />
+          </div>
+        </div>
+
+        <div class="readiness-grid" style="margin-top: 0;">
+          <div>
+            <label class="text-xs muted font-semibold">เวลาพัก (วินาที)</label>
+            <input type="number" inputmode="numeric" id="editExRest" style="margin-top: 4px;" />
+          </div>
+          <div>
+            <label class="text-xs muted font-semibold">จำนวนเซตเริ่มต้น</label>
+            <input type="number" inputmode="numeric" id="editExSets" style="margin-top: 4px;" />
+          </div>
+        </div>
+
+        <div class="flex gap-2" style="margin-top: 10px;">
+          <button id="deleteExBtn" class="btn btn-danger" style="flex: 0 0 auto;" onclick="deleteEditingExercise()">ลบท่านี้</button>
+          <button class="btn btn-primary w-full" onclick="saveEditingExercise()">บันทึกการแก้ไข</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GEMINI REPORT PREVIEW / FALLBACK COPY -->
+  <div id="reportModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('reportModal')">
+    <div class="modal-sheet">
+      <div class="flex items-center justify-between" style="margin-bottom: 10px;">
+        <h3 class="text-base font-bold" style="margin: 0;">📋 สรุปผลการฝึกส่งให้ Gemini</h3>
+        <button class="btn btn-sm btn-ghost" onclick="closeModal('reportModal')">ปิด</button>
+      </div>
+      <div class="badge badge-emerald w-full" style="justify-content: center; margin-bottom: 10px; padding: 8px;">
+        คัดลอกลงคลิปบอร์ดแล้ว! นำไปวาง (Paste) ในแชท Gemini ได้เลย
+      </div>
+      <textarea id="reportModalText" rows="12" readonly class="font-mono text-xs" style="line-height: 1.5;"></textarea>
+      <button class="btn btn-primary w-full" style="margin-top: 10px;" onclick="manualCopyReport()">คัดลอกอีกครั้ง</button>
+    </div>
+  </div>
+
+  <!-- MODAL: CUSTOM CONFIRMATION -->
+  <div id="confirmModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('confirmModal')">
+    <div class="modal-sheet" style="max-width: 400px;">
+      <h3 id="confirmTitle" class="text-base font-bold" style="margin: 0 0 8px;">ยืนยันการทำรายการ</h3>
+      <p id="confirmMessage" class="text-sm muted" style="margin: 0 0 16px;"></p>
+      <div class="flex gap-2">
+        <button class="btn btn-secondary w-full" onclick="closeModal('confirmModal')">ยกเลิก</button>
+        <button id="confirmOkBtn" class="btn btn-danger w-full">ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast">แจ้งเตือน</div>
+
+  <script>
+    // =========================================================================
+    // 1. DEFAULT 5-DAY WORKOUT PLAN
+    // =========================================================================
+    const DEFAULT_PLAN = [
+      {
+        id: 'push',
+        dayShort: 'จันทร์',
+        title: 'จันทร์ • Push Day',
+        subtitle: 'อก-ไหล่-หลังแขน | 5 ท่า 15 เซต',
+        jsDay: 1,
+        exercises: [
+          {
+            id: 'push_1',
+            name: 'Flat Dumbbell Bench Press',
+            sets: 3, minReps: 6, maxReps: 8, rest: 180, defaultWeight: 12.5,
+            primaryCompound: true,
+            swaps: ['Flat Dumbbell Bench Press', 'Neutral-Grip DB Bench Press', 'Decline DB Bench Press']
+          },
+          {
+            id: 'push_2',
+            name: 'Incline Dumbbell Press (เบาะ 30°)',
+            sets: 3, minReps: 8, maxReps: 10, rest: 120, defaultWeight: 12,
+            swaps: ['Incline Dumbbell Press (เบาะ 30°)', 'Incline Dumbbell Chest Fly', 'Low-to-High Cable Fly']
+          },
+          {
+            id: 'push_3',
+            name: 'Seated Dumbbell Shoulder Press',
+            sets: 3, minReps: 6, maxReps: 8, rest: 120, defaultWeight: 10,
+            swaps: ['Seated Dumbbell Shoulder Press', 'Seated Dumbbell Arnold Press', 'Standing DB Overhead Press']
+          },
+          {
+            id: 'push_4',
+            name: 'Single-Arm Cable Lateral Raise',
+            sets: 3, minReps: 12, maxReps: 15, rest: 60, defaultWeight: 3,
+            swaps: ['Single-Arm Cable Lateral Raise', 'Standing DB Side Raises', 'Leaning-Away DB Lateral Raise']
+          },
+          {
+            id: 'push_5',
+            name: 'Overhead Cable Triceps Extension',
+            sets: 3, minReps: 10, maxReps: 12, rest: 90, defaultWeight: 7.5,
+            swaps: ['Overhead Cable Triceps Extension', 'Cable Triceps Pushdown', 'DB Overhead Triceps Extension', 'Triceps Kickback']
+          }
+        ]
+      },
+      {
+        id: 'lowerA',
+        dayShort: 'อังคาร',
+        title: 'อังคาร • Lower A',
+        subtitle: 'เน้นหน้าขา & แกนกลาง | 5 ท่า 14 เซต',
+        jsDay: 2,
+        exercises: [
+          {
+            id: 'lowA_1',
+            name: 'Heel-Elevated Dumbbell Squat (หนุนส้นเท้า)',
+            sets: 3, minReps: 6, maxReps: 8, rest: 180, defaultWeight: 14,
+            primaryCompound: true,
+            swaps: ['Heel-Elevated Dumbbell Squat (หนุนส้นเท้า)', 'Goblet Squat', 'Dumbbell Front Squat']
+          },
+          {
+            id: 'lowA_2',
+            name: 'Bulgarian Split Squat',
+            sets: 3, minReps: 8, maxReps: 10, rest: 120, defaultWeight: 5,
+            swaps: ['Bulgarian Split Squat', 'Dumbbell Forward Lunge', 'Dumbbell Step-Up']
+          },
+          {
+            id: 'lowA_3',
+            name: 'Leg Extension (บนม้านั่ง)',
+            sets: 3, minReps: 10, maxReps: 15, rest: 90, defaultWeight: 24,
+            swaps: ['Leg Extension (บนม้านั่ง)', 'Single-Leg Extension', 'Bodyweight Sissy Squat']
+          },
+          {
+            id: 'lowA_4',
+            name: 'Standing Single-Leg Dumbbell Calf Raise',
+            sets: 3, minReps: 12, maxReps: 15, rest: 60, defaultWeight: 10.5,
+            swaps: ['Standing Single-Leg Dumbbell Calf Raise', 'Standing Two-Leg DB Calf Raise', 'Seated DB Calf Raise']
+          },
+          {
+            id: 'lowA_5',
+            name: 'Kneeling Cable Crunch (รอกบน)',
+            sets: 2, minReps: 12, maxReps: 15, rest: 60, defaultWeight: 10,
+            swaps: ['Kneeling Cable Crunch (รอกบน)', 'Bench Leg Raise', 'Weighted Plank']
+          }
+        ]
+      },
+      {
+        id: 'pull',
+        dayShort: 'พฤหัส',
+        title: 'พฤหัส • Pull Day',
+        subtitle: 'หลัง-ไหล่หลัง-หน้าแขน | 5 ท่า 14 เซต',
+        jsDay: 4,
+        exercises: [
+          {
+            id: 'pull_1',
+            name: 'Wide-Grip Lat Pulldown',
+            sets: 3, minReps: 6, maxReps: 8, rest: 150, defaultWeight: 14,
+            primaryCompound: true,
+            swaps: ['Wide-Grip Lat Pulldown', 'Neutral-Grip Lat Pulldown', 'Single-Arm Cable Lat Pulldown']
+          },
+          {
+            id: 'pull_2',
+            name: 'Seated Cable Row (จับแคบ/มือขนาน)',
+            sets: 3, minReps: 8, maxReps: 10, rest: 120, defaultWeight: 24,
+            swaps: ['Seated Cable Row (จับแคบ/มือขนาน)', 'Chest-Supported Incline DB Row', 'Bent-Over DB Row']
+          },
+          {
+            id: 'pull_3',
+            name: 'Cable Face Pull',
+            sets: 3, minReps: 12, maxReps: 15, rest: 60, defaultWeight: 5,
+            swaps: ['Cable Face Pull', 'Dumbbell Reverse Fly', 'Chest-Supported Rear Delt Fly']
+          },
+          {
+            id: 'pull_4',
+            name: 'Dumbbell Shrug',
+            sets: 2, minReps: 12, maxReps: 15, rest: 60, defaultWeight: 12,
+            swaps: ['Dumbbell Shrug', 'Cable Shrug', 'Behind-the-Back Cable Shrug']
+          },
+          {
+            id: 'pull_5',
+            name: 'Dumbbell Preacher Curl (บนเบาะเล่นแขน)',
+            sets: 3, minReps: 8, maxReps: 12, rest: 90, defaultWeight: 7.5,
+            swaps: ['Dumbbell Preacher Curl (บนเบาะเล่นแขน)', 'Incline Dumbbell Curl', 'Cable Biceps Curl']
+          }
+        ]
+      },
+      {
+        id: 'lowerB',
+        dayShort: 'ศุกร์',
+        title: 'ศุกร์ • Lower B',
+        subtitle: 'เน้นหลังขา & ก้น | 5 ท่า 14 เซต',
+        jsDay: 5,
+        exercises: [
+          {
+            id: 'lowB_1',
+            name: 'Dumbbell Romanian Deadlift (RDL)',
+            sets: 3, minReps: 6, maxReps: 8, rest: 180, defaultWeight: 14,
+            primaryCompound: true,
+            swaps: ['Dumbbell Romanian Deadlift (RDL)', 'Dumbbell Stiff-Leg Deadlift (SLDL)', 'Single-Leg DB RDL']
+          },
+          {
+            id: 'lowB_2',
+            name: 'Dumbbell Reverse Lunge',
+            sets: 3, minReps: 8, maxReps: 10, rest: 120, defaultWeight: 5,
+            swaps: ['Dumbbell Reverse Lunge', 'Walking Dumbbell Lunge', 'Bulgarian Split Squat']
+          },
+          {
+            id: 'lowB_3',
+            name: 'Lying Leg Curl (บนม้านั่ง)',
+            sets: 3, minReps: 10, maxReps: 12, rest: 90, defaultWeight: 15,
+            swaps: ['Lying Leg Curl (บนม้านั่ง)', 'Dumbbell Leg Curl', 'Cable Pull-Through']
+          },
+          {
+            id: 'lowB_4',
+            name: 'Dumbbell Hip Thrust (พาดหลังบนม้านั่ง)',
+            sets: 3, minReps: 10, maxReps: 12, rest: 120, defaultWeight: 15,
+            swaps: ['Dumbbell Hip Thrust (พาดหลังบนม้านั่ง)', 'Glute Bridge', 'Cable Pull-Through (รอกล่าง)']
+          },
+          {
+            id: 'lowB_5',
+            name: 'Seated Dumbbell Calf Raise',
+            sets: 2, minReps: 15, maxReps: 20, rest: 60, defaultWeight: 10.5,
+            swaps: ['Seated Dumbbell Calf Raise', 'Standing Single-Leg Calf Raise']
+          }
+        ]
+      },
+      {
+        id: 'upper',
+        dayShort: 'อาทิตย์',
+        title: 'อาทิตย์ • Upper Day',
+        subtitle: 'รวมช่วงบน มุมเสริม | 6 ท่า 16 เซต',
+        jsDay: 0,
+        exercises: [
+          {
+            id: 'up_1',
+            name: 'Decline หรือ Neutral-Grip Dumbbell Press',
+            sets: 3, minReps: 8, maxReps: 10, rest: 120, defaultWeight: 12,
+            primaryCompound: true,
+            swaps: ['Decline หรือ Neutral-Grip Dumbbell Press', 'Flat Dumbbell Chest Fly', 'Weighted Push-Up']
+          },
+          {
+            id: 'up_2',
+            name: 'Single-Arm Dumbbell Row',
+            sets: 3, minReps: 8, maxReps: 10, rest: 120, defaultWeight: 14.5,
+            swaps: ['Single-Arm Dumbbell Row', 'Chest-Supported DB Row', 'Seated Cable Row']
+          },
+          {
+            id: 'up_3',
+            name: 'Underhand Close-Grip Lat Pulldown',
+            sets: 3, minReps: 8, maxReps: 12, rest: 120, defaultWeight: 14,
+            swaps: ['Underhand Close-Grip Lat Pulldown', 'One-Arm Lat Pulldown', 'Straight-Arm Cable Pulldown']
+          },
+          {
+            id: 'up_4',
+            name: 'Leaning-Away Dumbbell Lateral Raise',
+            sets: 3, minReps: 12, maxReps: 15, rest: 60, defaultWeight: 3,
+            swaps: ['Leaning-Away Dumbbell Lateral Raise', 'Standing DB Side Raises', 'Single-Arm Cable Lateral Raise']
+          },
+          {
+            id: 'up_5',
+            name: 'Dumbbell Hammer Curl',
+            sets: 2, minReps: 10, maxReps: 12, rest: 15, defaultWeight: 8,
+            superset: 'Superset A',
+            swaps: ['Dumbbell Hammer Curl', 'Cross-Body Hammer Curl', 'Cable Rope Hammer Curl']
+          },
+          {
+            id: 'up_6',
+            name: 'Flat Dumbbell Skullcrusher',
+            sets: 2, minReps: 10, maxReps: 12, rest: 75, defaultWeight: 7.5,
+            superset: 'Superset B',
+            swaps: ['Flat Dumbbell Skullcrusher', 'Incline DB Overhead Extension', 'Cable Triceps Pushdown']
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. GOOGLE APPS SCRIPT TEMPLATE (Code.gs)
+    // =========================================================================
+    const GAS_CODE_TEMPLATE = `// วางโค้ดนี้ใน Google Apps Script (Code.gs) แล้ว Deploy เป็น Web App (Anyone)
+function doGet(e) {
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const sheet = ss.getSheetByName('AppBackup');
+    if (!sheet || sheet.getLastRow() < 1) {
+      return jsonResponse({ status: 'ok', data: null });
+    }
+    const raw = sheet.getRange(1, 1).getValue();
+    return jsonResponse({ status: 'ok', data: raw ? JSON.parse(raw) : null });
+  } catch (err) {
+    return jsonResponse({ status: 'error', message: err.toString() });
+  }
+}
+
+function doPost(e) {
+  try {
+    const payload = JSON.parse(e.postData.contents);
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    // 1. บันทึก Full JSON State ลงชีต AppBackup
+    let backupSheet = ss.getSheetByName('AppBackup');
+    if (!backupSheet) backupSheet = ss.insertSheet('AppBackup');
+    backupSheet.getRange(1, 1).setValue(JSON.stringify(payload.state));
+    backupSheet.getRange(1, 2).setValue(new Date().toISOString());
+
+    // 2. บันทึกแถวอ่านง่ายลงชีต Workouts และ Readiness (ถ้ามีเซสชันใหม่)
+    if (payload.latestSession) {
+      const sess = payload.latestSession;
+      let wSheet = ss.getSheetByName('Workouts');
+      if (!wSheet) {
+        wSheet = ss.insertSheet('Workouts');
+        wSheet.appendRow(['Date', 'Day', 'Exercise', 'Set', 'Weight_kg', 'Reps', 'RIR', 'Volume']);
+      }
+      (sess.exercises || []).forEach(ex => {
+        (ex.sets || []).forEach((s, idx) => {
+          wSheet.appendRow([
+            sess.dateDisplay, sess.dayTitle, ex.name, idx + 1,
+            s.weight, s.reps, s.rir, (Number(s.weight) || 0) * (Number(s.reps) || 0)
+          ]);
+        });
+      });
+
+      if (sess.readiness) {
+        let rSheet = ss.getSheetByName('Readiness');
+        if (!rSheet) {
+          rSheet = ss.insertSheet('Readiness');
+          rSheet.appendRow(['Date', 'Day', 'Bodyweight_kg', 'Sleep_hrs', 'Sleep_Quality', 'Energy_1_5', 'Notes']);
+        }
+        const rd = sess.readiness;
+        rSheet.appendRow([
+          sess.dateDisplay, sess.dayTitle, rd.weight || '', rd.sleep || '',
+          rd.quality || '', rd.energy || '', rd.notes || ''
+        ]);
+      }
+    }
+
+    return jsonResponse({ status: 'ok', syncedAt: new Date().toISOString() });
+  } catch (err) {
+    return jsonResponse({ status: 'error', message: err.toString() });
+  }
+}
+
+function jsonResponse(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT
+    // =========================================================================
+    const STORE_KEY = 'homegym_pro_state_v2';
+
+    let appState = {
+      activeTab: 'workout',
+      activeDayId: 'push',
+      plan: JSON.parse(JSON.stringify(DEFAULT_PLAN)),
+      drafts: {},        // { [dayId]: { readiness: {...}, exercises: { [exId]: [{weight, reps, rir, done}] }, warmups: { [exId]: [bool,bool,bool] } } }
+      history: [],       // [{ id, dateISO, dateDisplay, dayId, dayTitle, totalVolume, totalSets, readiness, exercises: [...], isDemo? }]
+      bodyweightLog: [], // [{ dateISO, dateDisplay, weight, isDemo? }]
+      settings: {
+        gasUrl: '',
+        autoSync: false,
+        lastSync: ''
+      }
+    };
+
+    let chartMetric = 'maxWeight';
+    let editingContext = null; // { mode: 'edit'|'add', dayId, exId }
+    let audioCtx = null;
+    let wakeLockSentinel = null;
+    let wakeLockDesired = false;
+
+    // Timer State
+    let timer = {
+      active: false,
+      paused: false,
+      total: 120,
+      remaining: 120,
+      label: '',
+      interval: null
+    };
+
+    function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = Object.assign(appState, parsed);
+          if (!Array.isArray(appState.plan) || appState.plan.length === 0) {
+            appState.plan = clone(DEFAULT_PLAN);
+          }
+          if (!appState.settings) appState.settings = { gasUrl: '', autoSync: false, lastSync: '' };
+          if (!Array.isArray(appState.history)) appState.history = [];
+          if (!Array.isArray(appState.bodyweightLog)) appState.bodyweightLog = [];
+          if (!appState.drafts) appState.drafts = {};
+        } else {
+          // Match today's day of week on first load
+          const today = new Date().getDay();
+          const match = appState.plan.find(d => d.jsDay === today);
+          appState.activeDayId = match ? match.id : 'push';
+        }
+      } catch (e) {
+        console.error('State load error:', e);
+      }
+
+      appState.plan.forEach(d => ensureDayDraft(d.id));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('State save error:', e);
+      }
+    }
+
+    function ensureDayDraft(dayId) {
+      const day = appState.plan.find(d => d.id === dayId);
+      if (!day) return;
+
+      if (!appState.drafts[dayId]) {
+        appState.drafts[dayId] = {
+          readiness: { weight: '', sleep: '', quality: 'ดี', energy: 3, notes: '' },
+          exercises: {},
+          warmups: {},
+          warmupOpen: {}
+        };
+      }
+      const draft = appState.drafts[dayId];
+      if (!draft.readiness) draft.readiness = { weight: '', sleep: '', quality: 'ดี', energy: 3, notes: '' };
+      if (!draft.exercises) draft.exercises = {};
+      if (!draft.warmups) draft.warmups = {};
+      if (!draft.warmupOpen) draft.warmupOpen = {};
+
+      day.exercises.forEach(ex => {
+        if (!draft.exercises[ex.id] || draft.exercises[ex.id].length === 0) {
+          const prev = getPreviousExerciseStats(ex.name);
+          const initW = prev ? prev.topWeight : (ex.defaultWeight || 10);
+          draft.exercises[ex.id] = Array.from({ length: ex.sets }, () => ({
+            weight: initW,
+            reps: '',
+            rir: '2',
+            done: false
+          }));
+        }
+        if (!draft.warmups[ex.id]) {
+          draft.warmups[ex.id] = [false, false, false];
+        }
+      });
+    }
+
+    function getPreviousExerciseStats(exName) {
+      for (const sess of appState.history) {
+        if (!sess.exercises) continue;
+        const found = sess.exercises.find(e => e.name === exName);
+        if (found && found.sets && found.sets.length > 0) {
+          let topWeight = 0;
+          found.sets.forEach(s => { if (Number(s.weight) > topWeight) topWeight = Number(s.weight); });
+          return {
+            dateDisplay: sess.dateDisplay,
+            topWeight,
+            sets: found.sets,
+            repsStr: found.sets.map(s => s.reps).join('-')
+          };
+        }
+      }
+      return null;
+    }
+
+    // =========================================================================
+    // 4. PWA MANIFEST & SCREEN WAKE LOCK & AUDIO UNLOCK
+    // =========================================================================
+    function injectDynamicManifest() {
+      try {
+        const manifest = {
+          name: 'HomeGym 5-Day Powerbuilding Tracker Pro',
+          short_name: 'HomeGym Pro',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#0b0f17',
+          theme_color: '#0b0f17',
+          orientation: 'portrait'
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) {}
+    }
+
+    function unlockAudio() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      } catch (e) {}
+    }
+    document.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
+    document.addEventListener('click', unlockAudio, { once: true });
+
+    async function requestWakeLock() {
+      if (!('wakeLock' in navigator)) {
+        showToast('เบราว์เซอร์นี้ไม่รองรับโหมดกันจอดับ (Wake Lock)');
+        wakeLockDesired = false;
+        updateWakeLockUI(false);
+        return;
+      }
+      try {
+        wakeLockSentinel = await navigator.wakeLock.request('screen');
+        wakeLockSentinel.addEventListener('release', () => {
+          updateWakeLockUI(false);
+        });
+        updateWakeLockUI(true);
+      } catch (err) {
+        updateWakeLockUI(false);
+      }
+    }
+
+    async function toggleWakeLock() {
+      if (wakeLockDesired) {
+        wakeLockDesired = false;
+        if (wakeLockSentinel) {
+          try { await wakeLockSentinel.release(); } catch (e) {}
+          wakeLockSentinel = null;
+        }
+        updateWakeLockUI(false);
+        showToast('ปิดโหมดกันจอดับแล้ว');
+      } else {
+        wakeLockDesired = true;
+        await requestWakeLock();
+        if (wakeLockSentinel) showToast('เปิดกันจอดับแล้ว ☀️ หน้าจอจะไม่ดับระหว่างพัก');
+      }
+    }
+
+    function updateWakeLockUI(isOn) {
+      const btn = document.getElementById('wakeLockBtn');
+      const label = document.getElementById('wakeLockLabel');
+      if (isOn) {
+        btn.classList.add('active');
+        label.textContent = 'กันจอดับ: เปิด';
+      } else {
+        btn.classList.remove('active');
+        label.textContent = 'กันจอดับ: ปิด';
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && wakeLockDesired) {
+        requestWakeLock();
+      }
+    });
+
+    // =========================================================================
+    // 5. NAVIGATION & RENDERING
+    // =========================================================================
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      ['workout', 'progress', 'history', 'settings'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabId);
+      });
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+
+      if (tabId === 'workout') renderWorkoutTab();
+      if (tabId === 'progress') renderProgressTab();
+      if (tabId === 'history') renderHistoryTab();
+      if (tabId === 'settings') renderSettingsTab();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function selectDay(dayId) {
+      appState.activeDayId = dayId;
+      ensureDayDraft(dayId);
+      saveState();
+      renderWorkoutTab();
+    }
+
+    function renderWorkoutTab() {
+      renderDayPills();
+      const day = appState.plan.find(d => d.id === appState.activeDayId) || appState.plan[0];
+      ensureDayDraft(day.id);
+      const draft = appState.drafts[day.id];
+
+      document.getElementById('activeDayBadge').textContent = day.dayShort;
+      document.getElementById('activeDaySub').textContent = day.subtitle;
+      document.getElementById('activeDayTitle').textContent = day.title;
+
+      // Readiness fields
+      const rd = draft.readiness;
+      document.getElementById('rdWeight').value = rd.weight || '';
+      document.getElementById('rdSleep').value = rd.sleep || '';
+      document.getElementById('rdNotes').value = rd.notes || '';
+      document.querySelectorAll('#rdQualityRow .energy-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.val === rd.quality);
+      });
+      document.querySelectorAll('#rdEnergyRow .energy-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.val) === Number(rd.energy));
+      });
+      updateReadinessSummaryText(rd);
+
+      // Render exercises
+      const listEl = document.getElementById('exerciseList');
+      listEl.innerHTML = day.exercises.map((ex, idx) => renderExerciseCardHTML(day, ex, idx, draft)).join('');
+
+      updateSessionStats();
+    }
+
+    function renderDayPills() {
+      const container = document.getElementById('daySelector');
+      container.innerHTML = appState.plan.map(day => {
+        const active = day.id === appState.activeDayId;
+        const draft = appState.drafts[day.id];
+        let done = 0, total = 0;
+        if (draft && draft.exercises) {
+          day.exercises.forEach(ex => {
+            const sets = draft.exercises[ex.id] || [];
+            total += sets.length;
+            done += sets.filter(s => s.done).length;
+          });
+        }
+        const allDone = total > 0 && done === total;
+        const shortName = day.id === 'lowerA' ? 'Lower A' : day.id === 'lowerB' ? 'Lower B' : day.title.split('• ')[1] || day.title;
+        return `
+          <button class="day-pill ${active ? 'active' : ''}" onclick="selectDay('${day.id}')">
+            <div class="day-pill-sub">
+              <span>${day.dayShort}</span>
+              ${allDone ? '<span style="color: var(--emerald);">✓</span>' : ''}
+            </div>
+            <div class="day-pill-title truncate">${shortName}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function roundHalf(num) {
+      return Math.max(0.5, Math.round(num * 2) / 2);
+    }
+
+    function evaluateProgression(ex, sets) {
+      const doneSets = sets.filter(s => s.done && s.reps !== '' && Number(s.reps) > 0);
+      if (doneSets.length === 0) {
+        return { ready: false, text: `เป้า: ${ex.minReps}–${ex.maxReps} ครั้ง/เซต`, cls: 'badge-slate' };
+      }
+      const allCompleted = sets.length > 0 && doneSets.length === sets.length;
+      const allHitMax = doneSets.every(s => Number(s.reps) >= ex.maxReps && (s.rir === '0' || s.rir === '1' || s.rir === '2' || s.rir === '3'));
+      if (allCompleted && allHitMax) {
+        return { ready: true, text: '🚀 ผ่านเกณฑ์! รอบหน้าเพิ่มน้ำหนัก +1–2.5 กก.', cls: 'badge-emerald' };
+      }
+      return { ready: false, text: `📈 เก็บครั้งต่อให้ครบ ${ex.maxReps} ครั้งทุกเซต`, cls: 'badge-cyan' };
+    }
+
+    function renderExerciseCardHTML(day, ex, idx, draft) {
+      const sets = draft.exercises[ex.id] || [];
+      const prev = getPreviousExerciseStats(ex.name);
+      const prog = evaluateProgression(ex, sets);
+
+      const baseWeight = Number(sets[0]?.weight) || ex.defaultWeight || 10;
+      const w50 = roundHalf(baseWeight * 0.5);
+      const w75 = roundHalf(baseWeight * 0.75);
+      const w90 = roundHalf(baseWeight * 0.9);
+      const warmChecks = draft.warmups[ex.id] || [false, false, false];
+      const isWarmOpen = draft.warmupOpen[ex.id] !== undefined ? draft.warmupOpen[ex.id] : Boolean(ex.primaryCompound);
+
+      const restText = ex.rest >= 60 ? `${(ex.rest / 60).toFixed(ex.rest % 60 === 0 ? 0 : 1)} นาที` : `${ex.rest} วิ`;
+
+      const setsHTML = sets.map((s, sIdx) => `
+        <div class="set-row-grid ${s.done ? 'completed' : ''}">
+          <div class="set-num">${sIdx + 1}</div>
+          <input type="number" step="0.5" inputmode="decimal" class="set-input" value="${s.weight}"
+            placeholder="กก." oninput="updateSet('${ex.id}', ${sIdx}, 'weight', this.value)" />
+          <input type="number" step="1" inputmode="numeric" class="set-input" value="${s.reps}"
+            placeholder="${ex.minReps}-${ex.maxReps}" oninput="updateSet('${ex.id}', ${sIdx}, 'reps', this.value)" />
+          <select class="set-select" onchange="updateSet('${ex.id}', ${sIdx}, 'rir', this.value)">
+            <option value="0" ${s.rir === '0' ? 'selected' : ''}>RIR 0</option>
+            <option value="1" ${s.rir === '1' ? 'selected' : ''}>RIR 1</option>
+            <option value="2" ${s.rir === '2' ? 'selected' : ''}>RIR 2</option>
+            <option value="3" ${s.rir === '3' ? 'selected' : ''}>RIR 3</option>
+            <option value="4+" ${s.rir === '4+' ? 'selected' : ''}>RIR 4+</option>
+          </select>
+          <button class="check-btn ${s.done ? 'done' : ''}" onclick="toggleSetDone('${ex.id}', ${sIdx})" aria-label="เสร็จเซต">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </button>
+        </div>
+      `).join('');
+
+      return `
+        <article class="card" id="exCard_${ex.id}">
+          <div class="card-header">
+            <div style="min-width: 0;">
+              <div class="flex items-center gap-1" style="flex-wrap: wrap;">
+                <span class="badge badge-slate">#${idx + 1}</span>
+                ${ex.superset ? `<span class="badge badge-purple">${ex.superset}</span>` : ''}
+                <span class="text-xs muted">${ex.sets} × ${ex.minReps}–${ex.maxReps} ครั้ง • พัก ${restText}</span>
+              </div>
+              <h3 class="text-base font-bold" style="margin: 6px 0 0; line-height: 1.3;">${escapeHtml(ex.name)}</h3>
+              <div class="text-xs muted" style="margin-top: 4px;">
+                ${prev ? `📊 รอบล่าสุด: <strong style="color: #e2e8f0;">${prev.topWeight} กก. × ${prev.repsStr}</strong>` : '📊 ยังไม่มีประวัติรอบก่อน (รอบแรก)'}
+              </div>
+            </div>
+            <div class="flex gap-1" style="flex-shrink: 0;">
+              <button class="btn btn-sm btn-secondary" onclick="openEditExerciseModal('${ex.id}')" title="สลับท่าหรือแก้ไข">⇄ แก้ไข</button>
+            </div>
+          </div>
+
+          <!-- Warm-up Calculator Drawer -->
+          <div class="warmup-box">
+            <button class="warmup-toggle" onclick="toggleWarmupDrawer('${ex.id}')">
+              <span>🔥 วอร์มอัพอัตโนมัติ (ฐาน ${baseWeight} กก.)</span>
+              <span class="text-xs">${isWarmOpen ? 'ซ่อน ▲' : 'เปิดดู ▼'}</span>
+            </button>
+            <div class="warmup-body ${isWarmOpen ? '' : 'hidden'}">
+              <div class="warmup-row">
+                <span>เซต 1 (50%): <strong>${w50} กก.</strong> × 10 ครั้ง</span>
+                <button class="warmup-check ${warmChecks[0] ? 'done' : ''}" onclick="toggleWarmupCheck('${ex.id}', 0)">✓</button>
+              </div>
+              <div class="warmup-row">
+                <span>เซต 2 (75%): <strong>${w75} กก.</strong> × 5 ครั้ง</span>
+                <button class="warmup-check ${warmChecks[1] ? 'done' : ''}" onclick="toggleWarmupCheck('${ex.id}', 1)">✓</button>
+              </div>
+              <div class="warmup-row">
+                <span>เซต 3 (90%): <strong>${w90} กก.</strong> × 2 ครั้ง</span>
+                <button class="warmup-check ${warmChecks[2] ? 'done' : ''}" onclick="toggleWarmupCheck('${ex.id}', 2)">✓</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Double Progression Badge -->
+          <div style="margin-top: 10px;">
+            <span id="progBadge_${ex.id}" class="badge ${prog.cls}">${prog.text}</span>
+          </div>
+
+          <!-- Working Sets Table -->
+          <div class="set-header-grid">
+            <div>เซต</div>
+            <div>น้ำหนัก (กก.)</div>
+            <div>ครั้ง</div>
+            <div>RIR</div>
+            <div>เสร็จ</div>
+          </div>
+          <div>${setsHTML}</div>
+
+          <!-- Inline Add/Remove Set + Manual Timer -->
+          <div class="flex items-center justify-between gap-2" style="margin-top: 8px;">
+            <div class="flex gap-1">
+              <button class="btn btn-sm btn-ghost" onclick="addSet('${ex.id}')">+ เพิ่มเซต</button>
+              ${sets.length > 1 ? `<button class="btn btn-sm btn-ghost" onclick="removeSet('${ex.id}')">- ลบเซต</button>` : ''}
+            </div>
+            <button class="btn btn-sm btn-secondary" onclick="startRestTimer(${ex.rest}, '${escapeAttr(ex.name)}')">
+              ⏱️ พัก ${restText}
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function updateSessionStats() {
+      const day = appState.plan.find(d => d.id === appState.activeDayId);
+      const draft = appState.drafts[day.id];
+      let doneSets = 0, totalSets = 0, totalVol = 0;
+
+      day.exercises.forEach(ex => {
+        const sets = draft.exercises[ex.id] || [];
+        totalSets += sets.length;
+        sets.forEach(s => {
+          if (s.done) {
+            doneSets++;
+            totalVol += (Number(s.weight) || 0) * (Number(s.reps) || 0);
+          }
+        });
+      });
+
+      const pct = totalSets > 0 ? Math.round((doneSets / totalSets) * 100) : 0;
+      document.getElementById('dayProgressFill').style.width = `${pct}%`;
+      document.getElementById('dayProgressLabel').textContent = `เสร็จแล้ว ${doneSets} / ${totalSets} เซต (${pct}%)`;
+      document.getElementById('dayVolumeLabel').textContent = `Volume: ${Math.round(totalVol).toLocaleString()} กก.`;
+      document.getElementById('bottomSetsStat').textContent = `${doneSets} / ${totalSets}`;
+      document.getElementById('bottomVolStat').textContent = `${Math.round(totalVol).toLocaleString()} กก.`;
+    }
+
+    // =========================================================================
+    // 6. WORKOUT INTERACTIONS
+    // =========================================================================
+    function toggleReadiness() {
+      const body = document.getElementById('readinessBody');
+      const chev = document.getElementById('readinessChevron');
+      body.classList.toggle('hidden');
+      chev.style.transform = body.classList.contains('hidden') ? '' : 'rotate(180deg)';
+    }
+
+    function updateReadiness() {
+      const rd = appState.drafts[appState.activeDayId].readiness;
+      rd.weight = document.getElementById('rdWeight').value;
+      rd.sleep = document.getElementById('rdSleep').value;
+      rd.notes = document.getElementById('rdNotes').value;
+      updateReadinessSummaryText(rd);
+      saveState();
+    }
+
+    function setReadinessQuality(q) {
+      appState.drafts[appState.activeDayId].readiness.quality = q;
+      saveState();
+      renderWorkoutTab();
+    }
+
+    function setReadinessEnergy(e) {
+      appState.drafts[appState.activeDayId].readiness.energy = e;
+      saveState();
+      renderWorkoutTab();
+    }
+
+    function updateReadinessSummaryText(rd) {
+      const parts = [];
+      if (rd.weight) parts.push(`นน. ${rd.weight} กก.`);
+      if (rd.sleep) parts.push(`นอน ${rd.sleep} ชม. (${rd.quality || 'ดี'})`);
+      parts.push(`แรง ${rd.energy || 3}/5`);
+      document.getElementById('readinessSummaryText').textContent = parts.join(' • ');
+    }
+
+    function toggleWarmupDrawer(exId) {
+      const draft = appState.drafts[appState.activeDayId];
+      const day = appState.plan.find(d => d.id === appState.activeDayId);
+      const ex = day.exercises.find(e => e.id === exId);
+      const current = draft.warmupOpen[exId] !== undefined ? draft.warmupOpen[exId] : Boolean(ex.primaryCompound);
+      draft.warmupOpen[exId] = !current;
+      saveState();
+      renderWorkoutTab();
+    }
+
+    function toggleWarmupCheck(exId, idx) {
+      const draft = appState.drafts[appState.activeDayId];
+      draft.warmups[exId][idx] = !draft.warmups[exId][idx];
+      saveState();
+      renderWorkoutTab();
+    }
+
+    function updateSet(exId, setIdx, field, value) {
+      const draft = appState.drafts[appState.activeDayId];
+      const sets = draft.exercises[exId];
+      if (!sets || !sets[setIdx]) return;
+      sets[setIdx][field] = value;
+      saveState();
+
+      // Update progression badge & stats without re-rendering inputs (keeps keyboard open)
+      const day = appState.plan.find(d => d.id === appState.activeDayId);
+      const ex = day.exercises.find(e => e.id === exId);
+      const prog = evaluateProgression(ex, sets);
+      const badge = document.getElementById(`progBadge_${exId}`);
+      if (badge) {
+        badge.className = `badge ${prog.cls}`;
+        badge.textContent = prog.text;
+      }
+      updateSessionStats();
+    }
+
+    function toggleSetDone(exId, setIdx) {
+      unlockAudio();
+      const draft = appState.drafts[appState.activeDayId];
+      const day = appState.plan.find(d => d.id === appState.activeDayId);
+      const ex = day.exercises.find(e => e.id === exId);
+      const set = draft.exercises[exId][setIdx];
+
+      if (!set.done && (set.reps === '' || set.reps === null)) {
+        set.reps = ex.minReps;
+      }
+      set.done = !set.done;
+      saveState();
+      renderWorkoutTab();
+
+      if (set.done && ex.rest > 0) {
+        startRestTimer(ex.rest, ex.name);
+      }
+    }
+
+    function addSet(exId) {
+      const sets = appState.drafts[appState.activeDayId].exercises[exId];
+      const last = sets[sets.length - 1];
+      sets.push({
+        weight: last ? last.weight : 10,
+        reps: '',
+        rir: last ? last.rir : '2',
+        done: false
+      });
+      saveState();
+      renderWorkoutTab();
+    }
+
+    function removeSet(exId) {
+      const sets = appState.drafts[appState.activeDayId].exercises[exId];
+      if (sets.length <= 1) return;
+      sets.pop();
+      saveState();
+      renderWorkoutTab();
+    }
+
+    function autoFillPreviousWeights() {
+      const day = appState.plan.find(d => d.id === appState.activeDayId);
+      const draft = appState.drafts[day.id];
+      let filledCount = 0;
+
+      day.exercises.forEach(ex => {
+        const prev = getPreviousExerciseStats(ex.name);
+        if (prev && prev.topWeight > 0) {
+          draft.exercises[ex.id].forEach(s => { s.weight = prev.topWeight; });
+          filledCount++;
+        }
+      });
+
+      saveState();
+      renderWorkoutTab();
+      showToast(filledCount > 0 ? `ดึงน้ำหนักเก่ามาเติมให้ ${filledCount} ท่าแล้ว!` : 'ยังไม่มีประวัติรอบก่อนหน้าของวันนี้');
+    }
+
+    function confirmClearCurrentDay() {
+      openConfirm(
+        'ล้างค่าที่กรอกวันนี้?',
+        'ระบบจะล้างจำนวนครั้งและติ๊กถูกของวันนี้ทั้งหมด เพื่อเริ่มบันทึกใหม่',
+        () => {
+          delete appState.drafts[appState.activeDayId];
+          ensureDayDraft(appState.activeDayId);
+          saveState();
+          renderWorkoutTab();
+          showToast('ล้างข้อมูลวันนี้เรียบร้อย');
+        }
+      );
+    }
+
+    // =========================================================================
+    // 7. SWAP / EDIT / ADD EXERCISE MODAL
+    // =========================================================================
+    function openEditExerciseModal(exId) {
+      const day = appState.plan.find(d => d.id === appState.activeDayId);
+      const ex = day.exercises.find(e => e.id === exId);
+      if (!ex) return;
+
+      editingContext = { mode: 'edit', dayId: day.id, exId };
+      document.getElementById('editModalTitle').textContent = 'สลับท่า / แก้ไขรายละเอียด';
+      document.getElementById('editExName').value = ex.name;
+      document.getElementById('editExMinReps').value = ex.minReps;
+      document.getElementById('editExMaxReps').value = ex.maxReps;
+      document.getElementById('editExRest').value = ex.rest;
+      document.getElementById('editExSets').value = ex.sets;
+      document.getElementById('deleteExBtn').classList.remove('hidden');
+
+      const swaps = ex.swaps && ex.swaps.length > 0 ? ex.swaps : [];
+      const swapSec = document.getElementById('swapPresetsSection');
+      const swapList = document.getElementById('swapPresetsList');
+      if (swaps.length > 0) {
+        swapSec.classList.remove('hidden');
+        swapList.innerHTML = swaps.map(name => `
+          <button class="btn btn-sm ${name === ex.name ? 'btn-primary' : 'btn-secondary'} w-full" style="justify-content: flex-start;" onclick="quickSwapName('${escapeAttr(name)}')">
+            ${name === ex.name ? '✓ ' : '⇄ '}${escapeHtml(name)}
+          </button>
+        `).join('');
+      } else {
+        swapSec.classList.add('hidden');
+      }
+
+      openModal('editExModal');
+    }
+
+    function openAddExerciseModal() {
+      editingContext = { mode: 'add', dayId: appState.activeDayId, exId: null };
+      document.getElementById('editModalTitle').textContent = 'เพิ่มท่าฝึกใหม่ในวันนี้';
+      document.getElementById('editExName').value = '';
+      document.getElementById('editExMinReps').value = 8;
+      document.getElementById('editExMaxReps').value = 12;
+      document.getElementById('editExRest').value = 90;
+      document.getElementById('editExSets').value = 3;
+      document.getElementById('swapPresetsSection').classList.add('hidden');
+      document.getElementById('deleteExBtn').classList.add('hidden');
+      openModal('editExModal');
+    }
+
+    function quickSwapName(newName) {
+      document.getElementById('editExName').value = newName;
+      saveEditingExercise();
+    }
+
+    function saveEditingExercise() {
+      if (!editingContext) return;
+      const name = document.getElementById('editExName').value.trim();
+      if (!name) {
+        showToast('กรุณากรอกชื่อท่าฝึก');
+        return;
+      }
+      const minReps = Math.max(1, Number(document.getElementById('editExMinReps').value) || 8);
+      const maxReps = Math.max(minReps, Number(document.getElementById('editExMaxReps').value) || 12);
+      const rest = Math.max(0, Number(document.getElementById('editExRest').value) || 90);
+      const setsCount = Math.max(1, Math.min(10, Number(document.getElementById('editExSets').value) || 3));
+
+      const day = appState.plan.find(d => d.id === editingContext.dayId);
+      const draft = appState.drafts[day.id];
+
+      if (editingContext.mode === 'add') {
+        const newId = 'custom_' + Date.now();
+        day.exercises.push({
+          id: newId, name, sets: setsCount, minReps, maxReps, rest, defaultWeight: 10, swaps: [name]
+        });
+        draft.exercises[newId] = Array.from({ length: setsCount }, () => ({ weight: 10, reps: '', rir: '2', done: false }));
+        draft.warmups[newId] = [false, false, false];
+        showToast('เพิ่มท่าฝึกใหม่เรียบร้อย!');
+      } else {
+        const ex = day.exercises.find(e => e.id === editingContext.exId);
+        if (ex) {
+          ex.name = name;
+          ex.minReps = minReps;
+          ex.maxReps = maxReps;
+          ex.rest = rest;
+          ex.sets = setsCount;
+          if (!ex.swaps) ex.swaps = [];
+          if (!ex.swaps.includes(name)) ex.swaps.unshift(name);
+
+          // Adjust draft sets length
+          const curSets = draft.exercises[ex.id] || [];
+          while (curSets.length < setsCount) {
+            const lastW = curSets.length ? curSets[curSets.length - 1].weight : (ex.defaultWeight || 10);
+            curSets.push({ weight: lastW, reps: '', rir: '2', done: false });
+          }
+          if (curSets.length > setsCount) curSets.length = setsCount;
+        }
+        showToast('อัปเดตท่าฝึกเรียบร้อย!');
+      }
+
+      saveState();
+      closeModal('editExModal');
+      renderWorkoutTab();
+    }
+
+    function deleteEditingExercise() {
+      if (!editingContext || editingContext.mode !== 'edit') return;
+      const day = appState.plan.find(d => d.id === editingContext.dayId);
+      day.exercises = day.exercises.filter(e => e.id !== editingContext.exId);
+      delete appState.drafts[day.id].exercises[editingContext.exId];
+      saveState();
+      closeModal('editExModal');
+      renderWorkoutTab();
+      showToast('ลบท่าฝึกออกจากวันนี้แล้ว');
+    }
+
+    // =========================================================================
+    // 8. SMART FLOATING REST TIMER & WEB AUDIO CHIME
+    // =========================================================================
+    function startRestTimer(seconds, exName) {
+      unlockAudio();
+      if (timer.interval) clearInterval(timer.interval);
+      timer.active = true;
+      timer.paused = false;
+      timer.total = Math.max(5, seconds);
+      timer.remaining = timer.total;
+      timer.label = exName || 'พักระหว่างเซต';
+
+      document.body.classList.add('timer-open');
+      document.getElementById('floatingTimer').classList.add('visible');
+      updateTimerDisplay();
+
+      timer.interval = setInterval(() => {
+        if (!timer.paused) {
+          timer.remaining--;
+          updateTimerDisplay();
+          if (timer.remaining <= 0) {
+            clearInterval(timer.interval);
+            timer.interval = null;
+            playTimerChime();
+            showToast('⏰ หมดเวลาพักแล้ว! ลุยเซตต่อไปได้เลย');
+            setTimeout(() => {
+              if (timer.remaining <= 0) stopTimer();
+            }, 2500);
+          }
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(Math.max(0, timer.remaining) / 60);
+      const s = Math.max(0, timer.remaining) % 60;
+      document.getElementById('timerDigits').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      document.getElementById('timerExName').textContent = timer.label;
+      const pct = timer.total > 0 ? Math.max(0, (timer.remaining / timer.total) * 100) : 0;
+      document.getElementById('timerBarFill').style.width = `${pct}%`;
+      document.getElementById('timerPauseBtn').textContent = timer.paused ? 'เล่นต่อ' : 'หยุดชั่วคราว';
+    }
+
+    function adjustTimer(delta) {
+      timer.remaining = Math.max(0, timer.remaining + delta);
+      if (timer.remaining > timer.total) timer.total = timer.remaining;
+      updateTimerDisplay();
+    }
+
+    function toggleTimerPause() {
+      timer.paused = !timer.paused;
+      updateTimerDisplay();
+    }
+
+    function stopTimer() {
+      if (timer.interval) clearInterval(timer.interval);
+      timer.interval = null;
+      timer.active = false;
+      document.body.classList.remove('timer-open');
+      document.getElementById('floatingTimer').classList.remove('visible');
+    }
+
+    function playTimerChime() {
+      try {
+        unlockAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const notes = [659.25, 880, 1174.66]; // E5, A5, D6
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.14);
+          gain.gain.setValueAtTime(0.001, now + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.24, now + i * 0.14 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.25);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.14);
+          osc.stop(now + i * 0.14 + 0.26);
+        });
+      } catch (e) {}
+
+      if (navigator.vibrate) {
+        navigator.vibrate([180, 80, 180, 80, 260]);
+      }
+    }
+
+    // =========================================================================
+    // 9. SAVE SESSION & GEMINI REPORT EXPORT
+    // =========================================================================
+    async function saveWorkoutSession() {
+      const day = appState.plan.find(d => d.id === appState.activeDayId);
+      const draft = appState.drafts[day.id];
+      let totalVol = 0, totalSets = 0;
+      const recordedExercises = [];
+
+      day.exercises.forEach(ex => {
+        const sets = (draft.exercises[ex.id] || []).filter(s => s.reps !== '' && Number(s.reps) > 0);
+        if (sets.length > 0) {
+          const mapped = sets.map(s => {
+            const w = Number(s.weight) || 0;
+            const r = Number(s.reps) || 0;
+            totalVol += w * r;
+            totalSets++;
+            return { weight: w, reps: r, rir: s.rir };
+          });
+          recordedExercises.push({
+            id: ex.id,
+            name: ex.name,
+            minReps: ex.minReps,
+            maxReps: ex.maxReps,
+            sets: mapped
+          });
+        }
+      });
+
+      if (totalSets === 0) {
+        showToast('กรุณากรอกจำนวนครั้งอย่างน้อย 1 ท่าก่อนบันทึกครับ');
+        return;
+      }
+
+      const now = new Date();
+      const dateDisplay = now.toLocaleDateString('th-TH', {
+        weekday: 'short', day: 'numeric', month: 'short', year: '2-digit',
+        hour: '2-digit', minute: '2-digit'
+      });
+
+      const sessionObj = {
+        id: 'sess_' + now.getTime(),
+        dateISO: now.toISOString(),
+        dateDisplay,
+        dayId: day.id,
+        dayTitle: day.title,
+        totalVolume: Math.round(totalVol),
+        totalSets,
+        readiness: clone(draft.readiness),
+        exercises: recordedExercises
+      };
+
+      appState.history.unshift(sessionObj);
+
+      // Update bodyweight log if entered
+      const bw = Number(draft.readiness.weight);
+      if (bw > 20 && bw < 250) {
+        appState.bodyweightLog.push({
+          dateISO: now.toISOString(),
+          dateDisplay: now.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' }),
+          weight: bw
+        });
+      }
+
+      saveState();
+      renderWorkoutTab();
+      showToast('บันทึกเซสชันลงประวัติเรียบร้อย! 🎉');
+
+      // Auto-sync to Google Sheets if enabled
+      if (appState.settings.autoSync && appState.settings.gasUrl) {
+        await pushToGoogleSheets(sessionObj, true);
+      }
+    }
+
+    function buildGeminiReportText(dayTitle, dateDisplay, readiness, exercisesList, totalVol) {
+      const lines = [
+        `📋 สรุปผลการฝึก: ${dayTitle}`,
+        `📅 วันที่: ${dateDisplay}`,
+        `⚡ ความพร้อมก่อนเล่น: นน.ตัว ${readiness?.weight || '-'} กก. | นอน ${readiness?.sleep || '-'} ชม. (${readiness?.quality || '-'}) | แรง ${readiness?.energy || 3}/5`
+      ];
+      if (readiness?.notes && readiness.notes.trim()) {
+        lines.push(`📝 โน้ต/อาการตึง: ${readiness.notes.trim()}`);
+      }
+      lines.push(`----------------------------------------`);
+
+      exercisesList.forEach((ex, i) => {
+        const sets = ex.sets || [];
+        if (sets.length === 0) return;
+        const weights = [...new Set(sets.map(s => s.weight))];
+        const wStr = weights.length === 1 ? `${weights[0]} กก.` : sets.map(s => `${s.weight}กก.`).join('/');
+        const rStr = sets.map(s => s.reps).join('-');
+        const rirStr = sets.map(s => s.rir).join('-');
+        const prev = getPreviousExerciseStats(ex.name);
+        const hitMax = sets.every(s => Number(s.reps) >= (ex.maxReps || 10));
+        const verdict = hitMax ? '✅ ผ่านเกณฑ์ (พร้อมเพิ่มน้ำหนัก +1–2.5 กก.)' : `📈 เก็บครั้งต่อ (เป้า ${ex.minReps}-${ex.maxReps} ครั้ง)`;
+
+        lines.push(`${i + 1}. ${ex.name}`);
+        lines.push(`   • วันนี้: ${wStr} × ${rStr} ครั้ง (RIR: ${rirStr})`);
+        if (prev) lines.push(`   • รอบก่อน: ${prev.topWeight} กก. × ${prev.repsStr}`);
+        lines.push(`   • Double Progression: ${verdict}`);
+      });
+
+      lines.push(`----------------------------------------`);
+      lines.push(`🏋️ Volume รวม: ${Math.round(totalVol).toLocaleString()} กก.`);
+      lines.push(``);
+      lines.push(`ช่วยวิเคราะห์ผลการฝึกวันนี้ ประเมินความล้าจากข้อมูลการนอน/แรง/RIR และแนะนำน้ำหนักและเป้าหมายสำหรับสัปดาห์หน้าให้หน่อยครับ`);
+      return lines.join('\n');
+    }
+
+    async function copyGeminiReport() {
+      const day = appState.plan.find(d => d.id === appState.activeDayId);
+      const draft = appState.drafts[day.id];
+      let totalVol = 0;
+      const exList = [];
+
+      day.exercises.forEach(ex => {
+        const sets = (draft.exercises[ex.id] || []).filter(s => s.reps !== '' && Number(s.reps) > 0);
+        if (sets.length > 0) {
+          sets.forEach(s => { totalVol += (Number(s.weight) || 0) * (Number(s.reps) || 0); });
+          exList.push({ name: ex.name, minReps: ex.minReps, maxReps: ex.maxReps, sets });
+        }
+      });
+
+      const dateStr = new Date().toLocaleDateString('th-TH', {
+        weekday: 'long', day: 'numeric', month: 'short', year: 'numeric'
+      });
+
+      const report = buildGeminiReportText(day.title, dateStr, draft.readiness, exList, totalVol);
+      await copyToClipboard(report);
+      document.getElementById('reportModalText').value = report;
+      openModal('reportModal');
+      showToast('คัดลอกสรุปส่งให้ Gemini แล้ว!');
+    }
+
+    async function manualCopyReport() {
+      const el = document.getElementById('reportModalText');
+      el.select();
+      await copyToClipboard(el.value);
+      showToast('คัดลอกข้อความอีกครั้งแล้ว!');
+    }
+
+    async function copyToClipboard(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (e) {}
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // =========================================================================
+    // 10. TAB 2: PROGRESS & INTERACTIVE OFFLINE SVG CHARTS
+    // =========================================================================
+    function setChartMetric(m) {
+      chartMetric = m;
+      document.querySelectorAll('.metric-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.metric === m);
+      });
+      renderProgressTab();
+    }
+
+    function renderProgressTab() {
+      const hasHistory = appState.history.length > 0;
+      const hasDemo = appState.history.some(h => h.isDemo);
+      document.getElementById('demoBanner').classList.toggle('hidden', hasHistory);
+      document.getElementById('clearDemoBanner').classList.toggle('hidden', !hasDemo);
+
+      // Build exercise dropdown options
+      const selectEl = document.getElementById('chartExerciseSelect');
+      const prevSelected = selectEl.value;
+      const allExNames = new Set();
+      appState.plan.forEach(d => d.exercises.forEach(e => allExNames.add(e.name)));
+      appState.history.forEach(h => (h.exercises || []).forEach(e => allExNames.add(e.name)));
+
+      selectEl.innerHTML = [...allExNames].map(name =>
+        `<option value="${escapeAttr(name)}">${escapeHtml(name)}</option>`
+      ).join('');
+      if (prevSelected && allExNames.has(prevSelected)) selectEl.value = prevSelected;
+
+      const selectedEx = selectEl.value;
+      renderExerciseChart(selectedEx);
+      renderBodyweightChart();
+      renderWeeklyVolume();
+    }
+
+    function renderExerciseChart(exName) {
+      // Collect points chronologically (oldest -> newest)
+      const points = [];
+      [...appState.history].reverse().forEach(sess => {
+        const found = (sess.exercises || []).find(e => e.name === exName);
+        if (!found || !found.sets || found.sets.length === 0) return;
+
+        let maxW = 0, best1RM = 0, vol = 0;
+        found.sets.forEach(s => {
+          const w = Number(s.weight) || 0;
+          const r = Number(s.reps) || 0;
+          if (w > maxW) maxW = w;
+          const e1rm = w * (1 + r / 30);
+          if (e1rm > best1RM) best1RM = e1rm;
+          vol += w * r;
+        });
+
+        const d = new Date(sess.dateISO);
+        const shortDate = d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' });
+        points.push({
+          label: shortDate,
+          fullDate: sess.dateDisplay,
+          maxWeight: Number(maxW.toFixed(1)),
+          est1rm: Number(best1RM.toFixed(1)),
+          volume: Math.round(vol),
+          detail: found.sets.map(s => `${s.weight}×${s.reps}`).join(', ')
+        });
+      });
+
+      // KPIs
+      if (points.length === 0) {
+        document.getElementById('kpiPR').textContent = '-';
+        document.getElementById('kpi1RM').textContent = '-';
+        document.getElementById('kpiCount').textContent = '0';
+        document.getElementById('kpiTrend').textContent = '-';
+        document.getElementById('exChartTooltip').classList.add('hidden');
+        document.getElementById('exChartContainer').innerHTML = `<div class="text-xs muted" style="text-align:center; padding: 36px 10px;">ยังไม่มีข้อมูลของท่านี้ บันทึกเซสชันเพื่อเริ่มสร้างกราฟ</div>`;
+        return;
+      }
+
+      const pr = Math.max(...points.map(p => p.maxWeight));
+      const latest1RM = points[points.length - 1].est1rm;
+      const firstVal = points[0][chartMetric];
+      const lastVal = points[points.length - 1][chartMetric];
+      const pctDiff = firstVal > 0 ? (((lastVal - firstVal) / firstVal) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('kpiPR').textContent = `${pr} กก.`;
+      document.getElementById('kpi1RM').textContent = `${latest1RM} กก.`;
+      document.getElementById('kpiCount').textContent = `${points.length} ครั้ง`;
+      const trendEl = document.getElementById('kpiTrend');
+      trendEl.textContent = `${Number(pctDiff) >= 0 ? '+' : ''}${pctDiff}%`;
+      trendEl.style.color = Number(pctDiff) >= 0 ? 'var(--emerald)' : 'var(--rose)';
+
+      drawInteractiveSVGChart({
+        containerId: 'exChartContainer',
+        tooltipId: 'exChartTooltip',
+        points: points.map(p => ({
+          xLabel: p.label,
+          y: p[chartMetric],
+          title: p.fullDate,
+          sub: `${p[chartMetric]} กก. (${p.detail})`
+        })),
+        color: '#38bdf8',
+        gradId: 'exGrad'
+      });
+    }
+
+    function renderBodyweightChart() {
+      const logs = [...appState.bodyweightLog].sort((a, b) => new Date(a.dateISO) - new Date(b.dateISO));
+      if (logs.length === 0) {
+        document.getElementById('bwLatest').textContent = '-';
+        document.getElementById('bwFirst').textContent = '-';
+        document.getElementById('bwDeltaBadge').textContent = 'ยังไม่มีข้อมูล';
+        document.getElementById('bwChartTooltip').classList.add('hidden');
+        document.getElementById('bwChartContainer').innerHTML = `<div class="text-xs muted" style="text-align:center; padding: 28px 10px;">กรอกน้ำหนักตัวในหน้า "เช็กความพร้อม" แล้วกดบันทึกเซสชันเพื่อดูกราฟ</div>`;
+        return;
+      }
+
+      const first = logs[0].weight;
+      const latest = logs[logs.length - 1].weight;
+      const diff = (latest - first).toFixed(1);
+      document.getElementById('bwFirst').textContent = `${first} กก.`;
+      document.getElementById('bwLatest').textContent = `${latest} กก.`;
+      const badge = document.getElementById('bwDeltaBadge');
+      badge.textContent = `${Number(diff) > 0 ? '+' : ''}${diff} กก.`;
+      badge.className = `badge ${Number(diff) >= 0 ? 'badge-cyan' : 'badge-emerald'}`;
+
+      drawInteractiveSVGChart({
+        containerId: 'bwChartContainer',
+        tooltipId: 'bwChartTooltip',
+        points: logs.map(l => ({
+          xLabel: l.dateDisplay,
+          y: l.weight,
+          title: l.dateDisplay,
+          sub: `น้ำหนักตัว ${l.weight} กก.`
+        })),
+        color: '#10b981',
+        gradId: 'bwGrad'
+      });
+    }
+
+    function drawInteractiveSVGChart({ containerId, tooltipId, points, color, gradId }) {
+      const container = document.getElementById(containerId);
+      const tooltip = document.getElementById(tooltipId);
+      tooltip.classList.add('hidden');
+
+      const W = 340, H = 170;
+      const padL = 36, padR = 16, padT = 18, padB = 26;
+      const innerW = W - padL - padR;
+      const innerH = H - padT - padB;
+
+      const vals = points.map(p => p.y);
+      let minY = Math.min(...vals);
+      let maxY = Math.max(...vals);
+      if (minY === maxY) { minY = Math.max(0, minY - 2); maxY = maxY + 2; }
+      else {
+        const margin = (maxY - minY) * 0.15;
+        minY = Math.max(0, minY - margin);
+        maxY = maxY + margin;
+      }
+
+      const getX = i => points.length === 1 ? padL + innerW / 2 : padL + (i / (points.length - 1)) * innerW;
+      const getY = v => padT + innerH - ((v - minY) / (maxY - minY)) * innerH;
+
+      // Gridlines (3 horizontal)
+      const gridLines = [0, 0.5, 1].map(t => {
+        const val = minY + (maxY - minY) * (1 - t);
+        const y = padT + innerH * t;
+        return `
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#232f45" stroke-dasharray="3,3" stroke-width="1" />
+          <text x="${padL - 5}" y="${y + 3}" text-anchor="end" fill="#64748b" font-size="9">${val.toFixed(val >= 100 ? 0 : 1)}</text>
+        `;
+      }).join('');
+
+      const coords = points.map((p, i) => ({ x: getX(i), y: getY(p.y), ...p }));
+      const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
+      const areaPath = coords.length > 1
+        ? `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${padT + innerH} L ${coords[0].x.toFixed(1)} ${padT + innerH} Z`
+        : '';
+
+      const xLabels = coords.filter((_, i) => {
+        if (coords.length <= 5) return true;
+        return i === 0 || i === coords.length - 1 || i === Math.floor(coords.length / 2);
+      }).map(c => `<text x="${c.x}" y="${H - 6}" text-anchor="middle" fill="#94a3b8" font-size="9">${escapeHtml(c.xLabel)}</text>`).join('');
+
+      const dots = coords.map((c, i) => `
+        <g style="cursor:pointer;" onclick="showChartTooltip('${tooltipId}', '${escapeAttr(c.title)}', '${escapeAttr(c.sub)}')">
+          <circle cx="${c.x}" cy="${c.y}" r="12" fill="transparent" />
+          <circle cx="${c.x}" cy="${c.y}" r="4.5" fill="${color}" stroke="#0b0f17" stroke-width="2" />
+        </g>
+      `).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${color}" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="${color}" stop-opacity="0.01" />
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          ${areaPath ? `<path d="${areaPath}" fill="url(#${gradId})" />` : ''}
+          ${coords.length > 1 ? `<path d="${linePath}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+          ${xLabels}
+          ${dots}
+        </svg>
+      `;
+    }
+
+    function showChartTooltip(tooltipId, title, sub) {
+      const el = document.getElementById(tooltipId);
+      el.innerHTML = `
+        <div>
+          <div class="font-bold" style="color:#fff;">${escapeHtml(sub)}</div>
+          <div class="text-xs muted">${escapeHtml(title)}</div>
+        </div>
+        <button class="btn btn-sm btn-ghost" style="min-height:26px; padding:2px 8px;" onclick="document.getElementById('${tooltipId}').classList.add('hidden')">✕</button>
+      `;
+      el.classList.remove('hidden');
+    }
+
+    function renderWeeklyVolume() {
+      const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
+      const recent = appState.history.filter(h => new Date(h.dateISO).getTime() >= cutoff);
+      const byDay = {};
+      let totalSets = 0;
+
+      appState.plan.forEach(d => { byDay[d.id] = { title: d.title, sets: 0, vol: 0 }; });
+      recent.forEach(h => {
+        if (!byDay[h.dayId]) byDay[h.dayId] = { title: h.dayTitle, sets: 0, vol: 0 };
+        byDay[h.dayId].sets += h.totalSets || 0;
+        byDay[h.dayId].vol += h.totalVolume || 0;
+        totalSets += h.totalSets || 0;
+      });
+
+      document.getElementById('weeklyTotalSets').textContent = `${totalSets} เซต`;
+      const maxVol = Math.max(1, ...Object.values(byDay).map(v => v.vol));
+
+      document.getElementById('weeklyVolumeContainer').innerHTML = Object.values(byDay).map(item => {
+        const pct = Math.round((item.vol / maxVol) * 100);
+        return `
+          <div class="vol-row">
+            <div class="flex justify-between text-xs">
+              <span class="font-semibold">${escapeHtml(item.title)}</span>
+              <span class="muted">${item.sets} เซต • <strong style="color:var(--emerald);">${item.vol.toLocaleString()} กก.</strong></span>
+            </div>
+            <div class="vol-bar-bg">
+              <div class="vol-bar-fill" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function loadDemoData() {
+      const now = Date.now();
+      const dayMs = 86400000;
+      const demoSessions = [
+        { daysAgo: 21, bw: 71.2, bench: [12.5, 6, 6, 6], squat: [14, 6, 6, 6] },
+        { daysAgo: 14, bw: 71.5, bench: [12.5, 7, 7, 6], squat: [14, 7, 7, 7] },
+        { daysAgo: 7,  bw: 71.8, bench: [12.5, 8, 8, 8], squat: [14, 8, 8, 8] },
+        { daysAgo: 1,  bw: 72.1, bench: [14,   6, 6, 6], squat: [15, 6, 6, 6] }
+      ];
+
+      demoSessions.forEach((d, idx) => {
+        const dt = new Date(now - d.daysAgo * dayMs);
+        const dateDisplay = dt.toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short', year: '2-digit' });
+        const [bw, b1, b2, b3] = d.bench;
+        const bVol = bw * (b1 + b2 + b3);
+
+        appState.history.push({
+          id: 'demo_push_' + idx,
+          isDemo: true,
+          dateISO: dt.toISOString(),
+          dateDisplay,
+          dayId: 'push',
+          dayTitle: 'จันทร์ • Push Day',
+          totalVolume: Math.round(bVol + 12 * 27 + 10 * 21),
+          totalSets: 9,
+          readiness: { weight: d.bw, sleep: 7.5, quality: 'ดี', energy: 4, notes: 'ข้อมูลตัวอย่าง (Demo)' },
+          exercises: [
+            { id: 'push_1', name: 'Flat Dumbbell Bench Press', minReps: 6, maxReps: 8, sets: [
+              { weight: bw, reps: b1, rir: '2' }, { weight: bw, reps: b2, rir: '1' }, { weight: bw, reps: b3, rir: '1' }
+            ]},
+            { id: 'push_2', name: 'Incline Dumbbell Press (เบาะ 30°)', minReps: 8, maxReps: 10, sets: [
+              { weight: 12, reps: 9, rir: '2' }, { weight: 12, reps: 9, rir: '1' }, { weight: 12, reps: 9, rir: '1' }
+            ]}
+          ]
+        });
+
+        appState.bodyweightLog.push({
+          isDemo: true,
+          dateISO: dt.toISOString(),
+          dateDisplay: dt.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' }),
+          weight: d.bw
+        });
+      });
+
+      appState.history.sort((a, b) => new Date(b.dateISO) - new Date(a.dateISO));
+      saveState();
+      renderProgressTab();
+      showToast('โหลดข้อมูลตัวอย่างเรียบร้อย! ลองแตะจุดบนกราฟดูได้เลย');
+    }
+
+    function clearDemoData() {
+      appState.history = appState.history.filter(h => !h.isDemo);
+      appState.bodyweightLog = appState.bodyweightLog.filter(b => !b.isDemo);
+      saveState();
+      renderProgressTab();
+      showToast('ลบข้อมูลตัวอย่างออกหมดแล้ว');
+    }
+
+    // =========================================================================
+    // 11. TAB 3: HISTORY
+    // =========================================================================
+    function renderHistoryTab() {
+      document.getElementById('historyTotalBadge').textContent = `${appState.history.length} ครั้ง`;
+      const container = document.getElementById('historyList');
+
+      if (appState.history.length === 0) {
+        container.innerHTML = `
+          <div class="card" style="text-align:center; padding: 36px 16px;">
+            <div style="font-size: 30px;">📭</div>
+            <div class="text-sm font-bold" style="margin-top: 8px;">ยังไม่มีประวัติการฝึก</div>
+            <div class="text-xs muted" style="margin-top: 4px;">เมื่อเล่นจบในหน้า "ฝึกวันนี้" กดปุ่มบันทึกเซสชัน ประวัติจะมาแสดงที่นี่ครับ</div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = appState.history.map((h, idx) => {
+        const rd = h.readiness || {};
+        const exRows = (h.exercises || []).map(ex => {
+          const setsStr = (ex.sets || []).map(s => `${s.weight}×${s.reps}`).join(', ');
+          return `
+            <div class="flex justify-between text-xs" style="padding: 5px 0; border-bottom: 1px dashed var(--border);">
+              <span class="truncate" style="padding-right: 8px;">• ${escapeHtml(ex.name)}</span>
+              <span class="font-mono" style="color: var(--cyan); flex-shrink: 0;">${setsStr}</span>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="card">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-xs muted">${escapeHtml(h.dateDisplay)} ${h.isDemo ? '<span class="badge badge-amber">Demo</span>' : ''}</div>
+                <div class="text-base font-bold" style="margin-top: 2px;">${escapeHtml(h.dayTitle)}</div>
+                <div class="text-xs muted" style="margin-top: 3px;">
+                  ${h.totalSets || 0} เซต • Volume <strong style="color:var(--emerald);">${(h.totalVolume || 0).toLocaleString()} กก.</strong>
+                  ${rd.weight ? ` • นน. ${rd.weight} กก.` : ''}
+                </div>
+              </div>
+              <button class="btn btn-sm btn-ghost" onclick="toggleHistoryDetail(${idx})">ดูละเอียด</button>
+            </div>
+
+            <div id="histDetail_${idx}" class="hidden" style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);">
+              <div class="text-xs muted" style="margin-bottom: 8px;">
+                ความพร้อม: นอน ${rd.sleep || '-'} ชม. (${rd.quality || '-'}) • แรง ${rd.energy || '-'}/5
+                ${rd.notes ? `<div style="margin-top:3px; color:#cbd5e1;">โน้ต: ${escapeHtml(rd.notes)}</div>` : ''}
+              </div>
+              <div>${exRows}</div>
+              <div class="flex gap-2" style="margin-top: 12px;">
+                <button class="btn btn-sm btn-primary w-full" onclick="copyHistoryItem(${idx})">📋 คัดลอกส่งให้ Gemini</button>
+                <button class="btn btn-sm btn-danger" onclick="confirmDeleteHistory(${idx})">ลบ</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleHistoryDetail(idx) {
+      document.getElementById(`histDetail_${idx}`).classList.toggle('hidden');
+    }
+
+    async function copyHistoryItem(idx) {
+      const h = appState.history[idx];
+      if (!h) return;
+      const report = buildGeminiReportText(h.dayTitle, h.dateDisplay, h.readiness, h.exercises || [], h.totalVolume || 0);
+      await copyToClipboard(report);
+      document.getElementById('reportModalText').value = report;
+      openModal('reportModal');
+      showToast('คัดลอกประวัติรอบนี้ส่งให้ Gemini แล้ว!');
+    }
+
+    function confirmDeleteHistory(idx) {
+      openConfirm('ลบประวัติการฝึกนี้?', 'รายการนี้จะถูกลบออกจากเครื่องถาวร ยืนยันหรือไม่?', () => {
+        appState.history.splice(idx, 1);
+        saveState();
+        renderHistoryTab();
+        showToast('ลบประวัติเรียบร้อย');
+      });
+    }
+
+    // =========================================================================
+    // 12. TAB 4: GOOGLE SHEETS SYNC & BACKUP
+    // =========================================================================
+    function renderSettingsTab() {
+      document.getElementById('gasUrlInput').value = appState.settings.gasUrl || '';
+      document.getElementById('autoSyncToggle').checked = Boolean(appState.settings.autoSync);
+      document.getElementById('gasCodeBlock').textContent = GAS_CODE_TEMPLATE;
+      updateSyncStatusUI();
+    }
+
+    function saveSyncSettings() {
+      appState.settings.gasUrl = document.getElementById('gasUrlInput').value.trim();
+      appState.settings.autoSync = document.getElementById('autoSyncToggle').checked;
+      saveState();
+      updateSyncStatusUI();
+    }
+
+    function updateSyncStatusUI(customMsg = null, isError = false) {
+      const pill = document.getElementById('syncStatusPill');
+      const info = document.getElementById('lastSyncInfo');
+      if (appState.settings.gasUrl) {
+        pill.textContent = isError ? 'ซิงก์มีปัญหา' : 'พร้อมซิงก์';
+        pill.className = `badge ${isError ? 'badge-amber' : 'badge-emerald'}`;
+      } else {
+        pill.textContent = 'ยังไม่เชื่อมต่อ';
+        pill.className = 'badge badge-slate';
+      }
+      if (customMsg) {
+        info.textContent = customMsg;
+      } else if (appState.settings.lastSync) {
+        info.textContent = `ซิงก์ล่าสุด: ${appState.settings.lastSync}`;
+      }
+    }
+
+    async function pushToGoogleSheets(latestSession = null, silent = false) {
+      const url = appState.settings.gasUrl;
+      if (!url) {
+        if (!silent) showToast('กรุณาวางลิงก์ Google Apps Script URL ก่อนครับ');
+        return;
+      }
+      if (!silent) showToast('กำลังส่งข้อมูลขึ้น Google Sheets...');
+
+      try {
+        // Use text/plain to bypass CORS preflight OPTIONS on Google Apps Script
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            state: {
+              plan: appState.plan,
+              history: appState.history,
+              bodyweightLog: appState.bodyweightLog
+            },
+            latestSession
+          })
+        });
+
+        const data = await res.json();
+        if (data.status === 'ok') {
+          appState.settings.lastSync = new Date().toLocaleString('th-TH');
+          saveState();
+          updateSyncStatusUI(`✅ ส่งข้อมูลขึ้น Sheets สำเร็จ (${appState.settings.lastSync})`);
+          showToast('ซิงก์ข้อมูลขึ้น Google Sheets สำเร็จ! ☁️');
+        } else {
+          throw new Error(data.message || 'Unknown error');
+        }
+      } catch (err) {
+        updateSyncStatusUI(`⚠️ ส่งข้อมูลไม่สำเร็จ: ตรวจสอบ URL และการตั้งค่า Deploy (Anyone)`, true);
+        if (!silent) showToast('ซิงก์ไม่สำเร็จ กรุณาเช็กลิงก์ Apps Script');
+      }
+    }
+
+    async function pullFromGoogleSheets() {
+      const url = appState.settings.gasUrl;
+      if (!url) {
+        showToast('กรุณาวางลิงก์ Google Apps Script URL ก่อนครับ');
+        return;
+      }
+      showToast('กำลังดึงข้อมูลจาก Google Sheets...');
+      try {
+        const res = await fetch(url);
+        const json = await res.json();
+        if (json.status === 'ok' && json.data) {
+          if (Array.isArray(json.data.plan)) appState.plan = json.data.plan;
+          if (Array.isArray(json.data.history)) appState.history = json.data.history;
+          if (Array.isArray(json.data.bodyweightLog)) appState.bodyweightLog = json.data.bodyweightLog;
+          appState.settings.lastSync = new Date().toLocaleString('th-TH');
+          appState.plan.forEach(d => ensureDayDraft(d.id));
+          saveState();
+          updateSyncStatusUI(`✅ ดึงข้อมูลจาก Sheets สำเร็จ (${appState.settings.lastSync})`);
+          showToast('ดึงข้อมูลจากคลาวด์สำเร็จแล้ว! 🎉');
+        } else {
+          showToast('ยังไม่พบข้อมูลสำรองบน Google Sheets');
+        }
+      } catch (err) {
+        updateSyncStatusUI('⚠️ ดึงข้อมูลไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตหรือ URL', true);
+        showToast('ดึงข้อมูลไม่สำเร็จ');
+      }
+    }
+
+    function toggleGasGuide() {
+      const body = document.getElementById('gasGuideBody');
+      const chev = document.getElementById('gasGuideChevron');
+      body.classList.toggle('hidden');
+      chev.style.transform = body.classList.contains('hidden') ? '' : 'rotate(180deg)';
+    }
+
+    async function copyGasCode() {
+      await copyToClipboard(GAS_CODE_TEMPLATE);
+      showToast('คัดลอกโค้ด Apps Script เรียบร้อย!');
+    }
+
+    function exportCSV() {
+      if (appState.history.length === 0) {
+        showToast('ยังไม่มีประวัติให้ส่งออกครับ');
+        return;
+      }
+      const rows = [['Date', 'Day', 'Exercise', 'Set', 'Weight_kg', 'Reps', 'RIR', 'Bodyweight_kg', 'Sleep_hrs', 'Energy', 'Notes'].join(',')];
+      appState.history.forEach(h => {
+        const rd = h.readiness || {};
+        (h.exercises || []).forEach(ex => {
+          (ex.sets || []).forEach((s, idx) => {
+            rows.push([
+              `"${h.dateDisplay}"`, `"${h.dayTitle}"`, `"${ex.name}"`, idx + 1,
+              s.weight, s.reps, `"${s.rir}"`, rd.weight || '', rd.sleep || '', rd.energy || '',
+              `"${(rd.notes || '').replace(/"/g, '""')}"`
+            ].join(','));
+          });
+        });
+      });
+
+      const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      downloadBlob(blob, `homegym_pro_${new Date().toISOString().slice(0, 10)}.csv`);
+      showToast('ดาวน์โหลดไฟล์ CSV เรียบร้อย!');
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      downloadBlob(blob, `homegym_pro_backup_${new Date().toISOString().slice(0, 10)}.json`);
+      showToast('ดาวน์โหลดไฟล์สำรอง JSON เรียบร้อย!');
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed.plan) appState.plan = parsed.plan;
+          if (parsed.history) appState.history = parsed.history;
+          if (parsed.bodyweightLog) appState.bodyweightLog = parsed.bodyweightLog;
+          if (parsed.drafts) appState.drafts = parsed.drafts;
+          appState.plan.forEach(d => ensureDayDraft(d.id));
+          saveState();
+          renderWorkoutTab();
+          showToast('นำเข้าข้อมูลสำรองสำเร็จ!');
+        } catch (err) {
+          showToast('ไฟล์ JSON ไม่ถูกต้อง');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function confirmResetTemplates() {
+      openConfirm('รีเซ็ตตารางท่าฝึก?', 'ตารางทั้ง 5 วันจะกลับไปเป็นค่าเริ่มต้น (ประวัติการฝึกเดิมจะไม่ถูกลบ)', () => {
+        appState.plan = clone(DEFAULT_PLAN);
+        appState.drafts = {};
+        appState.plan.forEach(d => ensureDayDraft(d.id));
+        saveState();
+        renderWorkoutTab();
+        showToast('รีเซ็ตตารางท่าฝึกเรียบร้อย');
+      });
+    }
+
+    function confirmClearAllData() {
+      openConfirm('ล้างข้อมูลทั้งหมด?', 'ประวัติการฝึก กราฟ และตารางที่แก้ไขทั้งหมดในเครื่องนี้จะถูกลบถาวร!', () => {
+        localStorage.removeItem(STORE_KEY);
+        location.reload();
+      });
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================================
+    // 13. MODALS, TOAST & UTILITIES
+    // =========================================================================
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    let confirmAction = null;
+    function openConfirm(title, message, onOk) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmAction = onOk;
+      openModal('confirmModal');
+    }
+    document.getElementById('confirmOkBtn').addEventListener('click', () => {
+      if (typeof confirmAction === 'function') confirmAction();
+      confirmAction = null;
+      closeModal('confirmModal');
+    });
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function escapeAttr(str) {
+      return String(str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 14. INIT APP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      injectDynamicManifest();
+      loadState();
+      document.getElementById('headerDate').textContent = new Date().toLocaleDateString('th-TH', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+      renderWorkoutTab();
+    });
+  </script>
+</body>
+</html>
