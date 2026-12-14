@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>HomeGym 5-Day Powerbuilding Tracker Pro</title>
+  <title>HomeGym Pro • 5-Day Powerbuilding Tracker</title>
 
   <!-- PWA & Mobile App Meta Tags -->
   <meta name="theme-color" content="#0b1120" />
@@ -12,11 +12,10 @@
   <meta name="apple-mobile-web-app-title" content="HomeGym Pro" />
   <meta name="mobile-web-app-capable" content="yes" />
 
-  <!-- Inline SVG Favicon & Apple Touch Icon -->
+  <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b1120'/%3E%3Crect x='8' y='8' width='112' height='112' rx='22' fill='none' stroke='%2338bdf8' stroke-width='4'/%3E%3Cpath d='M32 52v24M44 42v44M84 42v44M96 52v24M44 64h40' stroke='%2310b981' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%230b1120'/%3E%3Cpath d='M42 74v32M58 58v64M122 58v64M138 74v32M58 90h64' stroke='%2310b981' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E" />
 
-  <!-- Crisp Thai Typography (Graceful Offline Fallback) -->
+  <!-- Thai Typography with Graceful Offline Fallback -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -25,28 +24,28 @@
     :root {
       --bg: #0b1120;
       --card: #111827;
-      --card-elevated: #162032;
+      --card-2: #1e293b;
       --border: #1e293b;
       --border-light: #334155;
       --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
+      --muted: #94a3b8;
+      --dim: #64748b;
       --cyan: #38bdf8;
       --cyan-bg: rgba(56, 189, 248, 0.14);
-      --cyan-border: rgba(56, 189, 248, 0.35);
+      --cyan-border: rgba(56, 189, 248, 0.38);
       --emerald: #10b981;
       --emerald-bg: rgba(16, 185, 129, 0.14);
-      --emerald-border: rgba(16, 185, 129, 0.35);
+      --emerald-border: rgba(16, 185, 129, 0.38);
       --amber: #f59e0b;
       --amber-bg: rgba(245, 158, 11, 0.14);
-      --amber-border: rgba(245, 158, 11, 0.35);
+      --amber-border: rgba(245, 158, 11, 0.38);
       --rose: #f43f5e;
       --rose-bg: rgba(244, 63, 94, 0.14);
-      --rose-border: rgba(244, 63, 94, 0.35);
+      --rose-border: rgba(244, 63, 94, 0.38);
       --purple: #a78bfa;
-      --purple-bg: rgba(167, 139, 250, 0.14);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --purple-bg: rgba(167, 139, 250, 0.16);
       --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     * {
@@ -57,21 +56,21 @@
     html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
-      font-family: "IBM Plex Sans Thai", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+      font-family: "IBM Plex Sans Thai", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 15px;
       line-height: 1.45;
-      overscroll-behavior-y: contain;
       min-height: 100vh;
+      overscroll-behavior-y: contain;
     }
 
     body {
-      padding-bottom: calc(90px + var(--safe-bottom));
+      padding-bottom: calc(92px + var(--safe-bottom));
     }
 
     body.timer-open {
-      padding-bottom: calc(185px + var(--safe-bottom));
+      padding-bottom: calc(188px + var(--safe-bottom));
     }
 
     .container {
@@ -80,7 +79,6 @@
       padding: 0 14px;
     }
 
-    /* Helpers */
     .hidden { display: none !important; }
     .flex { display: flex; }
     .flex-col { display: flex; flex-direction: column; }
@@ -90,7 +88,6 @@
     .justify-center { justify-content: center; }
     .gap-1 { gap: 6px; }
     .gap-2 { gap: 10px; }
-    .gap-3 { gap: 14px; }
     .w-full { width: 100%; }
     .text-xs { font-size: 12px; }
     .text-sm { font-size: 13.5px; }
@@ -99,16 +96,15 @@
     .font-bold { font-weight: 700; }
     .font-semibold { font-weight: 600; }
     .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-    .muted { color: var(--text-muted); }
-    .dim { color: var(--text-dim); }
+    .muted { color: var(--muted); }
     .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    /* Top Header */
+    /* Header */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(11, 17, 32, 0.92);
+      background: rgba(11, 17, 32, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
@@ -125,63 +121,49 @@
       gap: 8px;
     }
 
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .brand-title {
       font-size: 17px;
       font-weight: 700;
       letter-spacing: -0.01em;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
     }
 
-    .live-pill {
+    .sync-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 600;
       border: 1px solid var(--border-light);
-      background: var(--card-elevated);
-      color: var(--text-muted);
+      background: var(--card-2);
+      color: var(--muted);
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
-    .live-pill.online {
+    .sync-pill.online {
       background: var(--emerald-bg);
       border-color: var(--emerald-border);
       color: var(--emerald);
     }
 
-    .live-pill.syncing {
+    .sync-pill.syncing {
       background: var(--amber-bg);
       border-color: var(--amber-border);
       color: var(--amber);
     }
 
-    .live-pill.error {
+    .sync-pill.error {
       background: var(--rose-bg);
       border-color: var(--rose-border);
       color: #fda4af;
-    }
-
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    .live-pill.online .pulse-dot {
-      animation: livePulse 2s infinite;
-    }
-
-    @keyframes livePulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(1.25); }
     }
 
     .wake-btn {
@@ -193,12 +175,11 @@
       border-radius: 999px;
       border: 1px solid var(--border-light);
       background: var(--card);
-      color: var(--text-muted);
+      color: var(--muted);
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       flex-shrink: 0;
-      transition: all 0.18s ease;
     }
 
     .wake-btn.active {
@@ -207,39 +188,51 @@
       color: var(--amber);
     }
 
-    /* Day Selector Pills */
+    /* Top Plan Banner */
+    .plan-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 2px 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Day Pills */
     .day-scroll {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 12px 0 6px;
+      padding: 8px 0 10px;
       scrollbar-width: none;
     }
     .day-scroll::-webkit-scrollbar { display: none; }
 
     .day-pill {
       flex: 0 0 auto;
-      min-width: 100px;
+      min-width: 104px;
       padding: 9px 12px;
       border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--card);
-      color: var(--text-muted);
+      color: var(--muted);
       text-align: left;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
     }
 
     .day-pill.active {
       background: var(--cyan-bg);
       border-color: var(--cyan);
       color: #fff;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.16);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.18);
     }
 
     .day-pill-sub {
       font-size: 11px;
-      color: var(--text-dim);
+      color: var(--dim);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -256,13 +249,6 @@
       margin-bottom: 12px;
     }
 
-    .card-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
     /* Buttons */
     button {
       font-family: inherit;
@@ -277,8 +263,8 @@
       justify-content: center;
       gap: 7px;
       min-height: 44px;
-      padding: 10px 15px;
-      border-radius: 13px;
+      padding: 10px 14px;
+      border-radius: 12px;
       font-size: 14px;
       font-weight: 700;
       transition: transform 0.12s ease, opacity 0.15s ease;
@@ -287,7 +273,7 @@
 
     .btn-sm {
       min-height: 36px;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 10px;
       font-size: 12px;
       font-weight: 600;
@@ -298,16 +284,16 @@
     .btn-gradient {
       background: linear-gradient(135deg, #38bdf8 0%, #10b981 100%);
       color: #031518;
-      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.22);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.22);
     }
     .btn-secondary {
-      background: var(--card-elevated);
+      background: var(--card-2);
       color: var(--text);
       border: 1px solid var(--border-light);
     }
     .btn-ghost {
       background: transparent;
-      color: var(--text-muted);
+      color: var(--muted);
       border: 1px solid var(--border);
     }
     .btn-danger {
@@ -320,7 +306,7 @@
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       padding: 4px 9px;
       border-radius: 8px;
       font-size: 11.5px;
@@ -330,10 +316,10 @@
     .badge-cyan { background: var(--cyan-bg); color: var(--cyan); border-color: var(--cyan-border); }
     .badge-emerald { background: var(--emerald-bg); color: var(--emerald); border-color: var(--emerald-border); }
     .badge-amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
-    .badge-purple { background: var(--purple-bg); color: var(--purple); border-color: rgba(167,139,250,0.35); }
-    .badge-slate { background: rgba(148,163,184,0.1); color: var(--text-muted); border-color: var(--border); }
+    .badge-purple { background: var(--purple-bg); color: var(--purple); border-color: rgba(167, 139, 250, 0.4); }
+    .badge-slate { background: rgba(148, 163, 184, 0.12); color: var(--muted); border-color: var(--border-light); }
 
-    /* Form Inputs (16px to prevent iOS zoom) */
+    /* Inputs */
     input[type="number"],
     input[type="text"],
     input[type="password"],
@@ -349,49 +335,55 @@
       padding: 9px 10px;
       width: 100%;
       outline: none;
-      transition: border-color 0.15s ease;
     }
 
     input:focus, select:focus, textarea:focus { border-color: var(--cyan); }
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 
-    .energy-row {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    .energy-btn {
-      min-height: 42px;
+    .choice-btn {
+      min-height: 40px;
       border-radius: 10px;
       background: var(--bg);
       border: 1px solid var(--border);
-      color: var(--text-muted);
+      color: var(--muted);
       font-size: 13px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .energy-btn.active {
+    .choice-btn.active {
       background: var(--cyan-bg);
       border-color: var(--cyan);
       color: #fff;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.25s ease;
     }
 
     /* Set Table */
     .set-header-grid,
     .set-row-grid {
       display: grid;
-      grid-template-columns: 34px 1fr 1fr 68px 46px;
+      grid-template-columns: 32px 1fr 1fr 68px 46px;
       gap: 6px;
       align-items: center;
     }
@@ -399,18 +391,17 @@
     .set-header-grid {
       font-size: 11px;
       font-weight: 600;
-      color: var(--text-dim);
+      color: var(--dim);
       text-align: center;
-      padding: 6px 4px 4px;
+      padding: 8px 4px 4px;
     }
 
     .set-row-grid {
       padding: 6px 4px;
       border-radius: 12px;
-      background: rgba(11, 17, 32, 0.6);
+      background: rgba(11, 17, 32, 0.65);
       border: 1px solid var(--border);
       margin-bottom: 6px;
-      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .set-row-grid.completed {
@@ -419,11 +410,11 @@
     }
 
     .set-num {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 8px;
-      background: var(--card-elevated);
-      color: var(--text-muted);
+      background: var(--card-2);
+      color: var(--muted);
       font-size: 12px;
       font-weight: 700;
       display: flex;
@@ -449,20 +440,19 @@
       font-weight: 600;
       padding: 8px 2px !important;
       min-height: 44px;
-      font-size: 14px !important;
+      font-size: 13.5px !important;
     }
 
     .check-btn {
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: var(--card-elevated);
+      background: var(--card-2);
       border: 1px solid var(--border-light);
-      color: var(--text-dim);
+      color: var(--dim);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.15s ease;
     }
 
     .check-btn.done {
@@ -472,70 +462,14 @@
       box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
     }
 
-    /* Warmup Drawer */
-    .warmup-box {
-      margin-top: 10px;
-      border-radius: 12px;
+    .form-note {
+      margin-top: 6px;
+      padding: 6px 9px;
+      border-radius: 10px;
       background: var(--amber-bg);
-      border: 1px solid var(--amber-border);
-      overflow: hidden;
-    }
-
-    .warmup-toggle {
-      width: 100%;
-      padding: 9px 12px;
-      background: transparent;
-      color: #fcd34d;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-
-    .warmup-body {
-      padding: 4px 12px 10px;
-      border-top: 1px solid rgba(245, 158, 11, 0.2);
-    }
-
-    .warmup-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 0;
-      font-size: 12.5px;
-      color: #fef3c7;
-      border-bottom: 1px dashed rgba(245, 158, 11, 0.18);
-    }
-    .warmup-row:last-child { border-bottom: none; }
-
-    .warmup-check {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--amber-border);
-      background: rgba(11, 17, 32, 0.5);
-      color: transparent;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .warmup-check.done { background: var(--amber); color: #1c1002; }
-
-    /* Progress Bar */
-    .progress-track {
-      width: 100%;
-      height: 7px;
-      background: var(--bg);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--cyan), var(--emerald));
-      border-radius: 999px;
-      transition: width 0.25s ease;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      color: #fde68a;
+      font-size: 12px;
     }
 
     /* Floating Rest Timer */
@@ -547,17 +481,16 @@
       z-index: 45;
       max-width: 656px;
       margin: 0 auto;
-      background: rgba(17, 24, 39, 0.96);
+      background: rgba(17, 24, 39, 0.97);
       backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--cyan);
       border-radius: 18px;
       padding: 12px 14px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 20px rgba(56, 189, 248, 0.18);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
       transform: translateY(150%);
       opacity: 0;
       pointer-events: none;
-      transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.2s ease;
+      transition: transform 0.22s ease, opacity 0.2s ease;
     }
 
     .floating-timer.visible {
@@ -567,7 +500,7 @@
     }
 
     .timer-digits {
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 800;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       color: #fff;
@@ -580,15 +513,16 @@
       background: var(--bg);
       border-radius: 999px;
       overflow: hidden;
-      margin: 9px 0;
+      margin: 8px 0;
     }
+
     .timer-bar-fill {
       height: 100%;
       background: var(--cyan);
-      transition: width 0.35s linear;
+      transition: width 0.3s linear;
     }
 
-    /* Bottom Navigation */
+    /* Bottom 3-Tab Navigation */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -597,7 +531,6 @@
       z-index: 50;
       background: rgba(11, 17, 32, 0.96);
       backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       padding-bottom: var(--safe-bottom);
     }
@@ -606,23 +539,22 @@
       max-width: 680px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
     }
 
     .nav-item {
       background: transparent;
-      color: var(--text-dim);
-      padding: 9px 4px 8px;
+      color: var(--dim);
+      padding: 10px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      font-size: 11px;
+      gap: 3px;
+      font-size: 12px;
       font-weight: 600;
       min-height: 58px;
       position: relative;
-      transition: color 0.15s ease;
     }
 
     .nav-item.active { color: var(--cyan); }
@@ -630,28 +562,14 @@
       content: "";
       position: absolute;
       top: 0;
-      left: 22%;
-      right: 22%;
+      left: 20%;
+      right: 20%;
       height: 3px;
       border-radius: 0 0 4px 4px;
       background: var(--cyan);
     }
 
-    /* Charts & KPIs */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .kpi-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 12px;
-    }
-
+    /* Charts */
     .chart-wrap {
       position: relative;
       width: 100%;
@@ -679,45 +597,7 @@
       gap: 8px;
     }
 
-    .metric-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .metric-btn {
-      min-height: 36px;
-      border-radius: 10px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .metric-btn.active {
-      background: var(--cyan-bg);
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    /* Input with trailing icon */
-    .input-group {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .input-group input { padding-right: 44px; }
-    .input-eye {
-      position: absolute;
-      right: 6px;
-      background: transparent;
-      color: var(--text-muted);
-      padding: 6px 8px;
-      font-size: 13px;
-    }
-
-    /* Code Block */
+    /* Code Box */
     .code-box {
       background: #070b14;
       border: 1px solid var(--border);
@@ -767,14 +647,14 @@
       left: 50%;
       transform: translateX(-50%) translateY(-12px);
       z-index: 100;
-      background: #162032;
+      background: var(--card-2);
       border: 1px solid var(--emerald);
       color: #fff;
       padding: 10px 16px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
       opacity: 0;
       pointer-events: none;
       transition: all 0.22s ease;
@@ -793,53 +673,51 @@
   <header class="app-header">
     <div class="header-inner">
       <div style="min-width: 0;">
-        <div class="brand-title">
-          <span>HomeGym <span style="color: var(--cyan);">Pro</span></span>
-          <button id="headerSyncBadge" class="live-pill" onclick="switchTab('settings')" title="ดูสถานะการซิงก์">
-            <span class="pulse-dot"></span>
+        <div class="brand-row">
+          <span class="brand-title">HomeGym <span style="color: var(--cyan);">Pro</span></span>
+          <button id="headerSyncBadge" class="sync-pill" onclick="switchTab('settings')">
             <span id="headerSyncText">⚪ ออฟไลน์</span>
           </button>
         </div>
         <div id="headerDate" class="text-xs muted truncate">กำลังโหลดวันที่...</div>
       </div>
 
-      <button id="wakeLockBtn" class="wake-btn" onclick="toggleWakeLock()" aria-label="กันจอดับ">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="5"></circle>
-          <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-          <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
-        </svg>
-        <span id="wakeLockLabel">กันจอดับ</span>
+      <button id="wakeLockBtn" class="wake-btn" onclick="toggleWakeLock()">
+        <span id="wakeLockLabel">☀️ กันจอดับ</span>
       </button>
     </div>
   </header>
 
-  <!-- MAIN APP CONTAINER -->
   <main class="container">
 
-    <!-- ==================== TAB 1: WORKOUT LOGGER ==================== -->
+    <!-- ==================== TAB 1: WORKOUT TODAY ==================== -->
     <section id="tab-workout">
-      <!-- Day Selector Pills -->
-      <div id="daySelector" class="day-scroll"></div>
-      <div class="flex items-center justify-between text-xs muted" style="padding: 2px 4px 10px;">
-        <span>🗓️ แผนใหม่: อาทิตย์ Push – ศุกร์ Lower B</span>
+      <!-- Top Plan Banner -->
+      <div class="plan-banner">
+        <span>📅 แผนใหม่: อาทิตย์ Push – ศุกร์ Lower B</span>
         <span class="badge badge-slate" style="font-size: 11px; padding: 2px 8px;">🛌 วันพัก: พุธ &amp; เสาร์</span>
       </div>
 
-      <!-- Day Header Card -->
+      <!-- Rest Day Notice (only shown on Wed / Sat) -->
+      <div id="restDayBanner" class="card hidden" style="border-color: var(--amber-border); background: var(--amber-bg); padding: 11px 14px;">
+        <div class="text-sm font-bold" style="color: #fde68a;">🛌 วันนี้เป็นวันพักตามตาราง (Rest Day)</div>
+        <div class="text-xs" style="color: #fef3c7; margin-top: 2px;">พักฟื้นกล้ามเนื้อ ยืดเหยียดเบาๆ หรือเลือกดูตารางวันอื่นด้านล่างได้เลยครับ</div>
+      </div>
+
+      <!-- Day Selector Pills -->
+      <div id="daySelector" class="day-scroll"></div>
+
+      <!-- Summary Header Card -->
       <div class="card">
-        <div class="card-header">
+        <div class="flex items-start justify-between gap-2">
           <div>
             <div class="flex items-center gap-1">
-              <span id="activeDayBadge" class="badge badge-cyan">จันทร์</span>
-              <span id="activeDaySub" class="text-xs muted">5 ท่า | 15 เซต</span>
+              <span id="activeDayBadge" class="badge badge-cyan">อาทิตย์</span>
+              <span id="activeDaySub" class="text-xs muted">5 ท่า • 15 เซต</span>
             </div>
             <h1 id="activeDayTitle" class="text-lg font-bold" style="margin: 5px 0 0;">Push Day</h1>
           </div>
-          <button class="btn btn-sm btn-secondary" onclick="autoFillPreviousWeights()" title="ดึงน้ำหนักจากรอบล่าสุด">
-            ↺ ดึงน้ำหนักเก่า
-          </button>
+          <button class="btn btn-sm btn-secondary" onclick="autoFillPreviousWeights()">↻ ดึงน้ำหนักเก่า</button>
         </div>
 
         <div class="progress-track">
@@ -851,24 +729,21 @@
         </div>
       </div>
 
-      <!-- Collapsible Pre-Workout Readiness Bar -->
+      <!-- Collapsible Pre-Workout Readiness Accordion -->
       <div class="card" style="padding: 0; overflow: hidden;">
         <button class="w-full flex items-center justify-between" style="padding: 12px 14px; background: transparent; color: var(--text);" onclick="toggleReadiness()">
-          <div class="flex items-center gap-2">
-            <span style="font-size: 16px;">⚡</span>
-            <div style="text-align: left;">
-              <div class="text-sm font-bold">เช็กความพร้อม & น้ำหนักตัว</div>
-              <div id="readinessSummaryText" class="text-xs muted">กดเพื่อจดน้ำหนักตัว การนอน และระดับแรง</div>
-            </div>
+          <div style="text-align: left;">
+            <div class="text-sm font-bold">⚡ เช็กความพร้อม &amp; น้ำหนักตัว</div>
+            <div id="readinessSummaryText" class="text-xs muted">กดเพื่อจดน้ำหนักตัว การนอน และระดับแรง</div>
           </div>
-          <svg id="readinessChevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2" style="transition: transform 0.2s;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          <span id="readinessChevron" class="muted">▼</span>
         </button>
 
         <div id="readinessBody" class="hidden" style="padding: 0 14px 14px; border-top: 1px solid var(--border);">
           <div class="grid-2" style="margin-top: 12px;">
             <div>
-              <label class="text-xs muted font-semibold">น้ำหนักตัวเช้านี้ (กก.)</label>
-              <input type="number" step="0.1" inputmode="decimal" id="rdWeight" placeholder="เช่น 70.5" oninput="updateReadiness('weight', this.value)" style="margin-top: 4px;" />
+              <label class="text-xs muted font-semibold">น้ำหนักตัว (กก.)</label>
+              <input type="number" step="0.1" inputmode="decimal" id="rdWeight" placeholder="เช่น 83.5" oninput="updateReadiness('weight', this.value)" style="margin-top: 4px;" />
             </div>
             <div>
               <label class="text-xs muted font-semibold">ชั่วโมงการนอน (ชม.)</label>
@@ -878,32 +753,32 @@
 
           <div style="margin-top: 12px;">
             <label class="text-xs muted font-semibold">คุณภาพการนอน</label>
-            <div class="metric-tabs" id="rdSleepQualityRow" style="margin-top: 6px;">
-              <button type="button" class="metric-btn" data-val="ดี" onclick="setReadinessSleepQuality('ดี')">😴 ดี</button>
-              <button type="button" class="metric-btn" data-val="ปานกลาง" onclick="setReadinessSleepQuality('ปานกลาง')">😐 ปานกลาง</button>
-              <button type="button" class="metric-btn" data-val="น้อย" onclick="setReadinessSleepQuality('น้อย')">🥱 น้อย</button>
+            <div class="grid-3" id="rdSleepQualityRow" style="margin-top: 6px;">
+              <button type="button" class="choice-btn" data-val="ดี" onclick="setReadinessSleepQuality('ดี')">😴 ดี</button>
+              <button type="button" class="choice-btn" data-val="ปานกลาง" onclick="setReadinessSleepQuality('ปานกลาง')">😐 ปานกลาง</button>
+              <button type="button" class="choice-btn" data-val="แย่" onclick="setReadinessSleepQuality('แย่')">🥱 แย่</button>
             </div>
           </div>
 
           <div style="margin-top: 12px;">
             <label class="text-xs muted font-semibold">ระดับแรงวันนี้ (1 = ล้ามาก, 5 = ฟิตเต็มร้อย)</label>
-            <div class="energy-row" id="rdEnergyRow">
-              <button type="button" class="energy-btn" data-val="1" onclick="setReadinessEnergy(1)">1 ⭐</button>
-              <button type="button" class="energy-btn" data-val="2" onclick="setReadinessEnergy(2)">2 ⭐</button>
-              <button type="button" class="energy-btn" data-val="3" onclick="setReadinessEnergy(3)">3 ⭐</button>
-              <button type="button" class="energy-btn" data-val="4" onclick="setReadinessEnergy(4)">4 ⭐</button>
-              <button type="button" class="energy-btn" data-val="5" onclick="setReadinessEnergy(5)">5 ⭐</button>
+            <div class="grid-5" id="rdEnergyRow" style="margin-top: 6px;">
+              <button type="button" class="choice-btn" data-val="1" onclick="setReadinessEnergy(1)">1</button>
+              <button type="button" class="choice-btn" data-val="2" onclick="setReadinessEnergy(2)">2</button>
+              <button type="button" class="choice-btn" data-val="3" onclick="setReadinessEnergy(3)">3</button>
+              <button type="button" class="choice-btn" data-val="4" onclick="setReadinessEnergy(4)">4</button>
+              <button type="button" class="choice-btn" data-val="5" onclick="setReadinessEnergy(5)">5</button>
             </div>
           </div>
 
           <div style="margin-top: 12px;">
-            <label class="text-xs muted font-semibold">โน้ต / อาการตึงข้อต่อ</label>
-            <input type="text" id="rdNotes" placeholder="เช่น ไหล่ขวาตึงนิดหน่อย หรือวันนี้แรงมาดี..." oninput="updateReadiness('notes', this.value)" style="margin-top: 4px;" />
+            <label class="text-xs muted font-semibold">โน้ต / อาการตึงกล้ามเนื้อ</label>
+            <input type="text" id="rdNotes" placeholder="เช่น ตึงหน้าขาจากรอบก่อน หรือวันนี้แรงมาดี..." oninput="updateReadiness('notes', this.value)" style="margin-top: 4px;" />
           </div>
         </div>
       </div>
 
-      <!-- Exercises List -->
+      <!-- Exercise Cards -->
       <div id="exerciseList"></div>
 
       <!-- Add Custom Exercise -->
@@ -911,7 +786,7 @@
         + เพิ่มท่าใหม่ในวันนี้
       </button>
 
-      <!-- Bottom Action Bar -->
+      <!-- Bottom Action Card -->
       <div class="card" style="border-color: var(--border-light);">
         <div class="grid-2" style="margin-bottom: 12px;">
           <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;">
@@ -925,83 +800,31 @@
         </div>
 
         <div class="flex-col gap-2">
-          <button class="btn btn-emerald w-full" onclick="saveWorkoutSession()">
-            ✓ บันทึกเซสชันลงประวัติ
-          </button>
-          <button class="btn btn-gradient w-full" onclick="copyGeminiReport()">
-            📋 คัดลอกสรุปส่งให้ Gemini วิเคราะห์
-          </button>
-          <button class="btn btn-sm btn-ghost w-full" onclick="confirmClearCurrentDay()">
-            ล้างติ๊กถูก/ค่าที่กรอกวันนี้
-          </button>
+          <button class="btn btn-emerald w-full" onclick="saveWorkoutSession()">✓ บันทึกเซสชันลงประวัติ</button>
+          <button class="btn btn-gradient w-full" onclick="copyGeminiReport()">📋 คัดลอกสรุปส่งให้ Gemini วิเคราะห์</button>
+          <button class="btn btn-sm btn-ghost w-full" onclick="confirmClearCurrentDay()">ล้างติ๊กถูก/ค่าที่กรอกวันนี้</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: STATS & CHARTS ==================== -->
-    <section id="tab-progress" class="hidden" style="padding-top: 12px;">
-      <!-- Demo Data Banners -->
-      <div id="demoBanner" class="card hidden" style="border-color: var(--cyan-border); background: var(--cyan-bg);">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <div class="text-sm font-bold" style="color: #fff;">ยังไม่มีประวัติการฝึก</div>
-            <div class="text-xs" style="color: #bae6fd;">โหลดข้อมูลตัวอย่างเพื่อลองดูหน้าตากราฟก่อนเริ่มเล่นจริงได้ครับ</div>
-          </div>
-          <button class="btn btn-sm btn-primary" onclick="loadDemoData()">โหลดตัวอย่าง</button>
-        </div>
-      </div>
-
-      <div id="clearDemoBanner" class="card hidden" style="border-color: var(--amber-border); background: var(--amber-bg);">
-        <div class="flex items-center justify-between gap-2">
-          <div class="text-xs font-semibold" style="color: #fde68a;">กำลังแสดงผลร่วมกับข้อมูลตัวอย่าง (Demo)</div>
-          <button class="btn btn-sm btn-danger" onclick="clearDemoData()">ลบข้อมูลตัวอย่าง</button>
-        </div>
-      </div>
-
-      <!-- Summary KPI Cards -->
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="text-xs muted">จำนวนเซสชันทั้งหมด</div>
-          <div id="sumSessions" class="text-lg font-bold" style="color: var(--cyan); margin-top: 2px;">0 ครั้ง</div>
-        </div>
-        <div class="kpi-card">
-          <div class="text-xs muted">Volume สะสมรวม</div>
-          <div id="sumVolume" class="text-lg font-bold" style="color: var(--emerald); margin-top: 2px;">0 กก.</div>
-        </div>
-        <div class="kpi-card">
-          <div class="text-xs muted">น้ำหนักตัวล่าสุด</div>
-          <div id="sumBodyweight" class="text-lg font-bold" style="margin-top: 2px;">-</div>
-        </div>
-        <div class="kpi-card">
-          <div class="text-xs muted">ท่าที่พร้อมเพิ่มน้ำหนัก</div>
-          <div id="sumReadyCount" class="text-lg font-bold" style="color: var(--amber); margin-top: 2px;">0 ท่า</div>
-        </div>
-      </div>
-
-      <!-- Exercise Progression SVG Line Chart -->
+    <!-- ==================== TAB 2: HISTORY & CHARTS ==================== -->
+    <section id="tab-history" class="hidden" style="padding-top: 12px;">
+      <!-- Exercise Progression SVG Chart -->
       <div class="card">
         <div class="flex items-center justify-between gap-2">
-          <h2 class="text-base font-bold" style="margin: 0;">📈 พัฒนาการรายท่า</h2>
-          <span class="badge badge-cyan">Pure SVG</span>
+          <h2 class="text-base font-bold" style="margin: 0;">📈 พัฒนาการรายท่า (น้ำหนักสูงสุด)</h2>
+          <span class="badge badge-cyan">SVG</span>
         </div>
-
         <div style="margin-top: 10px;">
-          <select id="chartExerciseSelect" onchange="renderProgressTab()"></select>
+          <select id="chartExerciseSelect" onchange="renderHistoryAndChartsTab()"></select>
         </div>
-
-        <div class="metric-tabs">
-          <button class="metric-btn active" data-metric="maxWeight" onclick="setChartMetric('maxWeight')">น้ำหนักสูงสุด</button>
-          <button class="metric-btn" data-metric="est1rm" onclick="setChartMetric('est1rm')">Est. 1RM</button>
-          <button class="metric-btn" data-metric="volume" onclick="setChartMetric('volume')">Volume (กก.)</button>
-        </div>
-
         <div class="chart-wrap">
           <div id="exChartTooltip" class="chart-tooltip hidden"></div>
           <div id="exChartContainer"></div>
         </div>
       </div>
 
-      <!-- Bodyweight Trend SVG Line Chart -->
+      <!-- Bodyweight Trend SVG Chart -->
       <div class="card">
         <div class="flex items-center justify-between gap-2">
           <h2 class="text-base font-bold" style="margin: 0;">⚖️ แนวโน้มน้ำหนักตัว</h2>
@@ -1013,67 +836,40 @@
         </div>
       </div>
 
-      <!-- Recent Sessions Volume SVG Bar Chart -->
-      <div class="card">
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-base font-bold" style="margin: 0;">📊 Volume เซสชันล่าสุด</h2>
-          <span class="badge badge-emerald">สูงสุด 8 รอบล่าสุด</span>
-        </div>
-        <div class="chart-wrap">
-          <div id="volBarTooltip" class="chart-tooltip hidden"></div>
-          <div id="volBarContainer"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 3: HISTORY ==================== -->
-    <section id="tab-history" class="hidden" style="padding-top: 12px;">
-      <div class="flex items-center justify-between" style="margin-bottom: 12px;">
-        <h2 class="text-lg font-bold" style="margin: 0;">ประวัติการฝึกทั้งหมด</h2>
+      <!-- Saved Sessions History List -->
+      <div class="flex items-center justify-between" style="margin: 14px 2px 10px;">
+        <h2 class="text-base font-bold" style="margin: 0;">🗂️ ประวัติการฝึกทั้งหมด</h2>
         <span id="historyTotalBadge" class="badge badge-cyan">0 ครั้ง</span>
       </div>
       <div id="historyList"></div>
     </section>
 
-    <!-- ==================== TAB 4: FIREBASE REALTIME SYNC & BACKUP ==================== -->
+    <!-- ==================== TAB 3: SYNC & SETTINGS ==================== -->
     <section id="tab-settings" class="hidden" style="padding-top: 12px;">
-      <!-- Firebase RTDB Real-Time Sync Card -->
+      <!-- Firebase Real-Time Sync Card -->
       <div class="card">
         <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-bold" style="margin: 0;">🔥 Firebase Real-Time Sync</h2>
-            <p class="text-xs muted" style="margin: 3px 0 0;">ซิงก์ 2 ทางแบบเรียลไทม์แท้ๆ ระหว่างมือถือกับคอม</p>
+            <p class="text-xs muted" style="margin: 3px 0 0;">ซิงก์ 2 ทางแบบเรียลไทม์ผ่าน REST + EventSource (SSE)</p>
           </div>
           <span id="fbStatusBadge" class="badge badge-slate">⚪ ออฟไลน์</span>
         </div>
 
         <div style="margin-top: 12px;">
-          <label class="text-xs muted font-semibold">1. Firebase Database URL (วาง URL หรือก๊อป firebaseConfig ทั้งก้อนก็ได้)</label>
-          <textarea id="fbUrlInput" rows="2" placeholder="https://my-gym-default-rtdb.asia-southeast1.firebasedatabase.app" oninput="onFbInputChanged()" style="margin-top: 4px; font-size: 13.5px;"></textarea>
-          <div id="fbExtractedHint" class="text-xs" style="color: var(--emerald); margin-top: 4px;"></div>
+          <label class="text-xs muted font-semibold">1. Firebase Database URL</label>
+          <input type="url" id="fbUrlInput" placeholder="https://my-gym-default-rtdb.asia-southeast1.firebasedatabase.app" oninput="updateRulesPreview()" style="margin-top: 4px; font-size: 14px;" />
         </div>
 
         <div style="margin-top: 10px;">
-          <label class="text-xs muted font-semibold">2. รหัสซิงก์ส่วนตัว (Secret Key — เก็บเฉพาะในเครื่อง ไม่หลุดขึ้น GitHub)</label>
-          <div class="input-group" style="margin-top: 4px;">
-            <input type="password" id="fbSecretInput" placeholder="เช่น armal-homegym-99" oninput="onFbInputChanged()" />
-            <button type="button" class="input-eye" onclick="toggleSecretVisibility()" aria-label="แสดง/ซ่อนรหัส">👁️</button>
-          </div>
+          <label class="text-xs muted font-semibold">2. รหัสซิงก์ส่วนตัว (Secret Key)</label>
+          <input type="text" id="fbSecretInput" placeholder="เช่น armal-homegym-99" oninput="updateRulesPreview()" style="margin-top: 4px; font-size: 14px;" />
         </div>
 
         <div class="flex-col gap-2" style="margin-top: 12px;">
-          <button class="btn btn-emerald w-full" onclick="connectFirebaseRealtime(true)">
-            ⚡ เชื่อมต่อ Real-time
-          </button>
-
-          <button class="btn btn-primary w-full" onclick="copyQuickPairLink()">
-            📱 คัดลอกลิงก์ซิงก์ด่วนสำหรับมือถือ (Quick Pair Link)
-          </button>
-
-          <div class="grid-2">
-            <button class="btn btn-sm btn-secondary w-full" onclick="forcePushLocalToCloud()">⬆️ ส่งเครื่องนี้ทับคลาวด์</button>
-            <button class="btn btn-sm btn-danger w-full" onclick="disconnectFirebase()">🔌 ตัดการเชื่อมต่อ</button>
-          </div>
+          <button class="btn btn-emerald w-full" onclick="connectFirebaseRealtime(true)">⚡ เชื่อมต่อ Real-time</button>
+          <button class="btn btn-primary w-full" onclick="copyQuickPairLink()">📱 คัดลอกลิงก์ซิงก์ด่วนสำหรับมือถือ</button>
+          <button class="btn btn-sm btn-danger w-full" onclick="disconnectFirebase()">ตัดการเชื่อมต่อ</button>
         </div>
 
         <div id="fbLastSyncText" class="text-xs muted" style="margin-top: 10px;">ยังไม่เชื่อมต่อ Firebase (ทำงานแบบออฟไลน์ในเครื่อง)</div>
@@ -1081,40 +877,44 @@
         <!-- Collapsible Security Rules & Setup Guide -->
         <div style="margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px;">
           <button class="w-full flex items-center justify-between text-sm font-bold" style="background: transparent; color: var(--cyan); padding: 4px 0;" onclick="toggleFbGuide()">
-            <span>🔐 คู่มือและ Rules ความปลอดภัยสำหรับ Firebase</span>
-            <svg id="fbGuideChevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            <span>🔐 คู่มือและ Rules ความปลอดภัย</span>
+            <span id="fbGuideChevron">▼</span>
           </button>
 
           <div id="fbGuideBody" class="hidden" style="margin-top: 10px;">
             <ol class="text-xs muted" style="padding-left: 18px; line-height: 1.7; margin: 0 0 10px;">
-              <li>เข้า <strong>console.firebase.google.com</strong> สร้างโปรเจกต์ฟรี (ปิด Google Analytics ได้)</li>
-              <li>เมนูซ้ายไปที่ <strong>Build → Realtime Database</strong> กด <strong>Create Database</strong> เลือกเซิร์ฟเวอร์ <strong>Singapore (asia-southeast1)</strong> และเริ่มแบบ Locked mode</li>
-              <li>คัดลอกลิงก์ URL ด้านบนตารางข้อมูล (ลงท้ายด้วย <code>.firebasedatabase.app</code>) มาวางในช่องที่ 1 ด้านบน</li>
-              <li>ตั้ง <strong>Secret Key</strong> ของคุณในช่องที่ 2 แล้วก๊อปโค้ด <strong>Rules</strong> ด้านล่างไปวางในแท็บ <strong>Rules</strong> ของ Realtime Database แล้วกด <strong>Publish</strong></li>
-              <li>กดปุ่ม <strong>เชื่อมต่อ Real-time</strong> จากนั้นกด <strong>คัดลอกลิงก์ซิงก์ด่วน</strong> ส่งเข้ามือถือ เปิดปุ๊บซิงก์ทันที!</li>
+              <li>เข้า <strong>console.firebase.google.com</strong> → เมนูซ้ายเลือก <strong>Build → Realtime Database</strong></li>
+              <li>คัดลอก URL ด้านบนตารางข้อมูล (ลงท้ายด้วย <code>.firebasedatabase.app</code>) มาวางในช่องที่ 1</li>
+              <li>ตั้ง <strong>Secret Key</strong> ในช่องที่ 2 แล้วก๊อปโค้ด Rules ด้านล่างไปวางในแท็บ <strong>Rules</strong> ของ Firebase แล้วกด <strong>Publish</strong></li>
+              <li>กดปุ่ม <strong>เชื่อมต่อ Real-time</strong> แล้วกด <strong>คัดลอกลิงก์ซิงก์ด่วน</strong> ส่งเข้ามือถือเปิดใช้งานได้เลย</li>
             </ol>
-
             <button class="btn btn-sm btn-emerald w-full" onclick="copyFirebaseRules()">📋 คัดลอก Realtime Database Rules JSON</button>
             <pre id="fbRulesBlock" class="code-box"></pre>
           </div>
         </div>
       </div>
 
-      <!-- Data Backup & Management Card -->
+      <!-- Backup & Plan Management Card -->
       <div class="card">
-        <h2 class="text-base font-bold" style="margin: 0 0 10px;">💾 สำรองและจัดการข้อมูล</h2>
+        <h2 class="text-base font-bold" style="margin: 0 0 10px;">💾 สำรองข้อมูล &amp; จัดการตาราง</h2>
         <div class="flex-col gap-2">
-          <button class="btn btn-secondary w-full" onclick="exportCSV()">📊 ส่งออกไฟล์ CSV (เปิดใน Excel / Google Sheets)</button>
           <div class="grid-2">
-            <button class="btn btn-secondary w-full" onclick="exportJSON()">⬇️ สำรอง JSON</button>
+            <button class="btn btn-secondary w-full" onclick="exportJSON()">⬇️ สำรองไฟล์ JSON</button>
             <label class="btn btn-secondary w-full" style="cursor: pointer;">
               <span>⬆️ นำเข้า JSON</span>
               <input type="file" accept=".json" class="hidden" onchange="importJSON(event)" />
             </label>
           </div>
-          <hr style="border: none; border-top: 1px solid var(--border); margin: 4px 0;" />
-          <button class="btn btn-ghost w-full" onclick="confirmResetDefaultPlan()">รีเซ็ตตารางท่าฝึกเป็นแผนใหม่ (อาทิตย์ Push – ศุกร์ Lower B) โดยประวัติไม่หาย</button>
-          <button class="btn btn-danger w-full" onclick="confirmClearAllLocal()">ล้างข้อมูลทั้งหมดในเครื่องนี้</button>
+
+          <button class="btn btn-primary w-full" style="margin-top: 4px;" onclick="confirmResetDefaultPlan()">
+            🔄 รีเซ็ตตารางท่าฝึกเป็นแผนใหม่ (อาทิตย์ Push – ศุกร์ Lower B) โดยประวัติไม่หาย
+          </button>
+
+          <hr style="border: none; border-top: 1px solid var(--border); margin: 6px 0;" />
+
+          <button class="btn btn-danger w-full" onclick="confirmClearAllLocal()">
+            ⚠️ ล้างข้อมูลทั้งหมดในเครื่องนี้
+          </button>
         </div>
       </div>
     </section>
@@ -1125,10 +925,10 @@
   <div id="floatingTimer" class="floating-timer">
     <div class="flex items-center justify-between gap-2">
       <div style="min-width: 0;">
-        <div class="text-xs font-semibold" style="color: var(--cyan);">⏱️ กำลังพักระหว่างเซต</div>
-        <div id="timerExName" class="text-sm font-bold truncate" style="color: #fff;">Flat Dumbbell Bench Press</div>
+        <div class="text-xs font-semibold" style="color: var(--cyan);">⏱️ พักระหว่างเซต</div>
+        <div id="timerExName" class="text-sm font-bold truncate" style="color: #fff;">-</div>
       </div>
-      <div id="timerDigits" class="timer-digits">02:00</div>
+      <div id="timerDigits" class="timer-digits">01:30</div>
     </div>
     <div class="timer-bar-track">
       <div id="timerBarFill" class="timer-bar-fill" style="width: 100%;"></div>
@@ -1138,46 +938,34 @@
         <button class="btn btn-sm btn-secondary" onclick="adjustTimer(-15)">-15วิ</button>
         <button class="btn btn-sm btn-secondary" onclick="adjustTimer(15)">+15วิ</button>
       </div>
-      <div class="flex gap-1">
-        <button id="timerPauseBtn" class="btn btn-sm btn-primary" onclick="toggleTimerPause()">หยุดชั่วคราว</button>
-        <button class="btn btn-sm btn-ghost" onclick="stopTimer()">ข้าม</button>
-      </div>
+      <button class="btn btn-sm btn-ghost" onclick="stopTimer()">ข้าม</button>
     </div>
   </div>
 
-  <!-- BOTTOM 4-TAB NAVIGATION -->
+  <!-- BOTTOM 3-TAB NAVIGATION -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <button class="nav-item active" data-tab="workout" onclick="switchTab('workout')">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11M6.5 17.5h11M4 10v4M20 10v4M7 7v10M17 7v10"/></svg>
+        <span style="font-size: 18px;">🏋️</span>
         <span>ฝึกวันนี้</span>
       </button>
-      <button class="nav-item" data-tab="progress" onclick="switchTab('progress')">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        <span>สถิติ/กราฟ</span>
-      </button>
       <button class="nav-item" data-tab="history" onclick="switchTab('history')">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        <span>ประวัติ</span>
+        <span style="font-size: 18px;">📊</span>
+        <span>ประวัติ &amp; กราฟ</span>
       </button>
       <button class="nav-item" data-tab="settings" onclick="switchTab('settings')">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
-        <span>ซิงก์/ตั้งค่า</span>
+        <span style="font-size: 18px;">☁️</span>
+        <span>ซิงก์ &amp; ตั้งค่า</span>
       </button>
     </div>
   </nav>
 
-  <!-- MODAL: SWAP / EDIT / ADD EXERCISE -->
-  <div id="editExModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('editExModal')">
+  <!-- MODAL: EDIT / ADD EXERCISE -->
+  <div id="editExModal" class="modal-backdrop hidden" onclick="if (event.target === this) closeModal('editExModal')">
     <div class="modal-sheet">
-      <div class="flex items-center justify-between" style="margin-bottom: 14px;">
-        <h3 id="editModalTitle" class="text-base font-bold" style="margin: 0;">แก้ไข / สลับท่า</h3>
+      <div class="flex items-center justify-between" style="margin-bottom: 12px;">
+        <h3 id="editModalTitle" class="text-base font-bold" style="margin: 0;">แก้ไขท่าฝึก</h3>
         <button class="btn btn-sm btn-ghost" onclick="closeModal('editExModal')">ปิด</button>
-      </div>
-
-      <div id="swapPresetsSection" style="margin-bottom: 14px;">
-        <label class="text-xs muted font-semibold">ท่าสำรองแนะนำ (แตะเพื่อสลับทันที)</label>
-        <div id="swapPresetsList" class="flex-col gap-1" style="margin-top: 6px;"></div>
       </div>
 
       <div class="flex-col gap-2">
@@ -1185,7 +973,16 @@
           <label class="text-xs muted font-semibold">ชื่อท่าฝึก</label>
           <input type="text" id="editExName" style="margin-top: 4px;" />
         </div>
-
+        <div class="grid-2">
+          <div>
+            <label class="text-xs muted font-semibold">จำนวนเซต</label>
+            <input type="number" inputmode="numeric" id="editExSets" style="margin-top: 4px;" />
+          </div>
+          <div>
+            <label class="text-xs muted font-semibold">เวลาพัก (วินาที)</label>
+            <input type="number" inputmode="numeric" id="editExRest" style="margin-top: 4px;" />
+          </div>
+        </div>
         <div class="grid-2">
           <div>
             <label class="text-xs muted font-semibold">Min Reps</label>
@@ -1196,48 +993,40 @@
             <input type="number" inputmode="numeric" id="editExMaxReps" style="margin-top: 4px;" />
           </div>
         </div>
-
-        <div class="grid-2">
-          <div>
-            <label class="text-xs muted font-semibold">เวลาพัก (วินาที)</label>
-            <input type="number" inputmode="numeric" id="editExRest" style="margin-top: 4px;" />
-          </div>
-          <div>
-            <label class="text-xs muted font-semibold">จำนวนเซต</label>
-            <input type="number" inputmode="numeric" id="editExSets" style="margin-top: 4px;" />
-          </div>
-        </div>
-
         <div>
-          <label class="text-xs muted font-semibold">โน้ตการจัดฟอร์ม / ทริคประจำท่า (ไม่บังคับ)</label>
-          <input type="text" id="editExNote" placeholder="เช่น เอนต้นแขน 15-20° เพื่อเซฟข้อศอก" style="margin-top: 4px;" />
+          <label class="text-xs muted font-semibold">ป้าย Superset (ไม่บังคับ)</label>
+          <input type="text" id="editExSuperset" placeholder="เช่น ⚡ Superset A → ต่อท่า B" style="margin-top: 4px;" />
+        </div>
+        <div>
+          <label class="text-xs muted font-semibold">โน้ตการจัดฟอร์ม</label>
+          <input type="text" id="editExNote" placeholder="เช่น คุม RIR 1–2" style="margin-top: 4px;" />
         </div>
 
         <div class="flex gap-2" style="margin-top: 10px;">
-          <button id="deleteExBtn" class="btn btn-danger" style="flex: 0 0 auto;" onclick="deleteEditingExercise()">ลบท่า</button>
-          <button class="btn btn-primary w-full" onclick="saveEditingExercise()">บันทึกการแก้ไข</button>
+          <button id="deleteExBtn" class="btn btn-danger" onclick="deleteEditingExercise()">ลบท่า</button>
+          <button class="btn btn-primary w-full" onclick="saveEditingExercise()">บันทึก</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- MODAL: GEMINI REPORT PREVIEW -->
-  <div id="reportModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('reportModal')">
+  <div id="reportModal" class="modal-backdrop hidden" onclick="if (event.target === this) closeModal('reportModal')">
     <div class="modal-sheet">
       <div class="flex items-center justify-between" style="margin-bottom: 10px;">
         <h3 class="text-base font-bold" style="margin: 0;">📋 สรุปผลการฝึกส่งให้ Gemini</h3>
         <button class="btn btn-sm btn-ghost" onclick="closeModal('reportModal')">ปิด</button>
       </div>
       <div class="badge badge-emerald w-full" style="justify-content: center; margin-bottom: 10px; padding: 8px;">
-        คัดลอกลงคลิปบอร์ดแล้ว! วาง (Paste) ในแชท Gemini ได้เลย
+        คัดลอกลงคลิปบอร์ดแล้ว! นำไปวาง (Paste) ในแชท Gemini ได้เลย
       </div>
       <textarea id="reportModalText" rows="12" readonly class="font-mono text-xs" style="line-height: 1.5;"></textarea>
       <button class="btn btn-primary w-full" style="margin-top: 10px;" onclick="manualCopyReport()">คัดลอกอีกครั้ง</button>
     </div>
   </div>
 
-  <!-- MODAL: CUSTOM CONFIRMATION -->
-  <div id="confirmModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('confirmModal')">
+  <!-- MODAL: CUSTOM CONFIRMATION (NO window.confirm) -->
+  <div id="confirmModal" class="modal-backdrop hidden" onclick="if (event.target === this) closeModal('confirmModal')">
     <div class="modal-sheet" style="max-width: 400px;">
       <h3 id="confirmTitle" class="text-base font-bold" style="margin: 0 0 8px;">ยืนยันการทำรายการ</h3>
       <p id="confirmMessage" class="text-sm muted" style="margin: 0 0 16px;"></p>
@@ -1253,206 +1042,201 @@
 
   <script>
     // =========================================================================
-    // 1. EXACT 5-DAY NEW POWERBUILDING PROGRAM (SUN PUSH - FRI LOWER B, REST WED/SAT)
+    // 1. DEFAULT 5-DAY POWERBUILDING PLAN (PPL + UL, REST WED & SAT)
     // =========================================================================
     const DEFAULT_PROGRAM = [
       {
-        id: 'push',
+        id: 'sun',
         dayShort: 'อาทิตย์',
-        pillName: 'Push',
-        title: 'Push Day (อก / ไหล่ / หลังแขน)',
-        subtitle: '5 ท่า | 15 เซต',
+        pillName: 'Push Day',
+        title: 'อาทิตย์ • Push Day',
         jsDay: 0,
         exercises: [
           {
-            id: 'push_1', name: 'Incline Dumbbell Press',
-            sets: 3, minReps: 6, maxReps: 8, rest: 150, defaultWeight: 12, primaryCompound: true,
-            alts: ['Flat Dumbbell Bench Press', 'Cable Chest Press']
+            id: 'sun_1', name: 'Incline Dumbbell Press',
+            sets: 3, repMin: 6, repMax: 8, restSec: 150, superset: '',
+            note: 'ปรับเบาะ 30° คุม RIR 1–2'
           },
           {
-            id: 'push_2', name: 'Flat Dumbbell Bench Press',
-            sets: 3, minReps: 8, maxReps: 10, rest: 120, defaultWeight: 12.5,
-            alts: ['Incline Dumbbell Press', 'Weighted Push-Up']
+            id: 'sun_2', name: 'Flat Dumbbell Bench Press',
+            sets: 3, repMin: 8, repMax: 10, restSec: 120, superset: '',
+            note: 'คุม RIR 1–2 เซฟแรงถ้าเล่นคนเดียว'
           },
           {
-            id: 'push_3', name: 'Cable Chest Fly',
-            sets: 3, minReps: 10, maxReps: 12, rest: 90, defaultWeight: 8,
-            alts: ['Dumbbell Chest Fly']
+            id: 'sun_3', name: 'Cable Chest Fly',
+            sets: 3, repMin: 10, repMax: 15, restSec: 90, superset: '',
+            note: 'ยืดสุด บีบค้าง 1 วิ เซตสุดท้าย RIR 0 ได้'
           },
           {
-            id: 'push_4', name: 'Cable Lateral Raise',
-            sets: 3, minReps: 12, maxReps: 15, rest: 75, defaultWeight: 3,
-            alts: ['Standing Dumbbell Lateral Raise']
+            id: 'sun_4', name: 'Cable Lateral Raise',
+            sets: 3, repMin: 12, repMax: 15, restSec: 60, superset: '',
+            note: 'ดึงเฉียง 30° ไม่ยักไหล่ เซตสุดท้าย RIR 0 ได้'
           },
           {
-            id: 'push_5', name: 'DB Overhead Triceps Extension',
-            sets: 3, minReps: 10, maxReps: 15, rest: 75, defaultWeight: 10,
-            note: 'นั่งพิงเบาะเอียง 75–85° จับดัมเบล 2 มือหรือทีละข้าง ลดลงหลังศีรษะสุดระยะที่ข้อไหล่สบาย',
-            alts: ['Incline DB Overhead Extension', 'Cable Triceps Pushdown']
+            id: 'sun_5', name: 'DB Overhead Triceps Extension',
+            sets: 3, repMin: 10, repMax: 15, restSec: 90, superset: '',
+            note: 'พิงเบาะ 75–85° ยืดหลังแขนมัดยาวเต็มที่ เซตสุดท้าย RIR 0 ได้'
           }
         ]
       },
       {
-        id: 'pull',
+        id: 'mon',
         dayShort: 'จันทร์',
-        pillName: 'Pull',
-        title: 'Pull Day (หลัง / ไหล่หลัง / หน้าแขน)',
-        subtitle: '5 ท่า | 13 เซต',
+        pillName: 'Pull Day',
+        title: 'จันทร์ • Pull Day',
         jsDay: 1,
         exercises: [
           {
-            id: 'pull_1', name: 'Wide-Grip Lat Pulldown',
-            sets: 3, minReps: 6, maxReps: 8, rest: 150, defaultWeight: 26, primaryCompound: true,
-            alts: ['Close-Grip Lat Pulldown']
+            id: 'mon_1', name: 'Wide-Grip Lat Pulldown',
+            sets: 3, repMin: 6, repMax: 8, restSec: 150, superset: '',
+            note: 'อกเชิด ดึงศอกลงข้างลำตัว คุม RIR 1–2'
           },
           {
-            id: 'pull_2', name: 'Seated Cable Row (จับแคบ/มือขนาน)',
-            sets: 3, minReps: 8, maxReps: 10, rest: 120, defaultWeight: 24,
-            alts: ['Single-Arm Dumbbell Row']
+            id: 'mon_2', name: 'Seated Cable Row (จับแคบ/มือขนาน)',
+            sets: 3, repMin: 8, repMax: 10, restSec: 120, superset: '',
+            note: 'ยืดสะบักสุด ดึงเข้าลิ้นปี่ คุม RIR 1–2'
           },
           {
-            id: 'pull_3', name: 'Cable Reverse Fly',
-            sets: 3, minReps: 12, maxReps: 15, rest: 75, defaultWeight: 10,
-            alts: ['Cable Face Pull', 'Bent-Over DB Rear Delt Fly']
+            id: 'mon_3', name: 'Cable Reverse Fly',
+            sets: 3, repMin: 12, repMax: 15, restSec: 75, superset: '',
+            note: 'กางแขนเน้นไหล่หลัง เซตสุดท้าย RIR 0 ได้'
           },
           {
-            id: 'pull_4', name: 'Cable Shrug',
-            sets: 2, minReps: 12, maxReps: 15, rest: 75, defaultWeight: 15,
-            alts: ['Dumbbell Shrug']
+            id: 'mon_4', name: 'Cable Shrug',
+            sets: 2, repMin: 12, repMax: 15, restSec: 75, superset: '',
+            note: 'ยักบ่าตรงๆ บีบค้างด้านบน 1 วิ เซตสุดท้าย RIR 0 ได้'
           },
           {
-            id: 'pull_5', name: 'Cable Biceps Curl',
-            sets: 3, minReps: 8, maxReps: 12, rest: 75, defaultWeight: 12,
-            alts: ['Dumbbell Biceps Curl', 'Preacher Curl บนเบาะ']
+            id: 'mon_5', name: 'Cable Biceps Curl',
+            sets: 3, repMin: 8, repMax: 12, restSec: 75, superset: '',
+            note: 'ล็อกศอกติดลำตัว เซตสุดท้าย RIR 0 ได้'
           }
         ]
       },
       {
-        id: 'lowerA',
+        id: 'tue',
         dayShort: 'อังคาร',
         pillName: 'Lower A',
-        title: 'Lower A (เน้นหน้าขา Quads + น่อง/ท้อง)',
-        subtitle: '5 ท่า | 15 เซต',
+        title: 'อังคาร • Lower A',
         jsDay: 2,
         exercises: [
           {
-            id: 'lowA_1', name: 'Heel-Elevated Dumbbell Squat (หนุนส้นเท้า)',
-            sets: 3, minReps: 6, maxReps: 8, rest: 150, defaultWeight: 13, primaryCompound: true,
-            alts: ['Goblet Squat']
+            id: 'tue_1', name: 'Heel-Elevated Dumbbell Squat (หนุนส้นเท้า)',
+            sets: 3, repMin: 6, repMax: 8, restSec: 150, superset: '',
+            note: 'หนุนส้นเท้า ลงลึกเน้นหน้าขา หยุด RIR 1–2'
           },
           {
-            id: 'lowA_2', name: 'Bulgarian Split Squat',
-            sets: 3, minReps: 8, maxReps: 10, rest: 120, defaultWeight: 4.5,
-            note: 'เน้นหน้าขา: ก้าวสั้น ลำตัวตั้งตรง ทิ้งสะโพกลงแนวดิ่ง ปล่อยเข่าเลยปลายเท้าได้โดยส้นเท้าไม่ลอย',
-            alts: ['Dumbbell Lunges']
+            id: 'tue_2', name: 'Bulgarian Split Squat',
+            sets: 3, repMin: 8, repMax: 10, restSec: 120, superset: '',
+            note: 'เน้นหน้าขา: ก้าวสั้นใกล้เบาะ ลำตัวตั้งตรง เข่าเลยปลายเท้า ส้นเท้าติดพื้น หยุด RIR 1–2'
           },
           {
-            id: 'lowA_3', name: 'Single-Leg Extension',
-            sets: 3, minReps: 10, maxReps: 15, rest: 90, defaultWeight: 8.5,
-            alts: ['Two-Leg Extension']
+            id: 'tue_3', name: 'Single-Leg Extension',
+            sets: 3, repMin: 10, repMax: 15, restSec: 90, superset: '',
+            note: 'เลือกเล่นขาเดียวหรือสองขาให้เหมือนกันทุกเซต เซตสุดท้าย RIR 0 ได้'
           },
           {
-            id: 'lowA_4', name: 'Standing Dumbbell Calf Raise',
-            sets: 3, minReps: 12, maxReps: 15, rest: 60, defaultWeight: 10.5,
-            alts: ['Seated Calf Raise']
+            id: 'tue_4', name: 'Standing Dumbbell Calf Raise',
+            sets: 3, repMin: 12, repMax: 15, restSec: 60, superset: '',
+            note: 'ยืดสุดด้านล่าง เขย่งค้าง 1 วิ'
           },
           {
-            id: 'lowA_5', name: 'Cable Crunch',
-            sets: 3, minReps: 12, maxReps: 15, rest: 60, defaultWeight: 15,
-            alts: ['Lying Leg Raise', 'Plank']
+            id: 'tue_5', name: 'Cable Crunch',
+            sets: 3, repMin: 12, repMax: 15, restSec: 60, superset: '',
+            note: 'ม้วนท้องคุมจังหวะ ไม่ใช้สะโพกโยก'
           }
         ]
       },
       {
-        id: 'upper',
+        id: 'thu',
         dayShort: 'พฤหัส',
-        pillName: 'Upper',
-        title: 'Upper Day (เก็บมุมเสริมช่วงบน + Superset แขน)',
-        subtitle: '6 ท่า | 18 เซต',
+        pillName: 'Upper Day',
+        title: 'พฤหัส • Upper Day',
         jsDay: 4,
         exercises: [
           {
-            id: 'up_1', name: 'Flat Dumbbell Bench Press',
-            sets: 3, minReps: 8, maxReps: 10, rest: 120, defaultWeight: 12, primaryCompound: true,
-            alts: ['Incline Dumbbell Press', 'Dumbbell Shoulder Press']
+            id: 'thu_1', name: 'Incline Dumbbell Press',
+            sets: 3, repMin: 8, repMax: 10, restSec: 120, superset: '',
+            note: 'คุมจังหวะลงช้า 2 วิ RIR 1–2'
           },
           {
-            id: 'up_2', name: 'Underhand Close-Grip Lat Pulldown',
-            sets: 3, minReps: 8, maxReps: 12, rest: 120, defaultWeight: 18,
-            alts: ['One-Arm Lat Pulldown']
+            id: 'thu_2', name: 'Underhand Close-Grip Lat Pulldown',
+            sets: 3, repMin: 8, repMax: 12, restSec: 120, superset: '',
+            note: 'หงายมือจับแคบ (หรือสลับเป็น One-Arm Lat Pulldown ถ้าสบายข้อมือกว่า)'
           },
           {
-            id: 'up_3', name: 'Single-Arm Dumbbell Row',
-            sets: 3, minReps: 8, maxReps: 12, rest: 105, defaultWeight: 14.5,
-            alts: ['Seated Cable Row']
+            id: 'thu_3', name: 'Single-Arm Dumbbell Row',
+            sets: 3, repMin: 8, repMax: 10, restSec: 90, superset: '',
+            note: 'มือและเข่ายันเบาะ ดึงศอกเฉียงเข้าสะโพก'
           },
           {
-            id: 'up_4', name: 'Standing Dumbbell Lateral Raise',
-            sets: 3, minReps: 12, maxReps: 15, rest: 75, defaultWeight: 3,
-            alts: ['Cable Lateral Raise']
+            id: 'thu_4', name: 'Cable Lateral Raise',
+            sets: 3, repMin: 12, repMax: 15, restSec: 60, superset: '',
+            note: 'คุมจังหวะไม่เหวี่ยง เซตสุดท้าย RIR 0 ได้'
           },
           {
-            id: 'up_5', name: 'Dumbbell Hammer Curl',
-            sets: 3, minReps: 10, maxReps: 12, rest: 20, defaultWeight: 8,
-            superset: '⚡ Superset A → ต่อท่า B',
-            alts: ['Cable Hammer Curl']
+            id: 'thu_5', name: 'Hammer Curl',
+            sets: 3, repMin: 10, repMax: 12, restSec: 30, superset: '⚡ Superset A → ต่อท่า B',
+            note: 'จบเซตพัก 15–30 วิ แล้วต่อ Flat Dumbbell Skullcrusher ทันที'
           },
           {
-            id: 'up_6', name: 'Flat Dumbbell Skullcrusher',
-            sets: 3, minReps: 10, maxReps: 12, rest: 75, defaultWeight: 7,
-            superset: '⚡ Superset B',
-            note: 'เอนต้นแขนไปด้านหลัง 15–20° แล้วลดดัมเบลลงข้างหูแทนหน้าผากเพื่อเซฟข้อศอก',
-            alts: ['Incline DB Overhead Extension', 'Cable Triceps Pushdown']
+            id: 'thu_6', name: 'Flat Dumbbell Skullcrusher',
+            sets: 3, repMin: 10, repMax: 12, restSec: 90, superset: '⚡ Superset B',
+            note: 'เอนต้นแขนไปด้านหลัง 15–20° ลดดัมเบลลงข้างหูเซฟข้อศอก จบแล้วพัก 60–90 วิ'
           }
         ]
       },
       {
-        id: 'lowerB',
+        id: 'fri',
         dayShort: 'ศุกร์',
         pillName: 'Lower B',
-        title: 'Lower B (เน้นหลังขา & ก้น)',
-        subtitle: '5 ท่า | 14 เซต',
+        title: 'ศุกร์ • Lower B',
         jsDay: 5,
         exercises: [
           {
-            id: 'lowB_1', name: 'Dumbbell Romanian Deadlift (RDL)',
-            sets: 3, minReps: 6, maxReps: 8, rest: 150, defaultWeight: 14, primaryCompound: true,
-            alts: ['Stiff-Leg DB Deadlift']
+            id: 'fri_1', name: 'Dumbbell RDL',
+            sets: 3, repMin: 8, repMax: 10, restSec: 150, superset: '',
+            note: 'พับสะโพกไปหลัง หลังตรง ยืดหลังขา หยุด RIR 1–2'
           },
           {
-            id: 'lowB_2', name: 'Dumbbell Reverse Lunge',
-            sets: 3, minReps: 8, maxReps: 10, rest: 120, defaultWeight: 5,
-            alts: ['Bulgarian Split Squat เน้นก้น']
+            id: 'fri_2', name: 'Reverse Lunge',
+            sets: 3, repMin: 8, repMax: 10, restSec: 120, superset: '',
+            note: 'ก้าวถอยยาว โน้มตัว ~20° เน้นก้นและหลังขา'
           },
           {
-            id: 'lowB_3', name: 'Lying Leg Curl',
-            sets: 3, minReps: 10, maxReps: 15, rest: 90, defaultWeight: 15,
-            alts: ['Seated/Cable Leg Curl']
+            id: 'fri_3', name: 'Lying Leg Curl',
+            sets: 3, repMin: 10, repMax: 15, restSec: 90, superset: '',
+            note: 'กดสะโพกติดเบาะ เซตสุดท้าย RIR 0 ได้'
           },
           {
-            id: 'lowB_4', name: 'Dumbbell Hip Thrust',
-            sets: 3, minReps: 10, maxReps: 12, rest: 90, defaultWeight: 15,
-            alts: ['Glute Bridge']
+            id: 'fri_4', name: 'Dumbbell Hip Thrust',
+            sets: 3, repMin: 10, repMax: 12, restSec: 120, superset: '',
+            note: 'บีบก้นค้างด้านบน 1 วิ'
           },
           {
-            id: 'lowB_5', name: 'Standing Dumbbell Calf Raise',
-            sets: 2, minReps: 12, maxReps: 15, rest: 60, defaultWeight: 12,
-            alts: ['Plank', 'Cable Crunch']
+            id: 'fri_5', name: 'Standing Calf Raise / Plank',
+            sets: 3, repMin: 12, repMax: 15, restSec: 60, superset: '',
+            note: 'เก็บงานน่องหรือแกนกลาง'
           }
         ]
       }
     ];
 
     // =========================================================================
-    // 2. STATE & STORAGE (LOCAL + FIREBASE RTDB REST/SSE)
+    // 2. STATE & RESILIENT LOCALSTORAGE LOADER
     // =========================================================================
-    const STORE_KEY = 'homegym_rtdb_state_v3';
+    const STORE_KEY = 'homegym_pro_state_v4';
+    const LEGACY_STORE_KEY = 'homegym_rtdb_state_v3';
     const FB_CONFIG_KEY = 'homegym_rtdb_config_v3';
-    const CLIENT_ID = 'tab_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+    const CLIENT_ID = 'client_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+
+    function clone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
 
     let appState = {
       activeTab: 'workout',
-      activeDayId: 'push',
+      activeDayId: 'sun',
       program: clone(DEFAULT_PROGRAM),
       drafts: {},
       history: [],
@@ -1466,21 +1250,18 @@
       secretKey: ''
     };
 
-    // Firebase Runtime Handles (Native REST + EventSource SSE)
     let fbEventSource = null;
     let fbConnected = false;
     let fbSyncDebounce = null;
     let isApplyingRemote = false;
 
-    // UI Runtime Handles
-    let chartMetric = 'maxWeight';
     let editingContext = null;
     let audioCtx = null;
     let wakeLockSentinel = null;
     let wakeLockDesired = false;
-    let timer = { active: false, paused: false, total: 120, remaining: 120, label: '', interval: null };
-
-    function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+    let confirmAction = null;
+    let toastTimer = null;
+    let timer = { active: false, total: 90, remaining: 90, label: '', interval: null };
 
     function sanitizeSecretKey(raw) {
       return String(raw || '').trim().replace(/[.#$\[\]\/\s]+/g, '-').replace(/^-+|-+$/g, '');
@@ -1489,46 +1270,85 @@
     function extractDatabaseUrl(input) {
       const str = String(input || '').trim();
       if (!str) return '';
-      // Match databaseURL in pasted JS/JSON config
       const matchConfig = str.match(/databaseURL\s*[:=]\s*["']([^"']+)["']/i);
       if (matchConfig && matchConfig[1]) return matchConfig[1].trim().replace(/\/+$/, '');
-      // Match direct https://...firebasedatabase.app or firebaseio.com URL
       const matchUrl = str.match(/https:\/\/[a-zA-Z0-9.-]+\.(?:firebasedatabase\.app|firebaseio\.com)/i);
       if (matchUrl && matchUrl[0]) return matchUrl[0].trim().replace(/\/+$/, '');
       return '';
     }
 
+    function normalizeExercise(ex, fallbackId) {
+      return {
+        id: ex.id || fallbackId,
+        name: String(ex.name || 'ท่าฝึก'),
+        sets: Math.max(1, Number(ex.sets) || 3),
+        repMin: Math.max(1, Number(ex.repMin || ex.minReps) || 8),
+        repMax: Math.max(1, Number(ex.repMax || ex.maxReps) || 12),
+        restSec: Math.max(0, Number(ex.restSec !== undefined ? ex.restSec : (ex.rest !== undefined ? ex.rest : 90))),
+        superset: String(ex.superset || ''),
+        note: String(ex.note || '')
+      };
+    }
+
+    function normalizeProgram(prog) {
+      if (!Array.isArray(prog) || prog.length === 0) return clone(DEFAULT_PROGRAM);
+      return prog.map((d, dIdx) => ({
+        id: d.id || ('day_' + dIdx),
+        dayShort: d.dayShort || ('วัน ' + (dIdx + 1)),
+        pillName: d.pillName || d.title || ('Day ' + (dIdx + 1)),
+        title: d.title || (d.dayShort + ' • ' + (d.pillName || '')),
+        jsDay: typeof d.jsDay === 'number' ? d.jsDay : dIdx,
+        exercises: Array.isArray(d.exercises)
+          ? d.exercises.map((ex, eIdx) => normalizeExercise(ex, (d.id || 'd') + '_' + eIdx))
+          : []
+      }));
+    }
+
     function loadLocalState() {
       try {
-        const raw = localStorage.getItem(STORE_KEY);
+        const raw = localStorage.getItem(STORE_KEY) || localStorage.getItem(LEGACY_STORE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          appState = Object.assign(appState, parsed);
-          if (!Array.isArray(appState.program) || appState.program.length === 0) {
-            appState.program = clone(DEFAULT_PROGRAM);
+          if (parsed && typeof parsed === 'object') {
+            if (Array.isArray(parsed.program) && parsed.program.length > 0) {
+              appState.program = normalizeProgram(parsed.program);
+            }
+            if (Array.isArray(parsed.history)) appState.history = parsed.history;
+            if (Array.isArray(parsed.bodyweights)) appState.bodyweights = parsed.bodyweights;
+            if (parsed.drafts && typeof parsed.drafts === 'object') appState.drafts = parsed.drafts;
           }
-          if (!Array.isArray(appState.history)) appState.history = [];
-          if (!Array.isArray(appState.bodyweights)) appState.bodyweights = [];
-          if (!appState.drafts) appState.drafts = {};
         }
-        // Auto-select today's workout day (if Wed -> Thu Upper, if Sat -> Sun Push)
-        const today = new Date().getDay();
-        const exactMatch = appState.program.find(d => d.jsDay === today);
-        if (exactMatch) {
-          appState.activeDayId = exactMatch.id;
-        } else if (today === 3) {
-          appState.activeDayId = 'upper';
-        } else if (today === 6) {
-          appState.activeDayId = 'push';
-        }
-      } catch (e) {
-        console.error('Local state load error:', e);
+      } catch (err) {
+        console.warn('Recovering from corrupted localStorage:', err);
+        appState.program = clone(DEFAULT_PROGRAM);
+        appState.drafts = {};
       }
 
       try {
         const rawFb = localStorage.getItem(FB_CONFIG_KEY);
-        if (rawFb) fbConfig = Object.assign(fbConfig, JSON.parse(rawFb));
-      } catch (e) {}
+        if (rawFb) {
+          const parsedFb = JSON.parse(rawFb);
+          if (parsedFb && typeof parsedFb === 'object') {
+            fbConfig.url = parsedFb.url || '';
+            fbConfig.secretKey = parsedFb.secretKey || '';
+          }
+        }
+      } catch (err) {
+        console.warn('Firebase config load warning:', err);
+      }
+
+      // Auto-select today's workout day (Wed -> Thu, Sat -> Sun)
+      const todayJs = new Date().getDay();
+      const matchDay = appState.program.find(d => d.jsDay === todayJs);
+      if (matchDay) {
+        appState.activeDayId = matchDay.id;
+      } else if (todayJs === 3) {
+        appState.activeDayId = (appState.program.find(d => d.id === 'thu') || appState.program[0]).id;
+      } else if (todayJs === 6) {
+        appState.activeDayId = (appState.program.find(d => d.id === 'sun') || appState.program[0]).id;
+      } else if (!appState.program.some(d => d.id === appState.activeDayId)) {
+        appState.activeDayId = appState.program[0].id;
+      }
 
       appState.program.forEach(d => ensureDayDraft(d.id));
     }
@@ -1536,24 +1356,26 @@
     function saveLocalState() {
       try {
         localStorage.setItem(STORE_KEY, JSON.stringify(appState));
-      } catch (e) {
-        console.error('Local save error:', e);
+      } catch (err) {
+        console.error('Failed to save localStorage:', err);
       }
     }
 
     function saveFbConfigLocal() {
       try {
         localStorage.setItem(FB_CONFIG_KEY, JSON.stringify(fbConfig));
-      } catch (e) {}
+      } catch (err) {
+        console.error('Failed to save Firebase config:', err);
+      }
     }
 
-    function commitStateChange(immediateSync = false) {
+    function commitStateChange(immediateSync) {
       appState.updatedAt = Date.now();
       appState.updatedBy = CLIENT_ID;
       saveLocalState();
 
       if (fbConfig.url && fbConfig.secretKey && fbEventSource && !isApplyingRemote) {
-        scheduleFirebaseWrite(immediateSync);
+        scheduleFirebaseWrite(Boolean(immediateSync));
       }
     }
 
@@ -1561,25 +1383,24 @@
       const day = appState.program.find(d => d.id === dayId);
       if (!day) return;
 
-      if (!appState.drafts[dayId]) {
+      if (!appState.drafts[dayId] || typeof appState.drafts[dayId] !== 'object') {
         appState.drafts[dayId] = {
           readiness: { weight: '', sleep: '', sleepQuality: 'ดี', energy: 3, notes: '' },
-          exercises: {},
-          warmups: {},
-          warmupOpen: {}
+          exercises: {}
         };
       }
+
       const draft = appState.drafts[dayId];
-      if (!draft.readiness) draft.readiness = { weight: '', sleep: '', sleepQuality: 'ดี', energy: 3, notes: '' };
+      if (!draft.readiness || typeof draft.readiness !== 'object') {
+        draft.readiness = { weight: '', sleep: '', sleepQuality: 'ดี', energy: 3, notes: '' };
+      }
       if (!draft.readiness.sleepQuality) draft.readiness.sleepQuality = 'ดี';
-      if (!draft.exercises) draft.exercises = {};
-      if (!draft.warmups) draft.warmups = {};
-      if (!draft.warmupOpen) draft.warmupOpen = {};
+      if (!draft.exercises || typeof draft.exercises !== 'object') draft.exercises = {};
 
       day.exercises.forEach(ex => {
-        if (!draft.exercises[ex.id] || draft.exercises[ex.id].length === 0) {
+        if (!Array.isArray(draft.exercises[ex.id]) || draft.exercises[ex.id].length === 0) {
           const prev = getPreviousExerciseStats(ex.name);
-          const initW = prev ? prev.topWeight : (ex.defaultWeight || 10);
+          const initW = prev && prev.topWeight ? prev.topWeight : '';
           draft.exercises[ex.id] = Array.from({ length: ex.sets }, () => ({
             weight: initW,
             reps: '',
@@ -1587,20 +1408,30 @@
             done: false
           }));
         }
-        if (!draft.warmups[ex.id]) draft.warmups[ex.id] = [false, false, false];
-    function getPreviousExerciseStats(exName, options = {}) {
-      const { excludeSessionId = null, excludeDateKey = null } = options;
-      for (const sess of appState.history) {
+      });
+    }
+
+    function getPreviousExerciseStats(exName, options) {
+      const opts = options || {};
+      const excludeSessionId = opts.excludeSessionId || null;
+      const excludeDateKey = opts.excludeDateKey || null;
+
+      for (let i = 0; i < appState.history.length; i++) {
+        const sess = appState.history[i];
+        if (!sess) continue;
         if (excludeSessionId && sess.id === excludeSessionId) continue;
         if (excludeDateKey && sess.dateISO && sess.dateISO.slice(0, 10) === excludeDateKey) continue;
-        if (!sess.exercises) continue;
+        if (!Array.isArray(sess.exercises)) continue;
+
         const found = sess.exercises.find(e => e.name === exName);
-        if (found && found.sets && found.sets.length > 0) {
+        if (found && Array.isArray(found.sets) && found.sets.length > 0) {
           let topWeight = 0;
-          found.sets.forEach(s => { if (Number(s.weight) > topWeight) topWeight = Number(s.weight); });
+          found.sets.forEach(s => {
+            if (Number(s.weight) > topWeight) topWeight = Number(s.weight);
+          });
           return {
-            dateDisplay: sess.dateDisplay,
-            topWeight,
+            dateDisplay: sess.dateDisplay || '',
+            topWeight: topWeight,
             sets: found.sets,
             repsStr: found.sets.map(s => s.reps).join('-')
           };
@@ -1610,43 +1441,45 @@
     }
 
     // =========================================================================
-    // 3. FIREBASE REALTIME DATABASE ENGINE (NATIVE REST + EVENTSOURCE SSE)
+    // 3. FIREBASE REALTIME SYNC (NATIVE REST FETCH + EVENTSOURCE SSE)
     // =========================================================================
     function updateSyncStatusUI(mode, customMsg) {
-      const headerBadge = document.getElementById('headerSyncBadge');
-      const headerText = document.getElementById('headerSyncText');
+      const badge = document.getElementById('headerSyncBadge');
+      const text = document.getElementById('headerSyncText');
       const cardBadge = document.getElementById('fbStatusBadge');
       const lastText = document.getElementById('fbLastSyncText');
 
-      headerBadge.className = 'live-pill';
+      if (badge) badge.className = 'sync-pill';
       if (mode === 'online') {
-        headerBadge.classList.add('online');
-        headerText.textContent = '🟢 Live Sync';
+        if (badge) badge.classList.add('online');
+        if (text) text.textContent = '🟢 Live Sync';
         if (cardBadge) { cardBadge.className = 'badge badge-emerald'; cardBadge.textContent = '🟢 Live Sync'; }
       } else if (mode === 'syncing') {
-        headerBadge.classList.add('syncing');
-        headerText.textContent = '🟡 กำลังซิงก์';
-        if (cardBadge) { cardBadge.className = 'badge badge-amber'; cardBadge.textContent = '🟡 กำลังซิงก์'; }
-      } else if (mode === 'reconnecting') {
-        headerBadge.classList.add('error');
-        headerText.textContent = '🔴 ออฟไลน์/กำลังเชื่อมต่อใหม่';
-        if (cardBadge) { cardBadge.className = 'badge badge-amber'; cardBadge.textContent = '🔴 กำลังเชื่อมต่อใหม่'; }
+        if (badge) badge.classList.add('syncing');
+        if (text) text.textContent = '🟡 กำลังเชื่อม...';
+        if (cardBadge) { cardBadge.className = 'badge badge-amber'; cardBadge.textContent = '🟡 กำลังเชื่อม...'; }
+      } else if (mode === 'error') {
+        if (badge) badge.classList.add('error');
+        if (text) text.textContent = '🔴 เชื่อมต่อใหม่...';
+        if (cardBadge) { cardBadge.className = 'badge badge-amber'; cardBadge.textContent = '🔴 เชื่อมต่อใหม่...'; }
       } else {
-        headerText.textContent = '⚪ ออฟไลน์';
+        if (text) text.textContent = '⚪ ออฟไลน์';
         if (cardBadge) { cardBadge.className = 'badge badge-slate'; cardBadge.textContent = '⚪ ออฟไลน์'; }
       }
 
-      if (customMsg && lastText) lastText.textContent = customMsg;
+      if (customMsg && lastText) {
+        lastText.textContent = customMsg;
+      }
     }
 
     function getFbEndpointUrl() {
       const dbUrl = extractDatabaseUrl(fbConfig.url);
       const safeKey = sanitizeSecretKey(fbConfig.secretKey);
       if (!dbUrl || !safeKey) return '';
-      return `${dbUrl}/gyms/${encodeURIComponent(safeKey)}/state.json`;
+      return dbUrl + '/gyms/' + encodeURIComponent(safeKey) + '/state.json';
     }
 
-    async function connectFirebaseRealtime(fromUserAction = false) {
+    async function connectFirebaseRealtime(fromUserAction) {
       const urlInput = document.getElementById('fbUrlInput');
       const secretInput = document.getElementById('fbSecretInput');
 
@@ -1664,36 +1497,32 @@
         return;
       }
 
-      updateSyncStatusUI('syncing', 'กำลังเชื่อมต่อ Firebase Realtime Database (REST/SSE)...');
+      updateSyncStatusUI('syncing', 'กำลังเชื่อมต่อ Firebase Realtime Database...');
 
       try {
         cleanupFirebaseListeners();
 
-        // 1. Initial GET via REST
         const res = await fetch(endpoint, { method: 'GET', headers: { 'Accept': 'application/json' } });
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const cloudVal = await res.json();
 
         if (!cloudVal) {
           await pushStateToFirebaseNow();
-          if (fromUserAction) showToast('เชื่อมต่อสำเร็จ! ส่งข้อมูลเครื่องนี้ขึ้นคลาวด์แล้ว 🔥');
+          if (fromUserAction) showToast('เชื่อมต่อสำเร็จ! ส่งข้อมูลขึ้นคลาวด์แล้ว 🔥');
         } else {
           mergeAndApplyCloudState(cloudVal, true);
-          if (fromUserAction) showToast('เชื่อมต่อ Real-time สำเร็จ! ข้อมูลซิงก์ตรงกันแล้ว 🟢');
+          if (fromUserAction) showToast('เชื่อมต่อ Real-time สำเร็จ! 🟢');
         }
 
-        // 2. Subscribe to Real-Time 2-way updates via EventSource (SSE)
         fbEventSource = new EventSource(endpoint);
 
-        fbEventSource.onopen = () => {
+        fbEventSource.onopen = function () {
           fbConnected = true;
           const nowStr = new Date().toLocaleTimeString('th-TH');
-          updateSyncStatusUI('online', `เชื่อมต่อ Real-time แล้ว (ซิงก์ล่าสุดเมื่อ ${nowStr})`);
+          updateSyncStatusUI('online', 'เชื่อมต่อ Real-time แล้ว (ซิงก์ล่าสุด ' + nowStr + ')');
         };
 
-        fbEventSource.addEventListener('put', (e) => {
+        fbEventSource.addEventListener('put', function (e) {
           try {
             const payload = JSON.parse(e.data);
             if (!payload || payload.path !== '/' || !payload.data) return;
@@ -1702,27 +1531,26 @@
 
             mergeAndApplyCloudState(remote, false);
             const timeStr = new Date().toLocaleTimeString('th-TH');
-            updateSyncStatusUI('online', `ซิงก์ล่าสุดเมื่อ ${timeStr}`);
-            showToast(`🔄 ซิงก์ข้อมูลจากอีกเครื่องแล้ว (${timeStr})`);
+            updateSyncStatusUI('online', 'ซิงก์ล่าสุดเมื่อ ' + timeStr);
+            showToast('🔄 อัปเดตข้อมูลจากอีกเครื่องแล้ว');
           } catch (err) {
-            console.error('SSE put parse error:', err);
+            console.error('SSE parse error:', err);
           }
         });
 
-        fbEventSource.addEventListener('cancel', () => {
+        fbEventSource.addEventListener('cancel', function () {
           fbConnected = false;
-          updateSyncStatusUI('reconnecting', 'สิทธิ์การเข้าถึงถูกปฏิเสธ: ตรวจสอบ Rules ใน Firebase');
+          updateSyncStatusUI('error', 'สิทธิ์ถูกปฏิเสธ: ตรวจสอบ Rules ใน Firebase');
         });
 
-        fbEventSource.onerror = () => {
+        fbEventSource.onerror = function () {
           fbConnected = false;
-          updateSyncStatusUI('reconnecting', 'ขาดการเชื่อมต่อชั่วคราว กำลังรอเชื่อมต่อใหม่...');
+          updateSyncStatusUI('error', 'ขาดการเชื่อมต่อชั่วคราว กำลังเชื่อมต่อใหม่...');
         };
-
       } catch (err) {
         console.error('Firebase connect error:', err);
-        updateSyncStatusUI('reconnecting', `เชื่อมต่อไม่สำเร็จ (${err.message}) — ตรวจสอบ URL หรือ Rules ใน Firebase`);
-        if (fromUserAction) showToast('เชื่อมต่อ Firebase ไม่สำเร็จ กรุณาเช็ก URL และ Rules');
+        updateSyncStatusUI('error', 'เชื่อมต่อไม่สำเร็จ (' + err.message + ') — ตรวจสอบ URL และ Rules');
+        if (fromUserAction) showToast('เชื่อมต่อไม่สำเร็จ กรุณาเช็ก URL และ Rules ใน Firebase');
       }
     }
 
@@ -1730,23 +1558,21 @@
       isApplyingRemote = true;
       try {
         const activeEl = document.activeElement;
-        const activeId = activeEl ? activeEl.id : '';
         const isTyping = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.tagName === 'SELECT');
 
         if (Array.isArray(remote.program) && remote.program.length > 0) {
-          appState.program = remote.program;
+          appState.program = normalizeProgram(remote.program);
         }
         if (remote.drafts && typeof remote.drafts === 'object') {
           appState.drafts = remote.drafts;
         }
 
-        // Safe merge for history on initial connect so local sessions aren't wiped
         const remoteHistory = Array.isArray(remote.history) ? remote.history : [];
         if (isInitialConnect && appState.history.length > 0) {
-          const map = new Map();
-          remoteHistory.forEach(h => map.set(h.id, h));
-          appState.history.forEach(h => { if (!map.has(h.id)) map.set(h.id, h); });
-          appState.history = [...map.values()].sort((a, b) => new Date(b.dateISO) - new Date(a.dateISO));
+          const hMap = new Map();
+          remoteHistory.forEach(h => hMap.set(h.id, h));
+          appState.history.forEach(h => { if (!hMap.has(h.id)) hMap.set(h.id, h); });
+          appState.history = Array.from(hMap.values()).sort((a, b) => new Date(b.dateISO) - new Date(a.dateISO));
         } else {
           appState.history = remoteHistory;
         }
@@ -1756,60 +1582,34 @@
           const bwMap = new Map();
           remoteBw.forEach(b => bwMap.set(b.dateISO, b));
           appState.bodyweights.forEach(b => { if (!bwMap.has(b.dateISO)) bwMap.set(b.dateISO, b); });
-          appState.bodyweights = [...bwMap.values()].sort((a, b) => new Date(a.dateISO) - new Date(b.dateISO));
+          appState.bodyweights = Array.from(bwMap.values()).sort((a, b) => new Date(a.dateISO) - new Date(b.dateISO));
         } else {
           appState.bodyweights = remoteBw;
         }
 
+        if (!appState.program.some(d => d.id === appState.activeDayId)) {
+          appState.activeDayId = appState.program[0].id;
+        }
         appState.program.forEach(d => ensureDayDraft(d.id));
         saveLocalState();
 
-        // Smooth UI update without breaking active typing focus
-        if (appState.activeTab === 'workout') {
-          if (!isTyping) {
-            renderWorkoutTab();
-          } else {
-            // Update non-focused elements smoothly
-            updateSessionStats();
-            syncNonFocusedInputs();
-          }
-        } else if (appState.activeTab === 'progress') {
-          renderProgressTab();
+        if (appState.activeTab === 'workout' && !isTyping) {
+          renderWorkoutTab();
         } else if (appState.activeTab === 'history') {
-          renderHistoryTab();
+          renderHistoryAndChartsTab();
         }
       } finally {
         isApplyingRemote = false;
       }
     }
 
-    function syncNonFocusedInputs() {
-      const day = appState.program.find(d => d.id === appState.activeDayId);
-      if (!day) return;
-      const draft = appState.drafts[day.id];
-      if (!draft) return;
-      const focused = document.activeElement;
-
-      day.exercises.forEach(ex => {
-        const sets = draft.exercises[ex.id] || [];
-        sets.forEach((s, idx) => {
-          const wEl = document.getElementById(`inp_w_${ex.id}_${idx}`);
-          const rEl = document.getElementById(`inp_r_${ex.id}_${idx}`);
-          const rirEl = document.getElementById(`inp_rir_${ex.id}_${idx}`);
-          if (wEl && wEl !== focused) wEl.value = s.weight;
-          if (rEl && rEl !== focused) rEl.value = s.reps;
-          if (rirEl && rirEl !== focused) rirEl.value = s.rir;
-        });
-      });
-    }
-
-    function scheduleFirebaseWrite(immediate = false) {
+    function scheduleFirebaseWrite(immediate) {
       clearTimeout(fbSyncDebounce);
       if (immediate) {
         pushStateToFirebaseNow();
       } else {
         updateSyncStatusUI('syncing');
-        fbSyncDebounce = setTimeout(() => pushStateToFirebaseNow(), 400);
+        fbSyncDebounce = setTimeout(pushStateToFirebaseNow, 450);
       }
     }
 
@@ -1830,12 +1630,12 @@
             updatedBy: CLIENT_ID
           })
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const timeStr = new Date().toLocaleTimeString('th-TH');
-        updateSyncStatusUI(fbConnected ? 'online' : 'reconnecting', `ซิงก์ล่าสุดเมื่อ ${timeStr}`);
+        updateSyncStatusUI(fbConnected ? 'online' : 'error', 'ซิงก์ล่าสุดเมื่อ ' + timeStr);
       } catch (err) {
-        console.error('Firebase write error:', err);
-        updateSyncStatusUI('reconnecting', 'ส่งข้อมูลไม่สำเร็จ ตรวจสอบ Rules ใน Firebase');
+        console.error('Firebase PUT error:', err);
+        updateSyncStatusUI('error', 'ส่งข้อมูลไม่สำเร็จ ตรวจสอบ Rules ใน Firebase');
       }
     }
 
@@ -1857,27 +1657,15 @@
       showToast('ตัดการเชื่อมต่อ Firebase แล้ว');
     }
 
-    function forcePushLocalToCloud() {
-      if (!getFbEndpointUrl()) {
-        showToast('กรุณากรอก URL และ Secret Key แล้วกดเชื่อมต่อก่อนครับ');
-        return;
-      }
-      openConfirm('ส่งข้อมูลเครื่องนี้ทับคลาวด์?', 'ข้อมูลบนคลาวด์และเครื่องอื่นที่เชื่อมอยู่จะถูกอัปเดตให้ตรงกับเครื่องนี้ทันที', async () => {
-        await pushStateToFirebaseNow();
-        showToast('ส่งข้อมูลทับคลาวด์เรียบร้อย! ⬆️');
-      });
-    }
-
-    // Quick Pair Link (#fb=...)
     async function copyQuickPairLink() {
       const dbUrl = extractDatabaseUrl(document.getElementById('fbUrlInput').value || fbConfig.url);
       const key = sanitizeSecretKey(document.getElementById('fbSecretInput').value || fbConfig.secretKey);
       if (!dbUrl || !key) {
-        showToast('กรุณากรอก Database URL และ Secret Key ก่อนสร้างลิงก์ครับ');
+        showToast('กรุณากรอก Database URL และ Secret Key ก่อนครับ');
         return;
       }
-      const payload = btoa(encodeURIComponent(JSON.stringify({ url: dbUrl, key })));
-      const pairUrl = `${window.location.origin}${window.location.pathname}#fb=${payload}`;
+      const payload = btoa(encodeURIComponent(JSON.stringify({ url: dbUrl, key: key })));
+      const pairUrl = window.location.origin + window.location.pathname + '#fb=' + payload;
       await copyToClipboard(pairUrl);
       showToast('คัดลอกลิงก์ซิงก์ด่วนแล้ว! ส่งเข้ามือถือแล้วกดเปิดได้เลย 📱');
     }
@@ -1893,39 +1681,19 @@
           fbConfig.url = extractDatabaseUrl(decoded.url);
           fbConfig.secretKey = sanitizeSecretKey(decoded.key);
           saveFbConfigLocal();
-          // Clean URL hash/query cleanly
           history.replaceState(null, '', window.location.pathname);
-          showToast('รับค่าซิงก์ด่วนสำเร็จ! กำลังเชื่อมต่อ Real-time... 🔥');
+          showToast('รับค่าซิงก์ด่วนสำเร็จ! กำลังเชื่อมต่อ Real-time...');
           return true;
         }
-      } catch (e) {
-        console.error('Quick pair parse error:', e);
+      } catch (err) {
+        console.error('Quick pair decode error:', err);
       }
       return false;
     }
 
     // =========================================================================
-    // 4. PWA MANIFEST, WAKE LOCK & AUDIO
+    // 4. WAKE LOCK & AUDIO
     // =========================================================================
-    function injectDynamicManifest() {
-      try {
-        const manifest = {
-          name: 'HomeGym 5-Day Powerbuilding Tracker Pro',
-          short_name: 'HomeGym Pro',
-          start_url: '.',
-          display: 'standalone',
-          background_color: '#0b1120',
-          theme_color: '#0b1120',
-          orientation: 'portrait'
-        };
-        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-        const link = document.createElement('link');
-        link.rel = 'manifest';
-        link.href = URL.createObjectURL(blob);
-        document.head.appendChild(link);
-      } catch (e) {}
-    }
-
     function unlockAudio() {
       try {
         const AC = window.AudioContext || window.webkitAudioContext;
@@ -1956,23 +1724,30 @@
     async function toggleWakeLock() {
       if (wakeLockDesired) {
         wakeLockDesired = false;
-        if (wakeLockSentinel) { try { await wakeLockSentinel.release(); } catch (e) {} wakeLockSentinel = null; }
+        if (wakeLockSentinel) {
+          try { await wakeLockSentinel.release(); } catch (e) {}
+          wakeLockSentinel = null;
+        }
         updateWakeLockUI(false);
         showToast('ปิดโหมดกันจอดับแล้ว');
       } else {
         wakeLockDesired = true;
         await requestWakeLock();
-        if (wakeLockSentinel) showToast('เปิดกันจอดับแล้ว ☀️ หน้าจอจะไม่ดับระหว่างพัก');
+        if (wakeLockSentinel) showToast('เปิดโหมดกันจอดับแล้ว ☀️');
       }
     }
 
     function updateWakeLockUI(isOn) {
-      document.getElementById('wakeLockBtn').classList.toggle('active', isOn);
-      document.getElementById('wakeLockLabel').textContent = isOn ? 'กันจอดับ: เปิด' : 'กันจอดับ';
+      const btn = document.getElementById('wakeLockBtn');
+      const lbl = document.getElementById('wakeLockLabel');
+      if (btn) btn.classList.toggle('active', isOn);
+      if (lbl) lbl.textContent = isOn ? '☀️ กันจอดับ: เปิด' : '☀️ กันจอดับ';
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && wakeLockDesired) requestWakeLock();
+      if (document.visibilityState === 'visible' && wakeLockDesired) {
+        requestWakeLock();
+      }
     });
 
     // =========================================================================
@@ -1980,16 +1755,16 @@
     // =========================================================================
     function switchTab(tabId) {
       appState.activeTab = tabId;
-      ['workout', 'progress', 'history', 'settings'].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabId);
+      ['workout', 'history', 'settings'].forEach(t => {
+        const el = document.getElementById('tab-' + t);
+        if (el) el.classList.toggle('hidden', t !== tabId);
       });
       document.querySelectorAll('.nav-item').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tabId);
       });
 
       if (tabId === 'workout') renderWorkoutTab();
-      if (tabId === 'progress') renderProgressTab();
-      if (tabId === 'history') renderHistoryTab();
+      if (tabId === 'history') renderHistoryAndChartsTab();
       if (tabId === 'settings') renderSettingsTab();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
@@ -2002,25 +1777,29 @@
     }
 
     function renderWorkoutTab() {
+      const todayJs = new Date().getDay();
+      const restBanner = document.getElementById('restDayBanner');
+      if (restBanner) restBanner.classList.toggle('hidden', todayJs !== 3 && todayJs !== 6);
+
       renderDayPills();
       const day = appState.program.find(d => d.id === appState.activeDayId) || appState.program[0];
       ensureDayDraft(day.id);
       const draft = appState.drafts[day.id];
 
+      const totalPlannedSets = day.exercises.reduce((acc, ex) => acc + (draft.exercises[ex.id] || []).length, 0);
       document.getElementById('activeDayBadge').textContent = day.dayShort;
-      document.getElementById('activeDaySub').textContent = day.subtitle;
+      document.getElementById('activeDaySub').textContent = day.exercises.length + ' ท่า • ' + totalPlannedSets + ' เซต';
       document.getElementById('activeDayTitle').textContent = day.title;
 
-      // Readiness
       const rd = draft.readiness;
       document.getElementById('rdWeight').value = rd.weight || '';
       document.getElementById('rdSleep').value = rd.sleep || '';
       document.getElementById('rdNotes').value = rd.notes || '';
-      document.querySelectorAll('#rdSleepQualityRow .metric-btn').forEach(b => {
+      document.querySelectorAll('#rdSleepQualityRow .choice-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.val === (rd.sleepQuality || 'ดี'));
       });
-      document.querySelectorAll('#rdEnergyRow .energy-btn').forEach(b => {
-        b.classList.toggle('active', Number(b.dataset.val) === Number(rd.energy));
+      document.querySelectorAll('#rdEnergyRow .choice-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.val) === Number(rd.energy || 3));
       });
       updateReadinessSummaryText(rd);
 
@@ -2035,7 +1814,8 @@
       document.getElementById('daySelector').innerHTML = appState.program.map(day => {
         const active = day.id === appState.activeDayId;
         const draft = appState.drafts[day.id];
-        let done = 0, total = 0;
+        let done = 0;
+        let total = 0;
         if (draft && draft.exercises) {
           day.exercises.forEach(ex => {
             const sets = draft.exercises[ex.id] || [];
@@ -2045,122 +1825,69 @@
         }
         const allDone = total > 0 && done === total;
         return `
-          <button class="day-pill ${active ? 'active' : ''}" onclick="selectDay('${day.id}')">
+          <button class="day-pill ${active ? 'active' : ''}" onclick="selectDay('${escapeAttr(day.id)}')">
             <div class="day-pill-sub">
-              <span>${day.dayShort}</span>
+              <span>${escapeHtml(day.dayShort)}</span>
               ${allDone ? '<span style="color: var(--emerald);">✓</span>' : ''}
             </div>
-            <div class="day-pill-title truncate">${day.pillName || day.title}</div>
+            <div class="day-pill-title truncate">${escapeHtml(day.pillName)}</div>
           </button>
         `;
       }).join('');
     }
 
-    function roundHalf(num) {
-      return Math.max(0.5, Math.round(num * 2) / 2);
-    }
-
-    function evaluateProgression(ex, sets) {
-      const doneSets = sets.filter(s => s.done && s.reps !== '' && Number(s.reps) > 0);
-      if (doneSets.length === 0) {
-        return { ready: false, text: `เป้า: ${ex.minReps}–${ex.maxReps} ครั้ง/เซต`, cls: 'badge-slate' };
-      }
-      const allCompleted = sets.length > 0 && doneSets.length === sets.length;
-      const allHitMax = doneSets.every(s => Number(s.reps) >= ex.maxReps);
-      if (allCompleted && allHitMax) {
-        return { ready: true, text: 'ผ่านเกณฑ์! รอบหน้าเพิ่ม +1–2.5 กก.', cls: 'badge-emerald' };
-      }
-      return { ready: false, text: `เก็บครั้งต่อให้ครบ ${ex.maxReps} ครั้งทุกเซต`, cls: 'badge-cyan' };
-    }
-
     function formatRestText(sec) {
-      if (sec < 60) return `${sec} วิ`;
+      if (sec < 60) return sec + ' วิ';
       const m = Math.floor(sec / 60);
       const s = sec % 60;
-      return s === 0 ? `${m} นาที` : `${m}:${String(s).padStart(2, '0')} นาที`;
+      return s === 0 ? (m + ' นาที') : (m + ':' + String(s).padStart(2, '0') + ' นาที');
     }
 
     function renderExerciseCardHTML(ex, idx, draft) {
       const sets = draft.exercises[ex.id] || [];
       const prev = getPreviousExerciseStats(ex.name);
-      const prog = evaluateProgression(ex, sets);
-
-      const baseWeight = Number(sets[0]?.weight) || ex.defaultWeight || 10;
-      const w50 = roundHalf(baseWeight * 0.5);
-      const w75 = roundHalf(baseWeight * 0.75);
-      const w90 = roundHalf(baseWeight * 0.9);
-      const warmChecks = draft.warmups[ex.id] || [false, false, false];
-      const isWarmOpen = draft.warmupOpen[ex.id] !== undefined ? draft.warmupOpen[ex.id] : Boolean(ex.primaryCompound);
-      const restText = formatRestText(ex.rest);
+      const restText = formatRestText(ex.restSec);
 
       const setsHTML = sets.map((s, sIdx) => `
         <div class="set-row-grid ${s.done ? 'completed' : ''}">
           <div class="set-num">${sIdx + 1}</div>
-          <input id="inp_w_${ex.id}_${sIdx}" type="number" step="0.5" inputmode="decimal" class="set-input" value="${s.weight}"
-            placeholder="กก." oninput="updateSet('${ex.id}', ${sIdx}, 'weight', this.value)" />
-          <input id="inp_r_${ex.id}_${sIdx}" type="number" step="1" inputmode="numeric" class="set-input" value="${s.reps}"
-            placeholder="${ex.minReps}-${ex.maxReps}" oninput="updateSet('${ex.id}', ${sIdx}, 'reps', this.value)" />
-          <select id="inp_rir_${ex.id}_${sIdx}" class="set-select" onchange="updateSet('${ex.id}', ${sIdx}, 'rir', this.value)">
+          <input type="number" step="0.5" inputmode="decimal" class="set-input" value="${escapeAttr(s.weight)}"
+            placeholder="กก." oninput="updateSet('${escapeAttr(ex.id)}', ${sIdx}, 'weight', this.value)" />
+          <input type="number" step="1" inputmode="numeric" class="set-input" value="${escapeAttr(s.reps)}"
+            placeholder="${ex.repMin}-${ex.repMax}" oninput="updateSet('${escapeAttr(ex.id)}', ${sIdx}, 'reps', this.value)" />
+          <select class="set-select" onchange="updateSet('${escapeAttr(ex.id)}', ${sIdx}, 'rir', this.value)">
             <option value="0" ${s.rir === '0' ? 'selected' : ''}>RIR 0</option>
             <option value="1" ${s.rir === '1' ? 'selected' : ''}>RIR 1</option>
             <option value="2" ${s.rir === '2' ? 'selected' : ''}>RIR 2</option>
             <option value="3" ${s.rir === '3' ? 'selected' : ''}>RIR 3</option>
-            <option value="4" ${s.rir === '4' ? 'selected' : ''}>RIR 4</option>
+            <option value="4+" ${s.rir === '4+' ? 'selected' : ''}>RIR 4+</option>
           </select>
-          <button class="check-btn ${s.done ? 'done' : ''}" onclick="toggleSetDone('${ex.id}', ${sIdx})" aria-label="เสร็จเซต">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <button class="check-btn ${s.done ? 'done' : ''}" onclick="toggleSetDone('${escapeAttr(ex.id)}', ${sIdx})" aria-label="เสร็จเซต">
+            ✓
           </button>
         </div>
       `).join('');
 
       return `
         <article class="card">
-          <div class="card-header">
+          <div class="flex items-start justify-between gap-2">
             <div style="min-width: 0;">
               <div class="flex items-center gap-1" style="flex-wrap: wrap;">
                 <span class="badge badge-slate">#${idx + 1}</span>
-                ${ex.superset ? `<span class="badge badge-purple">${ex.superset}</span>` : ''}
-                <span class="text-xs muted">${ex.sets} × ${ex.minReps}–${ex.maxReps} ครั้ง • พัก ${restText}</span>
+                ${ex.superset ? `<span class="badge badge-purple">${escapeHtml(ex.superset)}</span>` : ''}
+                <span class="text-xs muted">${sets.length} × ${ex.repMin}–${ex.repMax} ครั้ง • พัก ${restText}</span>
               </div>
-              <h3 class="text-base font-bold" style="margin: 6px 0 0; line-height: 1.3;">${escapeHtml(ex.name)}</h3>
-              ${ex.note ? `<div class="text-xs" style="margin-top: 5px; color: #fde68a; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.25); border-radius: 8px; padding: 5px 8px;">💡 ${escapeHtml(ex.note)}</div>` : ''}
-              <div style="margin-top: 5px;">
+              <h3 class="text-base font-bold" style="margin: 6px 0 0;">${escapeHtml(ex.name)}</h3>
+              ${ex.note ? `<div class="form-note">💡 ${escapeHtml(ex.note)}</div>` : ''}
+              <div style="margin-top: 6px;">
                 <span class="badge badge-slate" style="font-weight: 500;">
-                  ${prev ? `รอบก่อน: ${prev.topWeight} กก. (${prev.repsStr})` : 'รอบก่อน: ยังไม่มีประวัติ'}
+                  ${prev ? ('รอบก่อน: ' + prev.topWeight + ' กก. × ' + prev.repsStr) : 'รอบก่อน: ยังไม่มีประวัติ'}
                 </span>
               </div>
             </div>
-            <button class="btn btn-sm btn-secondary" style="flex-shrink: 0;" onclick="openEditExerciseModal('${ex.id}')">⇄ แก้ไข/สลับท่า</button>
+            <button class="btn btn-sm btn-secondary" style="flex-shrink: 0;" onclick="openEditExerciseModal('${escapeAttr(ex.id)}')">⇄ แก้ไข</button>
           </div>
 
-          <!-- Warm-up Ramp Calculator -->
-          <div class="warmup-box">
-            <button class="warmup-toggle" onclick="toggleWarmupDrawer('${ex.id}')">
-              <span>🔥 วอร์มอัพอัตโนมัติ (ฐาน ${baseWeight} กก.)</span>
-              <span class="text-xs">${isWarmOpen ? 'ซ่อน ▲' : 'เปิดดู ▼'}</span>
-            </button>
-            <div class="warmup-body ${isWarmOpen ? '' : 'hidden'}">
-              <div class="warmup-row">
-                <span>เซต 1 (50%): <strong>${w50} กก.</strong> × 10 ครั้ง</span>
-                <button class="warmup-check ${warmChecks[0] ? 'done' : ''}" onclick="toggleWarmupCheck('${ex.id}', 0)">✓</button>
-              </div>
-              <div class="warmup-row">
-                <span>เซต 2 (75%): <strong>${w75} กก.</strong> × 5 ครั้ง</span>
-                <button class="warmup-check ${warmChecks[1] ? 'done' : ''}" onclick="toggleWarmupCheck('${ex.id}', 1)">✓</button>
-              </div>
-              <div class="warmup-row">
-                <span>เซต 3 (90%): <strong>${w90} กก.</strong> × 2 ครั้ง</span>
-                <button class="warmup-check ${warmChecks[2] ? 'done' : ''}" onclick="toggleWarmupCheck('${ex.id}', 2)">✓</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Double Progression Badge -->
-          <div style="margin-top: 10px;">
-            <span id="progBadge_${ex.id}" class="badge ${prog.cls}">${prog.text}</span>
-          </div>
-
-          <!-- Working Sets Table -->
           <div class="set-header-grid">
             <div>เซต</div>
             <div>น้ำหนัก (กก.)</div>
@@ -2172,10 +1899,10 @@
 
           <div class="flex items-center justify-between gap-2" style="margin-top: 8px;">
             <div class="flex gap-1">
-              <button class="btn btn-sm btn-ghost" onclick="addSet('${ex.id}')">+ เซต</button>
-              ${sets.length > 1 ? `<button class="btn btn-sm btn-ghost" onclick="removeSet('${ex.id}')">- เซต</button>` : ''}
+              <button class="btn btn-sm btn-ghost" onclick="addSet('${escapeAttr(ex.id)}')">+ เซต</button>
+              ${sets.length > 1 ? `<button class="btn btn-sm btn-ghost" onclick="removeSet('${escapeAttr(ex.id)}')">- เซต</button>` : ''}
             </div>
-            <button class="btn btn-sm btn-secondary" onclick="startRestTimer(${ex.rest}, '${escapeAttr(ex.name)}')">
+            <button class="btn btn-sm btn-secondary" onclick="startRestTimer(${ex.restSec}, '${escapeAttr(ex.name)}')">
               ⏱️ พัก ${restText}
             </button>
           </div>
@@ -2187,7 +1914,9 @@
       const day = appState.program.find(d => d.id === appState.activeDayId);
       if (!day) return;
       const draft = appState.drafts[day.id];
-      let doneSets = 0, totalSets = 0, totalVol = 0;
+      let doneSets = 0;
+      let totalSets = 0;
+      let totalVol = 0;
 
       day.exercises.forEach(ex => {
         const sets = draft.exercises[ex.id] || [];
@@ -2201,11 +1930,11 @@
       });
 
       const pct = totalSets > 0 ? Math.round((doneSets / totalSets) * 100) : 0;
-      document.getElementById('dayProgressFill').style.width = `${pct}%`;
-      document.getElementById('dayProgressLabel').textContent = `เสร็จแล้ว ${doneSets} / ${totalSets} เซต (${pct}%)`;
-      document.getElementById('dayVolumeLabel').textContent = `Volume: ${Math.round(totalVol).toLocaleString()} กก.`;
-      document.getElementById('bottomSetsStat').textContent = `${doneSets} / ${totalSets}`;
-      document.getElementById('bottomVolStat').textContent = `${Math.round(totalVol).toLocaleString()} กก.`;
+      document.getElementById('dayProgressFill').style.width = pct + '%';
+      document.getElementById('dayProgressLabel').textContent = 'เสร็จแล้ว ' + doneSets + ' / ' + totalSets + ' เซต (' + pct + '%)';
+      document.getElementById('dayVolumeLabel').textContent = 'Volume: ' + Math.round(totalVol).toLocaleString() + ' กก.';
+      document.getElementById('bottomSetsStat').textContent = doneSets + ' / ' + totalSets;
+      document.getElementById('bottomVolStat').textContent = Math.round(totalVol).toLocaleString() + ' กก.';
     }
 
     // =========================================================================
@@ -2215,10 +1944,17 @@
       const body = document.getElementById('readinessBody');
       const chev = document.getElementById('readinessChevron');
       body.classList.toggle('hidden');
-      chev.style.transform = body.classList.contains('hidden') ? '' : 'rotate(180deg)';
+      chev.textContent = body.classList.contains('hidden') ? '▼' : '▲';
     }
 
     function updateReadiness(field, value) {
+      const draft = appState.drafts[appState.activeDayId];
+      if (!draft) return;
+      draft.readiness[field] = value;
+      updateReadinessSummaryText(draft.readiness);
+      commitStateChange(false);
+    }
+
     function setReadinessSleepQuality(q) {
       appState.drafts[appState.activeDayId].readiness.sleepQuality = q;
       commitStateChange(true);
@@ -2233,43 +1969,17 @@
 
     function updateReadinessSummaryText(rd) {
       const parts = [];
-      if (rd.weight) parts.push(`นน. ${rd.weight} กก.`);
-      if (rd.sleep) parts.push(`นอน ${rd.sleep} ชม. (${rd.sleepQuality || 'ดี'})`);
-      parts.push(`แรง ${rd.energy || 3}/5 ⭐`);
+      if (rd.weight) parts.push('นน. ' + rd.weight + ' กก.');
+      if (rd.sleep) parts.push('นอน ' + rd.sleep + ' ชม. (' + (rd.sleepQuality || 'ดี') + ')');
+      parts.push('แรง ' + (rd.energy || 3) + '/5');
       document.getElementById('readinessSummaryText').textContent = parts.join(' • ');
-    }
-
-    function toggleWarmupDrawer(exId) {
-      const draft = appState.drafts[appState.activeDayId];
-      const day = appState.program.find(d => d.id === appState.activeDayId);
-      const ex = day.exercises.find(e => e.id === exId);
-      const cur = draft.warmupOpen[exId] !== undefined ? draft.warmupOpen[exId] : Boolean(ex.primaryCompound);
-      draft.warmupOpen[exId] = !cur;
-      saveLocalState();
-      renderWorkoutTab();
-    }
-
-    function toggleWarmupCheck(exId, idx) {
-      const draft = appState.drafts[appState.activeDayId];
-      draft.warmups[exId][idx] = !draft.warmups[exId][idx];
-      commitStateChange(true);
-      renderWorkoutTab();
     }
 
     function updateSet(exId, setIdx, field, value) {
       const sets = appState.drafts[appState.activeDayId].exercises[exId];
       if (!sets || !sets[setIdx]) return;
       sets[setIdx][field] = value;
-      commitStateChange(false); // Debounced ~400ms write
-
-      const day = appState.program.find(d => d.id === appState.activeDayId);
-      const ex = day.exercises.find(e => e.id === exId);
-      const prog = evaluateProgression(ex, sets);
-      const badge = document.getElementById(`progBadge_${exId}`);
-      if (badge) {
-        badge.className = `badge ${prog.cls}`;
-        badge.textContent = prog.text;
-      }
+      commitStateChange(false);
       updateSessionStats();
     }
 
@@ -2280,21 +1990,26 @@
       const set = appState.drafts[day.id].exercises[exId][setIdx];
 
       if (!set.done && (set.reps === '' || set.reps === null)) {
-        set.reps = ex.minReps;
+        set.reps = ex.repMin;
       }
       set.done = !set.done;
-      commitStateChange(true); // Flush immediately!
+      commitStateChange(true);
       renderWorkoutTab();
 
-      if (set.done && ex.rest > 0) {
-        startRestTimer(ex.rest, ex.name);
+      if (set.done && ex.restSec > 0) {
+        startRestTimer(ex.restSec, ex.name);
       }
     }
 
     function addSet(exId) {
       const sets = appState.drafts[appState.activeDayId].exercises[exId];
       const last = sets[sets.length - 1];
-      sets.push({ weight: last ? last.weight : 10, reps: '', rir: last ? last.rir : '2', done: false });
+      sets.push({
+        weight: last ? last.weight : '',
+        reps: '',
+        rir: last ? last.rir : '2',
+        done: false
+      });
       commitStateChange(true);
       renderWorkoutTab();
     }
@@ -2311,58 +2026,53 @@
       const day = appState.program.find(d => d.id === appState.activeDayId);
       const draft = appState.drafts[day.id];
       let filled = 0;
+
       day.exercises.forEach(ex => {
         const prev = getPreviousExerciseStats(ex.name);
-        if (prev && prev.topWeight > 0) {
-          draft.exercises[ex.id].forEach(s => { s.weight = prev.topWeight; });
+        if (prev && prev.sets && prev.sets.length > 0) {
+          const curSets = draft.exercises[ex.id] || [];
+          curSets.forEach((s, idx) => {
+            const prevSet = prev.sets[idx] || prev.sets[prev.sets.length - 1];
+            s.weight = prevSet.weight;
+            s.reps = prevSet.reps;
+          });
           filled++;
         }
       });
+
       commitStateChange(true);
       renderWorkoutTab();
-      showToast(filled > 0 ? `ดึงน้ำหนักเก่ามาเติมให้ ${filled} ท่าแล้ว!` : 'ยังไม่มีประวัติรอบก่อนของวันนี้');
+      showToast(filled > 0 ? ('ดึงน้ำหนักและจำนวนครั้งเก่าให้ ' + filled + ' ท่าแล้ว!') : 'ยังไม่มีประวัติรอบก่อนของวันนี้');
     }
 
     function confirmClearCurrentDay() {
-      openConfirm('ล้างค่าที่กรอกวันนี้?', 'ระบบจะล้างจำนวนครั้งและติ๊กถูกของวันนี้ทั้งหมด เพื่อเริ่มบันทึกใหม่', () => {
+      openConfirm('ล้างค่าที่กรอกวันนี้?', 'ระบบจะล้างจำนวนครั้งและติ๊กถูกของวันนี้ทั้งหมด', () => {
         delete appState.drafts[appState.activeDayId];
         ensureDayDraft(appState.activeDayId);
         commitStateChange(true);
         renderWorkoutTab();
-        showToast('ล้างข้อมูลวันนี้เรียบร้อย');
+        showToast('ล้างค่าวันนี้เรียบร้อย');
       });
     }
 
     // =========================================================================
-    // 7. SWAP / EDIT / ADD EXERCISE MODAL
+    // 7. EDIT / ADD EXERCISE MODAL
     // =========================================================================
     function openEditExerciseModal(exId) {
       const day = appState.program.find(d => d.id === appState.activeDayId);
       const ex = day.exercises.find(e => e.id === exId);
       if (!ex) return;
 
-      editingContext = { mode: 'edit', dayId: day.id, exId };
-      document.getElementById('editModalTitle').textContent = 'แก้ไข / สลับท่า';
+      editingContext = { mode: 'edit', dayId: day.id, exId: exId };
+      document.getElementById('editModalTitle').textContent = 'แก้ไขท่าฝึก';
       document.getElementById('editExName').value = ex.name;
-      document.getElementById('editExMinReps').value = ex.minReps;
-      document.getElementById('editExMaxReps').value = ex.maxReps;
-      document.getElementById('editExRest').value = ex.rest;
       document.getElementById('editExSets').value = ex.sets;
+      document.getElementById('editExRest').value = ex.restSec;
+      document.getElementById('editExMinReps').value = ex.repMin;
+      document.getElementById('editExMaxReps').value = ex.repMax;
+      document.getElementById('editExSuperset').value = ex.superset || '';
       document.getElementById('editExNote').value = ex.note || '';
       document.getElementById('deleteExBtn').classList.remove('hidden');
-
-      const alts = Array.isArray(ex.alts) ? ex.alts : [];
-      const swapSec = document.getElementById('swapPresetsSection');
-      if (alts.length > 0) {
-        swapSec.classList.remove('hidden');
-        document.getElementById('swapPresetsList').innerHTML = alts.map(name => `
-          <button class="btn btn-sm btn-secondary w-full" style="justify-content: flex-start;" onclick="quickSwapName('${escapeAttr(name)}')">
-            ⇄ ${escapeHtml(name)}
-          </button>
-        `).join('');
-      } else {
-        swapSec.classList.add('hidden');
-      }
       openModal('editExModal');
     }
 
@@ -2370,27 +2080,14 @@
       editingContext = { mode: 'add', dayId: appState.activeDayId, exId: null };
       document.getElementById('editModalTitle').textContent = 'เพิ่มท่าฝึกใหม่ในวันนี้';
       document.getElementById('editExName').value = '';
+      document.getElementById('editExSets').value = 3;
+      document.getElementById('editExRest').value = 90;
       document.getElementById('editExMinReps').value = 8;
       document.getElementById('editExMaxReps').value = 12;
-      document.getElementById('editExRest').value = 90;
-      document.getElementById('editExSets').value = 3;
+      document.getElementById('editExSuperset').value = '';
       document.getElementById('editExNote').value = '';
-      document.getElementById('swapPresetsSection').classList.add('hidden');
       document.getElementById('deleteExBtn').classList.add('hidden');
       openModal('editExModal');
-    }
-
-    function quickSwapName(newName) {
-      const day = appState.program.find(d => d.id === editingContext.dayId);
-      const ex = day.exercises.find(e => e.id === editingContext.exId);
-      if (ex) {
-        const oldName = ex.name;
-        if (!ex.alts) ex.alts = [];
-        ex.alts = ex.alts.filter(a => a !== newName);
-        if (oldName && !ex.alts.includes(oldName)) ex.alts.unshift(oldName);
-      }
-      document.getElementById('editExName').value = newName;
-      saveEditingExercise();
     }
 
     function saveEditingExercise() {
@@ -2398,10 +2095,11 @@
       const name = document.getElementById('editExName').value.trim();
       if (!name) { showToast('กรุณากรอกชื่อท่าฝึก'); return; }
 
-      const minReps = Math.max(1, Number(document.getElementById('editExMinReps').value) || 8);
-      const maxReps = Math.max(minReps, Number(document.getElementById('editExMaxReps').value) || 12);
-      const rest = Math.max(0, Number(document.getElementById('editExRest').value) || 90);
       const setsCount = Math.max(1, Math.min(10, Number(document.getElementById('editExSets').value) || 3));
+      const restSec = Math.max(0, Number(document.getElementById('editExRest').value) || 90);
+      const repMin = Math.max(1, Number(document.getElementById('editExMinReps').value) || 8);
+      const repMax = Math.max(repMin, Number(document.getElementById('editExMaxReps').value) || 12);
+      const superset = document.getElementById('editExSuperset').value.trim();
       const note = document.getElementById('editExNote').value.trim();
 
       const day = appState.program.find(d => d.id === editingContext.dayId);
@@ -2409,22 +2107,27 @@
 
       if (editingContext.mode === 'add') {
         const newId = 'custom_' + Date.now();
-        day.exercises.push({ id: newId, name, sets: setsCount, minReps, maxReps, rest, defaultWeight: 10, note, alts: [] });
-        draft.exercises[newId] = Array.from({ length: setsCount }, () => ({ weight: 10, reps: '', rir: '2', done: false }));
-        draft.warmups[newId] = [false, false, false];
+        day.exercises.push({ id: newId, name, sets: setsCount, repMin, repMax, restSec, superset, note });
+        draft.exercises[newId] = Array.from({ length: setsCount }, () => ({ weight: '', reps: '', rir: '2', done: false }));
         showToast('เพิ่มท่าฝึกใหม่แล้ว!');
       } else {
         const ex = day.exercises.find(e => e.id === editingContext.exId);
         if (ex) {
-          ex.name = name; ex.minReps = minReps; ex.maxReps = maxReps; ex.rest = rest; ex.sets = setsCount; ex.note = note;
+          ex.name = name;
+          ex.sets = setsCount;
+          ex.restSec = restSec;
+          ex.repMin = repMin;
+          ex.repMax = repMax;
+          ex.superset = superset;
+          ex.note = note;
           const curSets = draft.exercises[ex.id] || [];
           while (curSets.length < setsCount) {
-            const lastW = curSets.length ? curSets[curSets.length - 1].weight : (ex.defaultWeight || 10);
+            const lastW = curSets.length ? curSets[curSets.length - 1].weight : '';
             curSets.push({ weight: lastW, reps: '', rir: '2', done: false });
           }
           if (curSets.length > setsCount) curSets.length = setsCount;
         }
-        showToast('อัปเดตท่าฝึกแล้ว!');
+        showToast('บันทึกการแก้ไขแล้ว!');
       }
 
       commitStateChange(true);
@@ -2450,8 +2153,7 @@
       unlockAudio();
       if (timer.interval) clearInterval(timer.interval);
       timer.active = true;
-      timer.paused = false;
-      timer.total = Math.max(5, seconds);
+      timer.total = Math.max(5, Number(seconds) || 60);
       timer.remaining = timer.total;
       timer.label = exName || 'พักระหว่างเซต';
 
@@ -2460,16 +2162,14 @@
       updateTimerDisplay();
 
       timer.interval = setInterval(() => {
-        if (!timer.paused) {
-          timer.remaining--;
-          updateTimerDisplay();
-          if (timer.remaining <= 0) {
-            clearInterval(timer.interval);
-            timer.interval = null;
-            playTimerChime();
-            showToast('⏰ หมดเวลาพักแล้ว! ลุยเซตต่อไปได้เลย');
-            setTimeout(() => { if (timer.remaining <= 0) stopTimer(); }, 2500);
-          }
+        timer.remaining--;
+        updateTimerDisplay();
+        if (timer.remaining <= 0) {
+          clearInterval(timer.interval);
+          timer.interval = null;
+          playTimerBeep();
+          showToast('⏰ หมดเวลาพักแล้ว! ลุยเซตต่อไปได้เลย');
+          setTimeout(() => { if (timer.remaining <= 0) stopTimer(); }, 2500);
         }
       }, 1000);
     }
@@ -2477,21 +2177,15 @@
     function updateTimerDisplay() {
       const m = Math.floor(Math.max(0, timer.remaining) / 60);
       const s = Math.max(0, timer.remaining) % 60;
-      document.getElementById('timerDigits').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      document.getElementById('timerDigits').textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
       document.getElementById('timerExName').textContent = timer.label;
       const pct = timer.total > 0 ? Math.max(0, (timer.remaining / timer.total) * 100) : 0;
-      document.getElementById('timerBarFill').style.width = `${pct}%`;
-      document.getElementById('timerPauseBtn').textContent = timer.paused ? 'เล่นต่อ' : 'หยุดชั่วคราว';
+      document.getElementById('timerBarFill').style.width = pct + '%';
     }
 
     function adjustTimer(delta) {
       timer.remaining = Math.max(0, timer.remaining + delta);
       if (timer.remaining > timer.total) timer.total = timer.remaining;
-      updateTimerDisplay();
-    }
-
-    function toggleTimerPause() {
-      timer.paused = !timer.paused;
       updateTimerDisplay();
     }
 
@@ -2503,33 +2197,36 @@
       document.getElementById('floatingTimer').classList.remove('visible');
     }
 
-    function playTimerChime() {
+    function playTimerBeep() {
       try {
         unlockAudio();
         if (!audioCtx) return;
         const now = audioCtx.currentTime;
-        [659.25, 880, 1174.66].forEach((freq, i) => {
+        [660, 880, 1175].forEach((freq, i) => {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
           osc.type = 'sine';
           osc.frequency.setValueAtTime(freq, now + i * 0.14);
           gain.gain.setValueAtTime(0.001, now + i * 0.14);
           gain.gain.exponentialRampToValueAtTime(0.24, now + i * 0.14 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.25);
-          osc.connect(gain); gain.connect(audioCtx.destination);
-          osc.start(now + i * 0.14); osc.stop(now + i * 0.14 + 0.26);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.24);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.14);
+          osc.stop(now + i * 0.14 + 0.25);
         });
       } catch (e) {}
-      if (navigator.vibrate) navigator.vibrate([180, 80, 180, 80, 260]);
+      if (navigator.vibrate) navigator.vibrate([180, 80, 180]);
     }
 
     // =========================================================================
-    // 9. SAVE SESSION & GEMINI REPORT
+    // 9. SAVE SESSION & GEMINI REPORT GENERATOR
     // =========================================================================
     function saveWorkoutSession() {
       const day = appState.program.find(d => d.id === appState.activeDayId);
       const draft = appState.drafts[day.id];
-      let totalVol = 0, totalSets = 0;
+      let totalVol = 0;
+      let totalSets = 0;
       const recordedExercises = [];
 
       day.exercises.forEach(ex => {
@@ -2543,7 +2240,11 @@
             return { weight: w, reps: r, rir: s.rir };
           });
           recordedExercises.push({
-            id: ex.id, name: ex.name, minReps: ex.minReps, maxReps: ex.maxReps, sets: mapped
+            id: ex.id,
+            name: ex.name,
+            repMin: ex.repMin,
+            repMax: ex.repMax,
+            sets: mapped
           });
         }
       });
@@ -2562,11 +2263,11 @@
       appState.history.unshift({
         id: 'sess_' + now.getTime(),
         dateISO: now.toISOString(),
-        dateDisplay,
+        dateDisplay: dateDisplay,
         dayId: day.id,
-        dayTitle: `${day.dayShort} • ${day.title}`,
+        dayTitle: day.title,
         totalVolume: Math.round(totalVol),
-        totalSets,
+        totalSets: totalSets,
         readiness: clone(draft.readiness),
         exercises: recordedExercises
       });
@@ -2574,38 +2275,65 @@
       const bw = Number(draft.readiness.weight);
       if (bw > 20 && bw < 250) {
         appState.bodyweights.push({
-    function buildGeminiReportText(dayTitle, dateDisplay, readiness, exercisesList, totalVol, prevLookupOpts = {}) {
-      const sleepStr = readiness?.sleep ? `${readiness.sleep} ชม. (${readiness.sleepQuality || 'ดี'})` : '-';
-      const lines = [
-        `📋 สรุปผลการฝึก: ${dayTitle}`,
-        `📅 วันที่: ${dateDisplay}`,
-        `⚡ ความพร้อมก่อนเล่น: นน.ตัว ${readiness?.weight || '-'} กก. | นอน ${sleepStr} | แรง ${readiness?.energy || 3}/5`
-      ];
-      if (readiness?.notes && readiness.notes.trim()) lines.push(`📝 โน้ต/อาการตึง: ${readiness.notes.trim()}`);
-      lines.push(`----------------------------------------`);
+          dateISO: now.toISOString(),
+          dateDisplay: now.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' }),
+          weight: bw
+        });
+      }
 
-      exercisesList.forEach((ex, i) => {
-        const sets = ex.sets || [];
-        if (sets.length === 0) return;
-        const weights = [...new Set(sets.map(s => s.weight))];
-        const wStr = weights.length === 1 ? `${weights[0]} กก.` : sets.map(s => `${s.weight}กก.`).join('/');
-        const rStr = sets.map(s => s.reps).join('-');
-        const rirStr = sets.map(s => s.rir).join('-');
-        const hitMax = sets.every(s => Number(s.reps) >= (ex.maxReps || 10));
-        const verdict = hitMax ? '✅ ผ่านเกณฑ์ (พร้อมเพิ่มน้ำหนัก +1–2.5 กก.)' : `📈 เก็บครั้งต่อ (เป้า ${ex.minReps}-${ex.maxReps} ครั้ง)`;
-        const prev = getPreviousExerciseStats(ex.name, prevLookupOpts);
-        const prevStr = prev ? `${prev.topWeight} กก. × ${prev.repsStr}` : 'ยังไม่มีประวัติรอบก่อน';
-
-        lines.push(`${i + 1}. ${ex.name}`);
-        lines.push(`  - วันนี้: ${wStr} × ${rStr} ครั้ง (RIR: ${rirStr})`);
-        lines.push(`  - รอบก่อน: ${prevStr}`);
-        lines.push(`  - Double Progression: ${verdict}`);
+      // Reset current day's draft checkboxes and reps for next week
+      day.exercises.forEach(ex => {
+        const curSets = draft.exercises[ex.id] || [];
+        curSets.forEach(s => {
+          s.done = false;
+          s.reps = '';
+        });
       });
 
-      lines.push(`----------------------------------------`);
-      lines.push(`🏋️ Volume รวม: ${Math.round(totalVol).toLocaleString()} กก.`);
-      lines.push(``);
-      lines.push(`ช่วยวิเคราะห์ผลการฝึกวันนี้ ประเมินความล้าจากข้อมูลการนอน/แรง/RIR และแนะนำน้ำหนักและเป้าหมายสำหรับสัปดาห์หน้าให้หน่อยครับ`);
+      commitStateChange(true);
+      renderWorkoutTab();
+      showToast('✓ บันทึกเซสชันลงประวัติเรียบร้อย!');
+    }
+
+    function buildGeminiReportText(dayTitle, dateDisplay, readiness, exercisesList, totalVol, prevLookupOpts) {
+      const rd = readiness || {};
+      const sleepStr = rd.sleep ? (rd.sleep + ' ชม. (' + (rd.sleepQuality || 'ดี') + ')') : '-';
+      const lines = [
+        '📋 สรุปผลการฝึก: ' + dayTitle,
+        '📅 วันที่: ' + dateDisplay,
+        '⚡ ความพร้อมก่อนเล่น: นน.ตัว ' + (rd.weight || '-') + ' กก. | นอน ' + sleepStr + ' | แรง ' + (rd.energy || 3) + '/5'
+      ];
+      if (rd.notes && String(rd.notes).trim()) {
+        lines.push('📝 โน้ต/อาการตึง: ' + String(rd.notes).trim());
+      }
+      lines.push('----------------------------------------');
+
+      (exercisesList || []).forEach((ex, i) => {
+        const sets = ex.sets || [];
+        if (sets.length === 0) return;
+        const uniqueW = Array.from(new Set(sets.map(s => s.weight)));
+        const wStr = uniqueW.length === 1 ? (uniqueW[0] + ' กก.') : sets.map(s => s.weight + 'กก.').join('/');
+        const rStr = sets.map(s => s.reps).join('-');
+        const rirStr = sets.map(s => s.rir).join('-');
+        const maxR = ex.repMax || ex.maxReps || 10;
+        const minR = ex.repMin || ex.minReps || 8;
+        const hitMax = sets.every(s => Number(s.reps) >= maxR);
+        const verdict = hitMax
+          ? '✅ ผ่านเกณฑ์ (พร้อมเพิ่มน้ำหนัก +1–2.5 กก.)'
+          : ('📈 เก็บครั้งต่อ (เป้า ' + minR + '-' + maxR + ' ครั้ง)');
+        const prev = getPreviousExerciseStats(ex.name, prevLookupOpts);
+        const prevStr = prev ? (prev.topWeight + ' กก. × ' + prev.repsStr) : 'ยังไม่มีประวัติรอบก่อน';
+
+        lines.push((i + 1) + '. ' + ex.name);
+        lines.push('  - วันนี้: ' + wStr + ' × ' + rStr + ' ครั้ง (RIR: ' + rirStr + ')');
+        lines.push('  - รอบก่อน: ' + prevStr);
+        lines.push('  - Double Progression: ' + verdict);
+      });
+
+      lines.push('----------------------------------------');
+      lines.push('🏋️ Volume รวม: ' + Math.round(totalVol || 0).toLocaleString() + ' กก.');
+      lines.push('');
+      lines.push('ช่วยวิเคราะห์ผลการฝึกวันนี้ ประเมินความล้าจากข้อมูลการนอน/แรง/RIR และแนะนำน้ำหนักและเป้าหมายสำหรับสัปดาห์หน้าให้หน่อยครับ');
       return lines.join('\n');
     }
 
@@ -2620,19 +2348,21 @@
         const sets = (draft.exercises[ex.id] || []).filter(s => s.reps !== '' && Number(s.reps) > 0);
         if (sets.length > 0) {
           sets.forEach(s => { totalVol += (Number(s.weight) || 0) * (Number(s.reps) || 0); });
-          exList.push({ name: ex.name, minReps: ex.minReps, maxReps: ex.maxReps, sets });
+          exList.push({ name: ex.name, repMin: ex.repMin, repMax: ex.repMax, sets: sets });
         }
       });
 
       let report = '';
       if (exList.length > 0) {
-        const dateStr = new Date().toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short', year: '2-digit', hour: '2-digit', minute: '2-digit' });
-        report = buildGeminiReportText(`${day.dayShort} • ${day.title}`, dateStr, draft.readiness, exList, totalVol, { excludeDateKey: todayKey });
+        const dateStr = new Date().toLocaleDateString('th-TH', {
+          weekday: 'short', day: 'numeric', month: 'short', year: '2-digit',
+          hour: '2-digit', minute: '2-digit'
+        });
+        report = buildGeminiReportText(day.title, dateStr, draft.readiness, exList, totalVol, { excludeDateKey: todayKey });
       } else {
-        // If user already pressed "Save Session" first (which clears draft reps), pull today's saved session and compare against the REAL previous session
         const savedToday = appState.history.find(h => h.dayId === day.id && h.dateISO && h.dateISO.slice(0, 10) === todayKey);
         if (savedToday) {
-          report = buildGeminiReportText(savedToday.dayTitle, savedToday.dateDisplay, savedToday.readiness, savedToday.exercises || [], savedToday.totalVolume || 0, { excludeSessionId: savedToday.id, excludeDateKey: todayKey });
+          report = buildGeminiReportText(savedToday.dayTitle, savedToday.dateDisplay, savedToday.readiness, savedToday.exercises, savedToday.totalVolume, { excludeSessionId: savedToday.id, excludeDateKey: todayKey });
         } else {
           showToast('ยังไม่ได้กรอกจำนวนครั้งของวันนี้ครับ');
           return;
@@ -2654,12 +2384,6 @@
 
     async function copyToClipboard(text) {
       try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(text);
-          return true;
-        }
-      } catch (e) {}
-      try {
         const ta = document.createElement('textarea');
         ta.value = text;
         ta.style.position = 'fixed';
@@ -2667,94 +2391,64 @@
         document.body.appendChild(ta);
         ta.focus();
         ta.select();
-        document.execCommand('copy');
+        const ok = document.execCommand('copy');
         document.body.removeChild(ta);
-        return true;
-      } catch (e) { return false; }
+        if (ok) return true;
+      } catch (e) {}
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (e) {}
+      return false;
     }
 
     // =========================================================================
-    // 10. TAB 2: STATS & CHARTS (100% OFFLINE PURE SVG)
+    // 10. TAB 2: HISTORY & PURE INLINE SVG CHARTS
     // =========================================================================
-    function setChartMetric(m) {
-      chartMetric = m;
-      document.querySelectorAll('.metric-btn').forEach(b => b.classList.toggle('active', b.dataset.metric === m));
-      renderProgressTab();
-    }
-
-    function renderProgressTab() {
-      const hasHistory = appState.history.length > 0;
-      const hasDemo = appState.history.some(h => h.isDemo);
-      document.getElementById('demoBanner').classList.toggle('hidden', hasHistory);
-      document.getElementById('clearDemoBanner').classList.toggle('hidden', !hasDemo);
-
-      // Summary KPIs
-      const totalVol = appState.history.reduce((acc, h) => acc + (Number(h.totalVolume) || 0), 0);
-      const sortedBw = [...appState.bodyweights].sort((a, b) => new Date(a.dateISO) - new Date(b.dateISO));
-      const latestBw = sortedBw.length ? `${sortedBw[sortedBw.length - 1].weight} กก.` : '-';
-
-      // Count exercises ready to progress based on latest session
-      let readyCount = 0;
-      const seenEx = new Set();
-      appState.history.forEach(h => {
-        (h.exercises || []).forEach(ex => {
-          if (seenEx.has(ex.name)) return;
-          seenEx.add(ex.name);
-          if (ex.sets && ex.sets.length > 0 && ex.sets.every(s => Number(s.reps) >= (ex.maxReps || 10))) {
-            readyCount++;
-          }
-        });
-      });
-
-      document.getElementById('sumSessions').textContent = `${appState.history.length} ครั้ง`;
-      document.getElementById('sumVolume').textContent = `${Math.round(totalVol).toLocaleString()} กก.`;
-      document.getElementById('sumBodyweight').textContent = latestBw;
-      document.getElementById('sumReadyCount').textContent = `${readyCount} ท่า`;
-
-      // Exercise dropdown
+    function renderHistoryAndChartsTab() {
       const selectEl = document.getElementById('chartExerciseSelect');
       const prevSelected = selectEl.value;
-      const allExNames = new Set();
-      appState.program.forEach(d => d.exercises.forEach(e => allExNames.add(e.name)));
-      appState.history.forEach(h => (h.exercises || []).forEach(e => allExNames.add(e.name)));
+      const allNames = new Set();
+      appState.program.forEach(d => d.exercises.forEach(e => allNames.add(e.name)));
+      appState.history.forEach(h => (h.exercises || []).forEach(e => allNames.add(e.name)));
 
-      selectEl.innerHTML = [...allExNames].map(name => `<option value="${escapeAttr(name)}">${escapeHtml(name)}</option>`).join('');
-      if (prevSelected && allExNames.has(prevSelected)) selectEl.value = prevSelected;
+      selectEl.innerHTML = Array.from(allNames)
+        .map(name => `<option value="${escapeAttr(name)}">${escapeHtml(name)}</option>`)
+        .join('');
+      if (prevSelected && allNames.has(prevSelected)) selectEl.value = prevSelected;
 
       renderExerciseLineChart(selectEl.value);
+
+      const sortedBw = [...appState.bodyweights].sort((a, b) => new Date(a.dateISO) - new Date(b.dateISO));
       renderBodyweightLineChart(sortedBw);
-      renderRecentVolumeBarChart();
+
+      renderHistoryList();
     }
 
     function renderExerciseLineChart(exName) {
       const points = [];
       [...appState.history].reverse().forEach(sess => {
         const found = (sess.exercises || []).find(e => e.name === exName);
-        if (!found || !found.sets || found.sets.length === 0) return;
-        let maxW = 0, best1RM = 0, vol = 0;
-        found.sets.forEach(s => {
-          const w = Number(s.weight) || 0;
-          const r = Number(s.reps) || 0;
-          if (w > maxW) maxW = w;
-          const e1rm = w * (1 + r / 30);
-          if (e1rm > best1RM) best1RM = e1rm;
-          vol += w * r;
-        });
+        if (!found || !Array.isArray(found.sets) || found.sets.length === 0) return;
+        let maxW = 0;
+        found.sets.forEach(s => { if (Number(s.weight) > maxW) maxW = Number(s.weight); });
         const d = new Date(sess.dateISO);
         points.push({
           xLabel: d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' }),
-          y: chartMetric === 'maxWeight' ? Number(maxW.toFixed(1)) : chartMetric === 'est1rm' ? Number(best1RM.toFixed(1)) : Math.round(vol),
+          y: Number(maxW.toFixed(1)),
           title: sess.dateDisplay,
-          sub: `${chartMetric === 'volume' ? Math.round(vol).toLocaleString() : (chartMetric === 'est1rm' ? best1RM.toFixed(1) : maxW.toFixed(1))} กก. (${found.sets.map(s => `${s.weight}×${s.reps}`).join(', ')})`
+          sub: maxW.toFixed(1) + ' กก. (' + found.sets.map(s => s.weight + '×' + s.reps).join(', ') + ')'
         });
       });
 
       if (points.length === 0) {
         document.getElementById('exChartTooltip').classList.add('hidden');
-        document.getElementById('exChartContainer').innerHTML = `<div class="text-xs muted" style="text-align:center; padding: 32px 10px;">ยังไม่มีประวัติของท่านี้</div>`;
+        document.getElementById('exChartContainer').innerHTML = '<div class="text-xs muted" style="text-align:center; padding: 28px 10px;">ยังไม่มีประวัติของท่านี้</div>';
         return;
       }
-      drawSVGLineChart({ containerId: 'exChartContainer', tooltipId: 'exChartTooltip', points, color: '#38bdf8', gradId: 'exGrad' });
+      drawSVGLineChart({ containerId: 'exChartContainer', tooltipId: 'exChartTooltip', points: points, color: '#38bdf8', gradId: 'exGrad' });
     }
 
     function renderBodyweightLineChart(sortedBw) {
@@ -2763,115 +2457,71 @@
         badge.textContent = 'ยังไม่มีข้อมูล';
         badge.className = 'badge badge-slate';
         document.getElementById('bwChartTooltip').classList.add('hidden');
-        document.getElementById('bwChartContainer').innerHTML = `<div class="text-xs muted" style="text-align:center; padding: 28px 10px;">กรอกน้ำหนักตัวในหน้า "ฝึกวันนี้" แล้วกดบันทึกเซสชันเพื่อดูกราฟ</div>`;
+        document.getElementById('bwChartContainer').innerHTML = '<div class="text-xs muted" style="text-align:center; padding: 28px 10px;">กรอกน้ำหนักตัวในหน้า "ฝึกวันนี้" แล้วกดบันทึกเซสชันเพื่อดูกราฟ</div>';
         return;
       }
       const diff = (sortedBw[sortedBw.length - 1].weight - sortedBw[0].weight).toFixed(1);
-      badge.textContent = `${Number(diff) > 0 ? '+' : ''}${diff} กก.`;
-      badge.className = `badge ${Number(diff) >= 0 ? 'badge-cyan' : 'badge-emerald'}`;
+      badge.textContent = (Number(diff) > 0 ? '+' : '') + diff + ' กก.';
+      badge.className = 'badge ' + (Number(diff) >= 0 ? 'badge-cyan' : 'badge-emerald');
 
       drawSVGLineChart({
         containerId: 'bwChartContainer',
         tooltipId: 'bwChartTooltip',
-        points: sortedBw.map(l => ({ xLabel: l.dateDisplay, y: l.weight, title: l.dateDisplay, sub: `น้ำหนักตัว ${l.weight} กก.` })),
+        points: sortedBw.map(l => ({ xLabel: l.dateDisplay, y: l.weight, title: l.dateDisplay, sub: 'น้ำหนักตัว ' + l.weight + ' กก.' })),
         color: '#10b981',
         gradId: 'bwGrad'
       });
     }
 
-    function drawSVGLineChart({ containerId, tooltipId, points, color, gradId }) {
-      const container = document.getElementById(containerId);
-      document.getElementById(tooltipId).classList.add('hidden');
-
-      const W = 340, H = 165, padL = 38, padR = 16, padT = 18, padB = 26;
-      const innerW = W - padL - padR, innerH = H - padT - padB;
+    function drawSVGLineChart(cfg) {
+      const container = document.getElementById(cfg.containerId);
+      document.getElementById(cfg.tooltipId).classList.add('hidden');
+      const points = cfg.points;
+      const W = 340, H = 160, padL = 38, padR = 16, padT = 18, padB = 26;
+      const innerW = W - padL - padR;
+      const innerH = H - padT - padB;
       const vals = points.map(p => p.y);
-      let minY = Math.min(...vals), maxY = Math.max(...vals);
+      let minY = Math.min.apply(null, vals);
+      let maxY = Math.max.apply(null, vals);
       if (minY === maxY) { minY = Math.max(0, minY - 2); maxY += 2; }
       else { const m = (maxY - minY) * 0.15; minY = Math.max(0, minY - m); maxY += m; }
 
-      const getX = i => points.length === 1 ? padL + innerW / 2 : padL + (i / (points.length - 1)) * innerW;
+      const getX = i => points.length === 1 ? (padL + innerW / 2) : (padL + (i / (points.length - 1)) * innerW);
       const getY = v => padT + innerH - ((v - minY) / (maxY - minY)) * innerH;
 
       const gridLines = [0, 0.5, 1].map(t => {
         const val = minY + (maxY - minY) * (1 - t);
         const y = padT + innerH * t;
         return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#1e293b" stroke-dasharray="3,3" stroke-width="1" />
-                <text x="${padL - 5}" y="${y + 3}" text-anchor="end" fill="#64748b" font-size="9">${val.toFixed(val >= 100 ? 0 : 1)}</text>`;
+                <text x="${padL - 5}" y="${y + 3}" text-anchor="end" fill="#64748b" font-size="9">${val.toFixed(1)}</text>`;
       }).join('');
 
-      const coords = points.map((p, i) => ({ x: getX(i), y: getY(p.y), ...p }));
-      const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
-      const areaPath = coords.length > 1 ? `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${padT + innerH} L ${coords[0].x.toFixed(1)} ${padT + innerH} Z` : '';
+      const coords = points.map((p, i) => ({ x: getX(i), y: getY(p.y), xLabel: p.xLabel, title: p.title, sub: p.sub }));
+      const linePath = coords.map((c, i) => (i === 0 ? 'M ' : 'L ') + c.x.toFixed(1) + ' ' + c.y.toFixed(1)).join(' ');
+      const areaPath = coords.length > 1 ? (linePath + ' L ' + coords[coords.length - 1].x.toFixed(1) + ' ' + (padT + innerH) + ' L ' + coords[0].x.toFixed(1) + ' ' + (padT + innerH) + ' Z') : '';
 
       const xLabels = coords.filter((_, i) => coords.length <= 5 || i === 0 || i === coords.length - 1 || i === Math.floor(coords.length / 2))
         .map(c => `<text x="${c.x}" y="${H - 6}" text-anchor="middle" fill="#94a3b8" font-size="9">${escapeHtml(c.xLabel)}</text>`).join('');
 
       const dots = coords.map(c => `
-        <g style="cursor:pointer;" onclick="showChartTooltip('${tooltipId}', '${escapeAttr(c.title)}', '${escapeAttr(c.sub)}')">
+        <g style="cursor:pointer;" onclick="showChartTooltip('${cfg.tooltipId}', '${escapeAttr(c.title)}', '${escapeAttr(c.sub)}')">
           <circle cx="${c.x}" cy="${c.y}" r="12" fill="transparent" />
-          <circle cx="${c.x}" cy="${c.y}" r="4.5" fill="${color}" stroke="#0b1120" stroke-width="2" />
+          <circle cx="${c.x}" cy="${c.y}" r="4.5" fill="${cfg.color}" stroke="#0b1120" stroke-width="2" />
         </g>`).join('');
 
       container.innerHTML = `
         <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">
           <defs>
-            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="${color}" stop-opacity="0.3" />
-              <stop offset="100%" stop-color="${color}" stop-opacity="0.01" />
+            <linearGradient id="${cfg.gradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${cfg.color}" stop-opacity="0.3" />
+              <stop offset="100%" stop-color="${cfg.color}" stop-opacity="0.01" />
             </linearGradient>
           </defs>
           ${gridLines}
-          ${areaPath ? `<path d="${areaPath}" fill="url(#${gradId})" />` : ''}
-          ${coords.length > 1 ? `<path d="${linePath}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+          ${areaPath ? `<path d="${areaPath}" fill="url(#${cfg.gradId})" />` : ''}
+          ${coords.length > 1 ? `<path d="${linePath}" fill="none" stroke="${cfg.color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />` : ''}
           ${xLabels}
           ${dots}
-        </svg>`;
-    }
-
-    function renderRecentVolumeBarChart() {
-      const container = document.getElementById('volBarContainer');
-      document.getElementById('volBarTooltip').classList.add('hidden');
-      const recent = [...appState.history].slice(0, 8).reverse();
-
-      if (recent.length === 0) {
-        container.innerHTML = `<div class="text-xs muted" style="text-align:center; padding: 28px 10px;">ยังไม่มีประวัติเซสชัน</div>`;
-        return;
-      }
-
-      const W = 340, H = 160, padL = 38, padR = 12, padT = 16, padB = 28;
-      const innerW = W - padL - padR, innerH = H - padT - padB;
-      const maxVol = Math.max(100, ...recent.map(r => Number(r.totalVolume) || 0));
-      const slotW = innerW / recent.length;
-      const barW = Math.min(28, slotW * 0.62);
-
-      const bars = recent.map((s, i) => {
-        const vol = Number(s.totalVolume) || 0;
-        const h = (vol / maxVol) * innerH;
-        const x = padL + i * slotW + (slotW - barW) / 2;
-        const y = padT + innerH - h;
-        const d = new Date(s.dateISO);
-        const lbl = d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' });
-        return `
-          <g style="cursor:pointer;" onclick="showChartTooltip('volBarTooltip', '${escapeAttr(s.dayTitle)}', 'Volume ${vol.toLocaleString()} กก. (${s.totalSets || 0} เซต)')">
-            <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(3, h).toFixed(1)}" rx="5" fill="url(#barGrad)" />
-            <text x="${(x + barW / 2).toFixed(1)}" y="${H - 7}" text-anchor="middle" fill="#94a3b8" font-size="8.5">${escapeHtml(lbl)}</text>
-          </g>`;
-      }).join('');
-
-      container.innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">
-          <defs>
-            <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#38bdf8" />
-              <stop offset="100%" stop-color="#10b981" />
-            </linearGradient>
-          </defs>
-          <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="#1e293b" stroke-dasharray="3,3" />
-          <text x="${padL - 5}" y="${padT + 3}" text-anchor="end" fill="#64748b" font-size="8.5">${Math.round(maxVol)}</text>
-          <line x1="${padL}" y1="${padT + innerH}" x2="${W - padR}" y2="${padT + innerH}" stroke="#1e293b" />
-          <text x="${padL - 5}" y="${padT + innerH + 3}" text-anchor="end" fill="#64748b" font-size="8.5">0</text>
-          ${bars}
         </svg>`;
     }
 
@@ -2887,63 +2537,11 @@
       el.classList.remove('hidden');
     }
 
-    function loadDemoData() {
-      const now = Date.now(), dayMs = 86400000;
-      const samples = [
-        { ago: 21, bw: 71.2, bench: [12.5, 6, 6, 6] },
-        { ago: 14, bw: 71.5, bench: [12.5, 7, 7, 6] },
-        { ago: 7,  bw: 71.8, bench: [12.5, 8, 8, 8] },
-        { ago: 1,  bw: 72.0, bench: [14,   6, 6, 6] }
-      ];
-      samples.forEach((d, idx) => {
-        const dt = new Date(now - d.ago * dayMs);
-        const [w, r1, r2, r3] = d.bench;
-        appState.history.push({
-          id: 'demo_' + idx, isDemo: true, dateISO: dt.toISOString(),
-          dateDisplay: dt.toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short', year: '2-digit' }),
-          dayId: 'push', dayTitle: 'จันทร์ • Push Day',
-          totalVolume: Math.round(w * (r1 + r2 + r3) + 12 * 27 + 10 * 21),
-          totalSets: 9,
-          readiness: { weight: d.bw, sleep: 7.5, energy: 4, notes: 'ข้อมูลตัวอย่าง' },
-          exercises: [
-            { id: 'push_1', name: 'Flat Dumbbell Bench Press', minReps: 6, maxReps: 8, sets: [
-              { weight: w, reps: r1, rir: '2' }, { weight: w, reps: r2, rir: '1' }, { weight: w, reps: r3, rir: '1' }
-            ]}
-          ]
-        });
-        appState.bodyweights.push({
-          isDemo: true, dateISO: dt.toISOString(),
-          dateDisplay: dt.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' }),
-          weight: d.bw
-        });
-      });
-      appState.history.sort((a, b) => new Date(b.dateISO) - new Date(a.dateISO));
-      saveLocalState();
-      renderProgressTab();
-      showToast('โหลดข้อมูลตัวอย่างแล้ว ลองแตะจุดบนกราฟดูได้เลย!');
-    }
-
-    function clearDemoData() {
-      appState.history = appState.history.filter(h => !h.isDemo);
-      appState.bodyweights = appState.bodyweights.filter(b => !b.isDemo);
-      commitStateChange(true);
-      renderProgressTab();
-      showToast('ลบข้อมูลตัวอย่างแล้ว');
-    }
-
-    // =========================================================================
-    // 11. TAB 3: HISTORY
-    // =========================================================================
-    function renderHistoryTab() {
-      document.getElementById('historyTotalBadge').textContent = `${appState.history.length} ครั้ง`;
+    function renderHistoryList() {
+      document.getElementById('historyTotalBadge').textContent = appState.history.length + ' ครั้ง';
       const container = document.getElementById('historyList');
       if (appState.history.length === 0) {
-        container.innerHTML = `
-          <div class="card" style="text-align:center; padding: 36px 16px;">
-            <div style="font-size: 30px;">📭</div>
-            <div class="text-sm font-bold" style="margin-top: 8px;">ยังไม่มีประวัติการฝึก</div>
-            <div class="text-xs muted" style="margin-top: 4px;">เมื่อเล่นจบในหน้า "ฝึกวันนี้" กดปุ่มบันทึกเซสชัน ประวัติจะมาแสดงที่นี่ครับ</div>
-          </div>`;
+        container.innerHTML = '<div class="card" style="text-align:center; padding: 32px 16px;"><div class="text-sm font-bold">ยังไม่มีประวัติการฝึก</div><div class="text-xs muted" style="margin-top:4px;">เมื่อเล่นจบในหน้า "ฝึกวันนี้" กดปุ่มบันทึกเซสชัน ประวัติจะแสดงที่นี่ครับ</div></div>';
         return;
       }
 
@@ -2952,25 +2550,25 @@
         const exRows = (h.exercises || []).map(ex => `
           <div class="flex justify-between text-xs" style="padding: 5px 0; border-bottom: 1px dashed var(--border);">
             <span class="truncate" style="padding-right: 8px;">• ${escapeHtml(ex.name)}</span>
-            <span class="font-mono" style="color: var(--cyan); flex-shrink: 0;">${(ex.sets || []).map(s => `${s.weight}×${s.reps}`).join(', ')}</span>
+            <span class="font-mono" style="color: var(--cyan); flex-shrink: 0;">${(ex.sets || []).map(s => s.weight + '×' + s.reps).join(', ')}</span>
           </div>`).join('');
 
         return `
           <div class="card">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <div class="text-xs muted">${escapeHtml(h.dateDisplay)} ${h.isDemo ? '<span class="badge badge-amber">Demo</span>' : ''}</div>
+                <div class="text-xs muted">${escapeHtml(h.dateDisplay)}</div>
                 <div class="text-base font-bold" style="margin-top: 2px;">${escapeHtml(h.dayTitle)}</div>
                 <div class="text-xs muted" style="margin-top: 3px;">
                   ${h.totalSets || 0} เซต • Volume <strong style="color:var(--emerald);">${(h.totalVolume || 0).toLocaleString()} กก.</strong>
-                  ${rd.weight ? ` • นน. ${rd.weight} กก.` : ''}
+                  ${rd.weight ? (' • นน. ' + rd.weight + ' กก.') : ''}
                 </div>
               </div>
               <button class="btn btn-sm btn-ghost" onclick="document.getElementById('histDetail_${idx}').classList.toggle('hidden')">ดูละเอียด</button>
             </div>
             <div id="histDetail_${idx}" class="hidden" style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);">
               <div class="text-xs muted" style="margin-bottom: 8px;">
-                นอน ${rd.sleep || '-'} ชม. • แรง ${rd.energy || '-'}/5
+                นอน ${rd.sleep || '-'} ชม. (${rd.sleepQuality || 'ดี'}) • แรง ${rd.energy || '-'}/5
                 ${rd.notes ? `<div style="margin-top:3px; color:#cbd5e1;">โน้ต: ${escapeHtml(rd.notes)}</div>` : ''}
               </div>
               <div>${exRows}</div>
@@ -2987,66 +2585,49 @@
       const h = appState.history[idx];
       if (!h) return;
       const dateKey = h.dateISO ? h.dateISO.slice(0, 10) : null;
-      const report = buildGeminiReportText(h.dayTitle, h.dateDisplay, h.readiness, h.exercises || [], h.totalVolume || 0, { excludeSessionId: h.id, excludeDateKey: dateKey });
+      const report = buildGeminiReportText(h.dayTitle, h.dateDisplay, h.readiness, h.exercises, h.totalVolume, { excludeSessionId: h.id, excludeDateKey: dateKey });
       await copyToClipboard(report);
       document.getElementById('reportModalText').value = report;
       openModal('reportModal');
-      showToast('คัดลอกประวัติรอบนี้ส่งให้ Gemini แล้ว!');
+      showToast('คัดลอกประวัติรอบนี้แล้ว!');
     }
 
     function confirmDeleteHistory(idx) {
       openConfirm('ลบประวัติการฝึกนี้?', 'รายการนี้จะถูกลบออกถาวร ยืนยันหรือไม่?', () => {
         appState.history.splice(idx, 1);
         commitStateChange(true);
-        renderHistoryTab();
+        renderHistoryAndChartsTab();
         showToast('ลบประวัติเรียบร้อย');
       });
     }
 
     // =========================================================================
-    // 12. TAB 4: SETTINGS, RULES GENERATOR & BACKUP
+    // 11. TAB 3: SETTINGS, RULES & BACKUP
     // =========================================================================
     function renderSettingsTab() {
       document.getElementById('fbUrlInput').value = fbConfig.url || '';
       document.getElementById('fbSecretInput').value = fbConfig.secretKey || '';
       updateRulesPreview();
-      onFbInputChanged();
-    }
-
-    function onFbInputChanged() {
-      const rawUrl = document.getElementById('fbUrlInput').value;
-      const extracted = extractDatabaseUrl(rawUrl);
-      const hint = document.getElementById('fbExtractedHint');
-      if (rawUrl.trim() && extracted && rawUrl.trim() !== extracted) {
-        hint.textContent = `✓ ดึง URL อัตโนมัติได้: ${extracted}`;
-      } else {
-        hint.textContent = '';
-      }
-      updateRulesPreview();
-    }
-
-    function toggleSecretVisibility() {
-      const inp = document.getElementById('fbSecretInput');
-      inp.type = inp.type === 'password' ? 'text' : 'password';
     }
 
     function toggleFbGuide() {
       const body = document.getElementById('fbGuideBody');
       const chev = document.getElementById('fbGuideChevron');
       body.classList.toggle('hidden');
-      chev.style.transform = body.classList.contains('hidden') ? '' : 'rotate(180deg)';
+      chev.textContent = body.classList.contains('hidden') ? '▼' : '▲';
     }
 
     function getRulesJsonString() {
-      const key = sanitizeSecretKey(document.getElementById('fbSecretInput')?.value || fbConfig.secretKey) || '<USER_SECRET_KEY>';
+      const inp = document.getElementById('fbSecretInput');
+      const key = sanitizeSecretKey((inp && inp.value) || fbConfig.secretKey) || '<YOUR_SECRET_KEY>';
       return JSON.stringify({
         rules: {
-          ".read": false,
-          ".write": false,
+          '.read': false,
+          '.write': false,
           gyms: {
             [key]: {
-              ".read": true,
-              ".write": true
+              '.read': true,
+              '.write': true
             }
           }
         }
@@ -3063,29 +2644,14 @@
       showToast('คัดลอก Firebase Rules JSON เรียบร้อย! 🔐');
     }
 
-    function exportCSV() {
-      if (appState.history.length === 0) { showToast('ยังไม่มีประวัติให้ส่งออกครับ'); return; }
-      const rows = [['Date', 'Day', 'Exercise', 'Set', 'Weight_kg', 'Reps', 'RIR', 'Bodyweight_kg', 'Sleep_hrs', 'Energy', 'Notes'].join(',')];
-      appState.history.forEach(h => {
-        const rd = h.readiness || {};
-        (h.exercises || []).forEach(ex => {
-          (ex.sets || []).forEach((s, idx) => {
-            rows.push([
-              `"${h.dateDisplay}"`, `"${h.dayTitle}"`, `"${ex.name}"`, idx + 1,
-              s.weight, s.reps, `"${s.rir}"`, rd.weight || '', rd.sleep || '', rd.energy || '',
-              `"${(rd.notes || '').replace(/"/g, '""')}"`
-            ].join(','));
-          });
-        });
-      });
-      const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      downloadBlob(blob, `homegym_pro_${new Date().toISOString().slice(0, 10)}.csv`);
-      showToast('ดาวน์โหลดไฟล์ CSV เรียบร้อย!');
-    }
-
     function exportJSON() {
       const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
-      downloadBlob(blob, `homegym_pro_backup_${new Date().toISOString().slice(0, 10)}.json`);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'homegym_pro_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+      URL.revokeObjectURL(url);
       showToast('ดาวน์โหลดไฟล์สำรอง JSON เรียบร้อย!');
     }
 
@@ -3093,69 +2659,70 @@
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = ev => {
+      reader.onload = function (ev) {
         try {
           const parsed = JSON.parse(ev.target.result);
-          if (parsed.program) appState.program = parsed.program;
-          if (parsed.history) appState.history = parsed.history;
-          if (parsed.bodyweights) appState.bodyweights = parsed.bodyweights;
-          if (parsed.drafts) appState.drafts = parsed.drafts;
+          if (parsed.program) appState.program = normalizeProgram(parsed.program);
+          if (Array.isArray(parsed.history)) appState.history = parsed.history;
+          if (Array.isArray(parsed.bodyweights)) appState.bodyweights = parsed.bodyweights;
+          if (parsed.drafts && typeof parsed.drafts === 'object') appState.drafts = parsed.drafts;
           appState.program.forEach(d => ensureDayDraft(d.id));
           commitStateChange(true);
           renderWorkoutTab();
           showToast('นำเข้าข้อมูลสำรองสำเร็จ!');
-        } catch (err) { showToast('ไฟล์ JSON ไม่ถูกต้อง'); }
+        } catch (err) {
+          showToast('ไฟล์ JSON ไม่ถูกต้อง');
+        }
       };
       reader.readAsText(file);
       e.target.value = '';
     }
 
     function confirmResetDefaultPlan() {
-      openConfirm('รีเซ็ตตาราง 5 วัน?', 'ตารางท่าฝึกจะกลับเป็นค่าเริ่มต้น (ประวัติการฝึกเดิมจะไม่ถูกลบ)', () => {
+      openConfirm('รีเซ็ตตารางท่าฝึกเป็นแผนใหม่?', 'ตารางจะเปลี่ยนเป็น อาทิตย์ Push – ศุกร์ Lower B (ประวัติการฝึกเดิมและค่า Firebase จะไม่หาย)', () => {
         appState.program = clone(DEFAULT_PROGRAM);
         appState.drafts = {};
+        appState.activeDayId = appState.program[0].id;
         appState.program.forEach(d => ensureDayDraft(d.id));
         commitStateChange(true);
         renderWorkoutTab();
-        showToast('รีเซ็ตตารางฝึกเรียบร้อย');
+        showToast('รีเซ็ตตารางเป็นแผนใหม่เรียบร้อย!');
       });
     }
 
     function confirmClearAllLocal() {
-      openConfirm('ล้างข้อมูลทั้งหมดในเครื่อง?', 'ประวัติการฝึกและค่าที่ตั้งไว้ในเครื่องนี้จะถูกลบออกทั้งหมด', () => {
+      openConfirm('ล้างข้อมูลทั้งหมดในเครื่องนี้?', 'ประวัติการฝึกและค่าที่ตั้งไว้ในเครื่องนี้จะถูกลบออกทั้งหมด', () => {
         localStorage.removeItem(STORE_KEY);
+        localStorage.removeItem(LEGACY_STORE_KEY);
         localStorage.removeItem(FB_CONFIG_KEY);
         location.reload();
       });
     }
 
-    function downloadBlob(blob, filename) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = filename; a.click();
-      URL.revokeObjectURL(url);
+    // =========================================================================
+    // 12. MODALS, TOAST & UTILITIES
+    // =========================================================================
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
     }
 
-    // =========================================================================
-    // 13. MODALS, TOAST & UTILITIES
-    // =========================================================================
-    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
-    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
 
-    let confirmAction = null;
     function openConfirm(title, message, onOk) {
       document.getElementById('confirmTitle').textContent = title;
       document.getElementById('confirmMessage').textContent = message;
       confirmAction = onOk;
       openModal('confirmModal');
     }
+
     document.getElementById('confirmOkBtn').addEventListener('click', () => {
       if (typeof confirmAction === 'function') confirmAction();
       confirmAction = null;
       closeModal('confirmModal');
     });
 
-    let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
@@ -3165,17 +2732,19 @@
     }
 
     function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
     }
+
     function escapeAttr(str) {
       return String(str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
     }
 
     // =========================================================================
-    // 14. INIT APP
+    // 13. INITIALIZATION
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
-      injectDynamicManifest();
       loadLocalState();
       const pairedFromHash = checkQuickPairHash();
 
@@ -3186,7 +2755,6 @@
       renderWorkoutTab();
       renderSettingsTab();
 
-      // Auto-connect Firebase if already configured or paired via #fb= link
       if (fbConfig.url && fbConfig.secretKey) {
         connectFirebaseRealtime(pairedFromHash);
       }
